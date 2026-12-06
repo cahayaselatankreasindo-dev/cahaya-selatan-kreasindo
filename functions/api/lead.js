@@ -3,7 +3,10 @@
 // Bindings yang dibutuhkan (Pages → Settings → Environment variables, tipe Secret):
 //   INTAKE_SECRET, APPS_SCRIPT_INTAKE_URL
 
-const ALLOWED_ORIGINS = ['https://cahayaselatankreasindo.my.id'];
+const ALLOWED_ORIGINS = [
+  'https://cahayaselatankreasindo.my.id',
+  'https://feature-website-lead-intake-myyw.cahaya-selatan-kreasindo.pages.dev',
+];
 
 export async function onRequestPost({ request, env }) {
   const origin = request.headers.get('Origin') || '';

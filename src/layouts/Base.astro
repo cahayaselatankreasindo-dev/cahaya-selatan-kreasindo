@@ -14,6 +14,7 @@ const {
   publishedTime,
   modifiedTime,
   waMessage,
+  rating,
 } = Astro.props;
 
 const cleanTitle = title?.replace(/\s*(?:[|—]\s*(?:Cahaya Selatan Kreasindo|CSK))$/i, '');
@@ -103,8 +104,22 @@ const GA_ID = 'G-YH56PC1XQZ';
     <link rel="preload" href="/fonts/montserrat-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/montserrat-600-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-    <script type="application/ld+json" set:html={JSON.stringify(business)} />
-    {crumbList && <script type="application/ld+json" set:html={JSON.stringify(crumbList)} />}
+  <script type="application/ld+json" set:html={JSON.stringify(business)} />
+  {rating?.count > 0 && rating?.rating > 0 && (
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'LocalBusiness',
+      '@id': new URL('/#business', Astro.site).href,
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: rating.rating,
+        reviewCount: rating.count,
+        bestRating: 5,
+        worstRating: 1,
+      },
+    })} />
+  )}
+  {crumbList && <script type="application/ld+json" set:html={JSON.stringify(crumbList)} />}
 
     {import.meta.env.PROD && (
       <>

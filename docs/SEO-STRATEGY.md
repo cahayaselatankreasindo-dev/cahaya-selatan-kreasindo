@@ -17,6 +17,31 @@ Setiap halaman punya title + description sendiri.
 - `/llms.txt` berisi ringkasan situs + layanan + produk + area + portfolio (untuk AI/crawler).
 - `lang="id"`, alt deskriptif, satu H1 per halaman, URL keyword (`/layanan/rak-display-gondola`).
 
+## Keyword Mapping (Target Page)
+
+| Keyword | Intent | Target Page |
+|---|---|---|
+| jasa booth pameran jakarta | commercial | `/layanan/booth-pameran/` |
+| vendor booth pameran jcc jexpo ice bsd | commercial | `/layanan/booth-pameran/` + `/blog/vendor-booth-pameran-jcc-jexpo/` |
+| rak display custom tangerang | commercial | `/layanan/rak-display-gondola/` |
+| harga rak display | commercial | `/blog/harga-rak-display-custom-di-indonesia/` |
+| gondola supermarket custom | commercial | `/layanan/rak-display-gondola/` |
+| jasa neon box jakarta | commercial | `/layanan/neon-box-signage/` |
+| jasa neon box signage jakarta | commercial | `/layanan/neon-box-signage/` + `/blog/jasa-neon-box-signage-jakarta/` |
+| visual merchandising jakarta | commercial | `/layanan/visual-merchandising/` |
+| posm display minimarket | commercial | `/layanan/posm-display/` |
+| product glorifier custom | commercial | `/layanan/glorifier-product-display/` |
+| cetak banner besar jakarta | commercial | `/layanan/neon-box-signage/` |
+| workshop display serpong | local | `/tentang/`, `/area-layanan/` |
+
+## Off-Site SEO Checklist (OWNER ACTION)
+
+- [ ] Google Business Profile: klaim & verifikasi `Cahaya Selatan Kreasindo` di alamat workshop.
+- [ ] Google Search Console: submit sitemap `https://cahayaselatankreasindo.my.id/sitemap-index.xml`.
+- [ ] Daftarkan CSK di 3 directory vendor pameran/event (PEI, APEX, Komunitas EO).
+- [ ] Minta 3 review dari klien (Jasa Tirta II, Perfetto, SOSRAIT) dan tampilkan di website.
+- [ ] Tautan dari 2 blog/agency partner yang sudah bekerja sama.
+
 ## Missing SEO Implementation
 
 - Tagline/JSON-LD/footer "Event Booth & Exhibition Specialist" menyempit ke booth.

@@ -62,7 +62,7 @@ const serviceSchema = {
   },
 };
 ---
-<Base waMessage={s.waMsg} title={s.metaTitle} description={s.description} breadcrumbs={crumbs}>
+<Base waMessage={s.waMsg} title={s.seoTitle ?? s.metaTitle} description={s.seoDescription ?? s.description} breadcrumbs={crumbs}>
   <Breadcrumbs items={crumbs} />
 
   <section class="relative isolate overflow-hidden bg-csk-black text-white">

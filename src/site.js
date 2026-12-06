@@ -143,6 +143,8 @@ export const serviceDetails = [
     nav: 'POSM & Display Promosi',
     title: 'Jasa Pembuatan POSM & Display Promosi',
     metaTitle: 'Jasa Pembuatan POSM (Point of Sale Material)',
+    seoTitle: 'Jasa POSM & Display Promosi Custom untuk Brand | CSK',
+    seoDescription: 'Produksi POSM dan POP display custom di Tangerang Selatan: floor display, counter display, glorifier, standee, materi rak, dan acrylic display untuk retail & event.',
     description:
       'Produksi POSM dan POP display custom di Tangerang Selatan: floor display, counter display, product glorifier, display LED, standee, materi rak, dan acrylic display. Desain serta fabrikasi mengikuti spesifikasi produk dan kebutuhan outlet; pengiriman dan instalasi dibahas per proyek.',
     lead:
@@ -211,6 +213,8 @@ export const serviceDetails = [
     nav: 'Glorifier & Product Display',
     title: 'Jasa Pembuatan Product Glorifier & Display Produk Custom',
     metaTitle: 'Jasa Product Glorifier & Display Produk Custom | CSK',
+    seoTitle: 'Jasa Product Glorifier & Display Produk Custom | CSK',
+    seoDescription: 'Pembuatan product glorifier, tabletop display, pedestal, acrylic showcase, dan display LED di Tangerang Selatan untuk kebutuhan retail, showroom, dan event.',
     description:
       'Jasa pembuatan product glorifier dan display produk custom di Tangerang Selatan. Pilihan tabletop display, product pedestal, acrylic showcase, display LED atau non-LED, dan backlit display sesuai spesifikasi produk serta kebutuhan retail.',
     lead:
@@ -274,6 +278,8 @@ export const serviceDetails = [
     nav: 'Rak Display & Gondola',
     title: 'Rak Display Custom & Gondola Supermarket',
     metaTitle: 'Jasa Pembuatan Rak Display Custom & Gondola',
+    seoTitle: 'Jasa Pembuatan Rak Display & Gondola Custom di Tangerang | CSK',
+    seoDescription: 'Pembuatan rak display custom dan gondola supermarket di Tangerang Selatan. Dikerjakan tim sendiri, dikirim dan dirakit di lokasi untuk area Jabodetabek.',
     description:
       'Display manufacturer Jakarta untuk rak display custom dan gondola supermarket di Tangerang Selatan. Ukuran menyesuaikan lokasi, finishing rapi, dikirim dan dirakit oleh tim sendiri.',
     lead:
@@ -328,6 +334,8 @@ export const serviceDetails = [
     nav: 'Booth Pameran & Event',
     title: 'Jasa Pembuatan Booth Pameran & Stand Event',
     metaTitle: 'Jasa Pembuatan Booth Pameran & Stand Event',
+    seoTitle: 'Jasa Pembuatan Booth Pameran & Stand Event di Jakarta | CSK',
+    seoDescription: 'Vendor booth pameran Jakarta untuk JCC, JIExpo, ICE BSD, dan aktivasi mall. Desain, produksi, instalasi, dan bongkar oleh tim CSK di Tangerang Selatan.',
     description:
       'Vendor fabrikasi booth Jakarta untuk JCC, JIExpo, ICE BSD, dan aktivasi mall. Desain, produksi, pemasangan, sampai bongkar setelah acara. Berbasis di Tangerang Selatan.',
     lead:
@@ -382,6 +390,8 @@ export const serviceDetails = [
     nav: 'Neon Box & Signage',
     title: 'Jasa Pembuatan Neon Box, Huruf Timbul & Papan Nama',
     metaTitle: 'Jasa Neon Box, Signage & Digital Printing | CSK',
+    seoTitle: 'Jasa Neon Box, Huruf Timbul & Signage di Jakarta | CSK',
+    seoDescription: 'Produksi neon box, huruf timbul LED, dan papan nama di Jakarta & Tangerang. Material, kelistrikan, dan instalasi oleh tim CSK.',
     description:
       'Produksi signage, neon box, digital printing, dan large-format graphics di Tangerang Selatan: huruf timbul, light box, stiker, banner, serta grafis window, wall, dan floor. Material, finishing, dan pemasangan disesuaikan dengan media serta kondisi lokasi.',
     lead:
@@ -436,6 +446,8 @@ export const serviceDetails = [
     nav: 'Visual Merchandising',
     title: 'Visual Merchandising & In-Store Branding',
     metaTitle: 'Jasa Visual Merchandising & In-Store Branding',
+    seoTitle: 'Jasa Visual Merchandising & In-Store Branding di Jakarta | CSK',
+    seoDescription: 'Fit out dan branding retail di Jabodetabek: penataan display, window display, store build-up, dan penyeragaman tampilan outlet oleh tim CSK.',
     description:
       'Fit out contractor Jakarta untuk visual merchandising dan in-store branding: penataan display, window display, store build-up, dan branding outlet retail di Jabodetabek.',
     lead:
@@ -485,6 +497,8 @@ export const serviceDetails = [
     nav: 'Peralatan Event & Pameran',
     title: 'Jual Peralatan Event & Pameran Custom',
     metaTitle: 'Jual Peralatan Event Custom | Tenda, Meja, Kursi & Stand Booth',
+    seoTitle: 'Jual Peralatan Event & Stand Booth Custom | CSK',
+    seoDescription: 'Penjualan stand booth, tenda event, meja, kursi, dan backdrop custom untuk bazar, pameran, dan aktivasi brand di Jabodetabek oleh CSK.',
     description:
       'Penjualan peralatan event dan pameran: stand booth, tenda, meja, kursi, backdrop, serta mini counter. Pemesanan custom untuk kebutuhan bazar dan perusahaan di Jabodetabek.',
     lead:

@@ -41,9 +41,10 @@
 ## PHASE 6 - SEO [IN PROGRESS]
 
 - [COMPLETED] Title/description/canonical/OG/Twitter per halaman, sitemap, robots, llms.txt, LocalBusiness+Breadcrumb+FAQ schema
-- [COMPLETED] Crawl 24 URL sitemap dan 40 tautan internal: seluruh 24 path internal terdaftar di sitemap, tanpa redirect mismatch pada URL yang diuji
-- [IN PROGRESS] Tagline/JSON-LD/footer masih perlu audit konsistensi copy
-- [NOT STARTED] Keyword research formal dan audit Rich Results
+- [COMPLETED] Crawl live 46 URL sitemap pada 2026-12-09: seluruh halaman HTTP 200, title/description unik, setiap halaman memiliki H1, dan tidak ditemukan halaman tipis di bawah 180 kata
+- [COMPLETED IN PR] Pemadatan 4 title panjang dan 24 meta description panjang; perlu crawl ulang setelah deployment untuk verifikasi
+- [IN PROGRESS] Crawl ulang metadata setelah deployment dan validasi Rich Results
+- [NOT STARTED] Keyword research formal, pemetaan intent, dan evaluasi Google Search Console
 
 ## PHASE 7 - PERFORMANCE [IN PROGRESS]
 

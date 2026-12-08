@@ -112,9 +112,9 @@ test('local business schema uses verified contact details without self-serving r
   assert.ok(sameAs.includes('tiktok.com'));
   assert.equal(site.tiktok, 'cahayaselatankreasindo');
   const footer = readSource('src/components/Footer.astro');
-  assert.match(footer, /tiktok\\.com\\/@\\$\\{site\\.tiktok\\}/);
+  assert.match(footer, /tiktok\.com\/@\$\{site\.tiktok\}/);
   const llms = readSource('src/pages/llms.txt.ts');
-  assert.match(llms, /TikTok @\\$\\{site\\.tiktok\\}/);
+  assert.match(llms, /TikTok @\$\{site\.tiktok\}/);
   assert.ok(!sameAs.includes('wa.me'));
   assert.doesNotMatch(base, /aggregateRating|priceRange/);
 });

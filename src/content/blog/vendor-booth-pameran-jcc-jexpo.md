@@ -1,5 +1,5 @@
 ---
-title: "Vendor Booth Pameran JCC, JIExpo & ICE BSD: Checklist Memilih Vendor"
+title: "Vendor Booth Pameran JCC, JIExpo & ICE BSD: Checklist"
 description: "Apa yang perlu dicek saat memilih vendor booth pameran di JCC, JIExpo, ICE BSD? Dari gambar kerja, aturan venue, sampai jadwal loading."
 pubDate: 2026-12-07
 author: "Cahaya Selatan Kreasindo"

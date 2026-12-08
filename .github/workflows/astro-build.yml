@@ -21,7 +21,7 @@ jobs:
           cache: 'npm'
       - name: Install locked dependencies
         run: npm ci
-      - name: Test lead intake endpoint
+      - name: Run regression tests
         run: node --test tests/*.test.mjs
       - name: Generate static website
         run: npm run build

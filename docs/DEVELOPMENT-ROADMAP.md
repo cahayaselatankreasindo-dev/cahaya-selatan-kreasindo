@@ -25,7 +25,7 @@
 
 ## PHASE 4 - PORTFOLIO [COMPLETED dengan catatan]
 
-- [COMPLETED] Dedicated detail pages for four documented projects: Jasa Tirta II, Potens, Bioxsine, and Kavo House.
+- [COMPLETED] Dedicated detail pages for five documented projects: Jasa Tirta II, Beco, Potens, Bioxsine, and Kavo House.
 - [COMPLETED] Portfolio image links connect each documented project to its detail page; existing Slow Move Bazaar case study remains intact.
 - [IN PROGRESS] Synchronize the homepage featured portfolio and full portfolio sources.
 

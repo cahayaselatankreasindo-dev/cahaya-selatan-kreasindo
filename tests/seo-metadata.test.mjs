@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { areas, productDetails, serviceDetails, site } from '../src/site.js';
+import { areas, caseStudies, productDetails, serviceDetails, site } from '../src/site.js';
 
 const readSource = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
@@ -117,6 +117,29 @@ test('local business schema uses verified contact details without self-serving r
   assert.match(llms, /TikTok @\$\{site\.tiktok\}/);
   assert.ok(!sameAs.includes('wa.me'));
   assert.doesNotMatch(base, /aggregateRating|priceRange/);
+});
+
+test('all portfolio case studies include unique project context and a useful planning brief', () => {
+  assert.equal(caseStudies.length, 5, 'Expected the complete CSK case-study catalog');
+  for (const study of caseStudies) {
+    assert.ok(study.projectContext && study.projectContext.length >= 180, study.slug + ' needs project-specific context');
+    assert.ok(Array.isArray(study.planningPoints) && study.planningPoints.length >= 4, study.slug + ' needs a planning checklist');
+    assert.ok(study.planningPoints.every((point) => typeof point === 'string' && point.length >= 20), study.slug + ' has an incomplete planning point');
+  }
+  const contexts = caseStudies.map((study) => study.projectContext);
+  assert.equal(new Set(contexts).size, contexts.length, 'Case-study context must be unique');
+});
+
+test('about and contact pages explain the production process and consultation brief', () => {
+  const about = readSource('src/pages/tentang.astro');
+  const contact = readSource('src/pages/kontak.astro');
+  assert.match(about, /Lingkup Produksi/);
+  assert.match(about, /Tahapan Pekerjaan/);
+  assert.match(about, /serviceDetails\.map/);
+  assert.match(contact, /Persiapan Konsultasi/);
+  assert.match(contact, /Peninjauan kebutuhan/);
+  assert.match(contact, /Klarifikasi teknis/);
+  assert.match(contact, /Pembahasan penawaran/);
 });
 
 test('GA4 only loads on the canonical production hostname', () => {

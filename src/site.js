@@ -156,6 +156,7 @@ export const caseStudies = [
     category: 'Booth & Pameran',
     location: 'Jakarta',
     description: 'Dokumentasi mini counter Beco untuk kebutuhan event pameran di Jakarta. Halaman ini menampilkan referensi visual unit mini counter yang tercatat dalam portofolio CSK.',
+    metaDescription: 'Mini counter Beco custom untuk event pameran di Jakarta. Lihat dokumentasi unit dan referensi desain untuk kebutuhan brand.',
     deliverables: ['Mini counter custom', 'Dokumentasi tampilan unit'],
     images: ['mini-counter-booth-custom-beco'],
     serviceHref: '/layanan/peralatan-event/',

@@ -133,6 +133,100 @@ export const portfolio = [
   { img: 'huruf-timbul-custom-kavo-house-terpasang', title: 'Huruf Timbul Kavo House — Hasil Terpasang di Tangerang', cat: 'Neon Box & Signage' },
 ];
 
+export const caseStudies = [
+  {
+    slug: 'booth-512-slow-move-bazaar',
+    title: 'Booth Custom Channel 512 untuk Slow Move Bazaar',
+    client: 'Channel 512',
+    eventName: 'Slow Move Bazaar',
+    category: 'Booth & Pameran',
+    description: 'Dokumentasi booth custom Channel 512 pada Slow Move Bazaar. Galeri memperlihatkan tampilan booth, area display, signage, aktivitas pengunjung, serta tahapan persiapan dan instalasi yang terdokumentasi.',
+    deliverables: ['Booth custom Channel 512', 'Area display dan signage', 'Dokumentasi persiapan dan instalasi', 'Dokumentasi aktivitas pengunjung'],
+    coverImage: 'booth-512-slow-move-bazaar',
+    images: ['booth-512-slow-move-bazaar', 'slow-move-bazaar-booth-detail', 'slow-move-bazaar-event-activity', 'slow-move-bazaar-installation', 'slow-move-bazaar-setup', 'slow-move-bazaar-signage'],
+    serviceHref: '/layanan/booth-pameran/',
+    serviceLabel: 'Booth pameran custom',
+    relatedGuide: { href: '/blog/checklist-brief-booth-pameran-custom/', label: 'Checklist brief booth pameran custom' },
+    waMessage: 'Halo CSK, saya melihat studi kasus booth Channel 512 di Slow Move Bazaar. Saya ingin konsultasi kebutuhan booth pameran.'
+  },
+  {
+    slug: 'booth-jasa-tirta-ii-kip-2025',
+    title: 'Booth Pameran Jasa Tirta II untuk Pameran KIP 2025',
+    client: 'Jasa Tirta II',
+    eventName: 'Pameran KIP 2025',
+    location: 'Hotel Bidakara, Jakarta',
+    category: 'Booth & Pameran',
+    description: 'Dokumentasi booth pameran Jasa Tirta II untuk Pameran KIP 2025 di Hotel Bidakara, Jakarta. Galeri menampilkan tampilan booth dan detail pengerjaan yang tersedia.',
+    deliverables: ['Booth pameran', 'Dokumentasi tampilan booth', 'Detail pengerjaan booth'],
+    coverImage: 'booth-pameran-custom-jakarta-jasa-tirta',
+    images: ['booth-pameran-custom-jakarta-jasa-tirta', 'detail-booth-pameran-jasa-tirta'],
+    serviceHref: '/layanan/booth-pameran/',
+    serviceLabel: 'Booth pameran custom',
+    relatedGuide: { href: '/blog/checklist-brief-booth-pameran-custom/', label: 'Checklist brief booth pameran custom' },
+    waMessage: 'Halo CSK, saya melihat studi kasus booth Jasa Tirta II di Pameran KIP 2025. Saya ingin konsultasi kebutuhan booth pameran.'
+  },
+  {
+    slug: 'mini-counter-beco',
+    title: 'Mini Counter Beco untuk Event Pameran di Jakarta',
+    client: 'Beco',
+    location: 'Jakarta',
+    category: 'Booth & Pameran',
+    description: 'Dokumentasi mini counter Beco untuk kebutuhan event pameran di Jakarta. Halaman ini menampilkan referensi visual unit mini counter yang tercatat dalam portofolio CSK.',
+    deliverables: ['Mini counter custom', 'Dokumentasi tampilan unit'],
+    coverImage: 'mini-counter-booth-custom-beco',
+    images: ['mini-counter-booth-custom-beco'],
+    serviceHref: '/layanan/peralatan-event/',
+    serviceLabel: 'Peralatan event custom',
+    relatedGuide: { href: '/blog/mini-counter-untuk-bazar/', label: 'Panduan menentukan ukuran mini counter' },
+    waMessage: 'Halo CSK, saya melihat mini counter Beco di portofolio. Saya ingin konsultasi pembuatan mini counter untuk event.'
+  },
+  {
+    slug: 'gondola-supermarket-potens',
+    title: 'Produksi dan Pemasangan Rak Gondola Supermarket Potens',
+    client: 'Potens',
+    location: 'Tangerang',
+    category: 'Rak Display',
+    description: 'Dokumentasi produksi dan pemasangan rak gondola supermarket Potens di Tangerang. Galeri menampilkan hasil rak gondola yang tercatat dalam portofolio CSK.',
+    deliverables: ['Rak gondola supermarket', 'Produksi rak', 'Pemasangan di lokasi'],
+    coverImage: 'gondola-supermarket-custom-potens',
+    images: ['gondola-supermarket-custom-potens'],
+    serviceHref: '/layanan/rak-display-gondola/',
+    serviceLabel: 'Rak display dan gondola',
+    relatedGuide: { href: '/blog/memilih-rak-display-custom-gondola-toko/', label: 'Panduan memilih rak display custom dan gondola toko' },
+    waMessage: 'Halo CSK, saya melihat studi kasus rak gondola Potens di Tangerang. Saya ingin konsultasi kebutuhan rak display.'
+  },
+  {
+    slug: 'display-promosi-bioxsine',
+    title: 'Promotional Display Bioxsine untuk Retail',
+    client: 'Bioxsine',
+    location: 'Jakarta',
+    category: 'Retail Display',
+    description: 'Dokumentasi promotional display Bioxsine untuk kebutuhan retail. Galeri mencakup tampilan rak display, kondisi sebelum pemasangan, detail finishing, dan mockup dummy yang tercatat pada portofolio.',
+    deliverables: ['Promotional display retail', 'Dokumentasi sebelum pemasangan', 'Detail finishing', 'Mockup dummy'],
+    coverImage: 'promotional-display-custom-bioxine',
+    images: ['rak-display-custom-bioxsine', 'promotional-display-custom-bioxine', 'promotional-display-custom-bioxine-before', 'promotional-display-custom-bioxine-detail', 'mockup-dummy-custom-bioxine'],
+    serviceHref: '/layanan/rak-display-gondola/',
+    serviceLabel: 'Retail display custom',
+    relatedGuide: { href: '/blog/rak-display-kecantikan-minimarket/', label: 'Panduan rak display untuk produk kecantikan' },
+    waMessage: 'Halo CSK, saya melihat studi kasus promotional display Bioxsine. Saya ingin konsultasi kebutuhan retail display.'
+  },
+  {
+    slug: 'huruf-timbul-kavo-house',
+    title: 'Huruf Timbul Kavo House',
+    client: 'Kavo House',
+    location: 'Tangerang',
+    category: 'Neon Box & Signage',
+    description: 'Dokumentasi huruf timbul Kavo House di Tangerang. Galeri memperlihatkan proses instalasi dan hasil signage setelah terpasang di lokasi.',
+    deliverables: ['Huruf timbul', 'Dokumentasi proses instalasi', 'Dokumentasi hasil terpasang'],
+    coverImage: 'huruf-timbul-custom-kavo-house-instalasi',
+    images: ['huruf-timbul-custom-kavo-house-instalasi', 'huruf-timbul-custom-kavo-house-terpasang'],
+    serviceHref: '/layanan/neon-box-signage/',
+    serviceLabel: 'Neon box dan signage',
+    relatedGuide: { href: '/blog/panduan-neon-box-vs-huruf-timbul/', label: 'Panduan neon box dan huruf timbul' },
+    waMessage: 'Halo CSK, saya melihat studi kasus huruf timbul Kavo House. Saya ingin konsultasi kebutuhan signage.'
+  },
+];
+
 export const portfolioCats = [...new Set(portfolio.map((p) => p.cat))];
 
 // Halaman anak /layanan/<slug>. Satu entri = satu halaman = satu kata kunci utama.

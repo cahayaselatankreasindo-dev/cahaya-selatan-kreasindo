@@ -95,6 +95,8 @@
 
 ## 2026-12-09 - Publish documented project case studies
 
+- Extended `/llms.txt` with every published blog guide and the new case-study URLs so AI crawlers can discover deeper service and project content.
+
 - Added four project detail pages for Jasa Tirta II, Potens, Bioxsine, and Kavo House using existing portfolio captions and images.
 - Linked each matching portfolio image to its relevant case study and retained the existing Slow Move Bazaar case-study link.
 - Added regression checks for unique case-study slugs, valid portfolio-image references, valid service links, and contextual WhatsApp messages.

@@ -50,6 +50,8 @@ Setiap halaman punya title + description sendiri.
 
 ## Portfolio Case Studies (2026-12-09)
 
+- `/llms.txt` now lists published guides and case-study pages in addition to services, products, and portfolio entries.
+
 - Added dedicated project detail pages for documented work: Jasa Tirta II, Potens, Bioxsine, and Kavo House.
 - Each page links to the relevant service page and uses only existing portfolio images/captions. No sales, reach, or campaign-performance outcomes are claimed without evidence.
 - The main portfolio links to each case study from the matching project image. Sitemap inclusion is handled by the Astro static build.

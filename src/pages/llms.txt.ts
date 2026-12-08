@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
-import { site, areas, products, portfolio, serviceDetails } from '../site.js';
+import { getCollection } from 'astro:content';
+import { site, areas, products, portfolio, serviceDetails, caseStudies } from '../site.js';
 
 const pages = [
   ['/', 'Beranda', 'Ringkasan layanan POSM dan POP display, product glorifier, rak display, booth, signage, digital printing, dan large-format graphics.'],
@@ -31,6 +32,14 @@ ${pages.map(([path, title, desc]) => `- [${title}](${url(path)}): ${desc}`).join
 ## Layanan
 
 ${serviceDetails.map((s) => `- [${s.title}](${url(`/layanan/${s.slug}/`)}): ${s.description}`).join('\n')}
+
+## Panduan
+
+${articles.map((entry) => `- [${entry.data.title}](${url(`/blog/${entry.id}/`)}): ${entry.data.description}`).join('\n')}
+
+## Studi kasus
+
+${caseStudies.map((study) => `- [${study.title}](${url(`/portofolio/${study.slug}/`)}): ${study.description}`).join('\n')}
 
 ## Produk
 

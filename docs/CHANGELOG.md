@@ -93,6 +93,13 @@
 - Batas verifikasi: simulasi viewport perangkat dan pengukuran Lighthouse/Core Web Vitals belum dijalankan; perbaikan mobile di atas berdasarkan audit kode dan verifikasi deployment.
 # CHANGELOG.md - Cahaya Selatan Kreasindo
 
+## 2026-12-09 - Publish documented project case studies
+
+- Added four project detail pages for Jasa Tirta II, Potens, Bioxsine, and Kavo House using existing portfolio captions and images.
+- Linked each matching portfolio image to its relevant case study and retained the existing Slow Move Bazaar case-study link.
+- Added regression checks for unique case-study slugs, valid portfolio-image references, valid service links, and contextual WhatsApp messages.
+- Kept project descriptions limited to work and documentation already represented in the public portfolio; no unsupported performance or sales outcomes were added.
+
 > Perubahan dicatat setelah diverifikasi melalui git, Cloudflare Pages, dan pemeriksaan URL produksi.
 
 ## 2026-11-23 - Katalog detail produk dan form penawaran WhatsApp

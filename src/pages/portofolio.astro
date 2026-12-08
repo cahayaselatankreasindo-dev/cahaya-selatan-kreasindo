@@ -2,11 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Picture from '../components/Picture.astro';
-import { portfolio, portfolioCats, waLink } from '../site.js';
+import { portfolio, portfolioCats, caseStudies, waLink } from '../site.js';
 import WaIcon from '../components/WaIcon.astro';
 import Lightbox from '../components/Lightbox.astro';
 
 const slug = (c) => c.replace(/[^a-zA-Z]+/g, '-').toLowerCase();
+const caseStudyByImage = new Map(caseStudies.flatMap((study) => study.images.map((img) => [img, study.slug])));
 const catLink = {
   'Booth & Pameran': '/layanan/booth-pameran/',
   'Rak Display': '/layanan/rak-display-gondola/',
@@ -124,6 +125,12 @@ const categoryMessages = {
                 ]}>
                   {p.title}
                 </h3>
+                {caseStudyByImage.has(p.img) && (
+                  <a href={'/portofolio/' + caseStudyByImage.get(p.img) + '/'}
+                     class="pointer-events-auto mt-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-csk-amber transition-colors hover:text-white">
+                    Buka studi kasus <span aria-hidden="true">→</span>
+                  </a>
+                )}
                 {p.img === 'booth-512-slow-move-bazaar' && (
                   <a href="/portofolio/booth-512-slow-move-bazaar/"
                      class="pointer-events-auto mt-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-csk-amber transition-colors hover:text-white">

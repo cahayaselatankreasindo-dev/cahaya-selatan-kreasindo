@@ -48,6 +48,12 @@ Setiap halaman punya title + description sendiri.
 - `og-image.jpg` masih palet biru lama (generator `scripts/og-image.mjs` juga).
 - Tanpa `404.astro`; tanpa keyword research; tanpa analytics/Search Console di repo.
 
+## Portfolio Case Studies (2026-12-09)
+
+- Added dedicated project detail pages for documented work: Jasa Tirta II, Potens, Bioxsine, and Kavo House.
+- Each page links to the relevant service page and uses only existing portfolio images/captions. No sales, reach, or campaign-performance outcomes are claimed without evidence.
+- The main portfolio links to each case study from the matching project image. Sitemap inclusion is handled by the Astro static build.
+
 ## Recommended Site Architecture for SEO
 
 Pertahankan yang ada (sudah hub + 6 child + panduan + portofolio + area + legal).

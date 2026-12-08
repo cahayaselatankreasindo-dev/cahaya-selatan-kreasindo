@@ -45,9 +45,11 @@
 ## PHASE 6 - SEO [IN PROGRESS]
 
 - [COMPLETED] Title/description/canonical/OG/Twitter per halaman, sitemap, robots, llms.txt, LocalBusiness+Breadcrumb+FAQ schema
-- [COMPLETED] Crawl 24 URL sitemap dan 40 tautan internal: seluruh 24 path internal terdaftar di sitemap, tanpa redirect mismatch pada URL yang diuji
-- [IN PROGRESS] Tagline/JSON-LD/footer masih perlu audit konsistensi copy
-- [NOT STARTED] Keyword research formal dan audit Rich Results
+- [COMPLETED] Full crawl 46 URL sebelum perluasan portofolio: seluruhnya HTTP 200, title/description unik, H1 tersedia, dan tidak ada halaman di bawah 180 kata; artikel mini-counter terbaru diverifikasi langsung HTTP 200
+- [COMPLETED] Penambahan 4 halaman studi kasus melalui `caseStudies`; total route publik yang diharapkan menjadi 51
+- [IN PROGRESS] Metadata refresh memadatkan 4 title panjang dan 24 description panjang; re-crawl final setelah deployment untuk verifikasi
+- [IN PROGRESS] Re-crawl metadata final setelah deployment dan validasi Rich Results
+- [NOT STARTED] Keyword research formal, pemetaan intent, dan evaluasi Google Search Console
 
 ## PHASE 7 - PERFORMANCE [IN PROGRESS]
 
@@ -73,15 +75,15 @@
 
 ## CURRENT PRIORITY
 
-Lanjutkan uji visual pada viewport 360 px dan 390 px serta ukur Core Web Vitals; setelah itu validasi event WhatsApp di GA4 DebugView dan sinkronisasi sumber data homepage/portofolio.
+Setelah metadata refresh terdeploy, re-crawl seluruh URL untuk memastikan title dan description. Lanjutkan Lighthouse/Core Web Vitals mobile, GA4 DebugView, dan keputusan sinkronisasi D1 dashboard dengan Google Sheets.
 
 ## NEXT 5 RECOMMENDED ACTIONS
 
-1. Uji visual viewport 360 px dan 390 px pada perangkat/browser nyata; catat overflow, overlap, dan target sentuh.
+1. Re-crawl 51 URL setelah metadata refresh dan periksa title, description, canonical, serta status HTTP.
 2. Jalankan Lighthouse/PageSpeed untuk mobile dan desktop; simpan skor LCP, INP, CLS, dan temuan aksesibilitas.
-3. Validasi event `klik_whatsapp` dan `klik_layanan` di GA4 DebugView.
-4. Sinkronkan sumber data `featuredPortfolio` dan `portfolio[]` agar homepage serta halaman portofolio konsisten.
-5. Audit sisa kode/aset yang benar-benar tidak digunakan sebelum menghapusnya.
+3. Uji viewport 360 px dan 390 px pada perangkat/browser nyata; catat overflow, overlap, dan target sentuh.
+4. Validasi event `klik_whatsapp` dan `klik_layanan` di GA4 DebugView.
+5. Putuskan sinkronisasi D1 dashboard dengan Google Sheets dan sinkronkan sumber portofolio.
 
 
 ## Backend implementation checkpoint (2026-11-23)

@@ -1,29 +1,32 @@
 name: IndexNow Production Notification
 
 on:
-  check_run:
+  workflow_run:
+    workflows: ["Astro Build Check"]
     types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
   notify:
-    if: github.event.check_run.name == 'Cloudflare Pages' && github.event.check_run.conclusion == 'success' && github.event.check_run.app.slug == 'cloudflare-workers-and-pages' && github.event.check_run.check_suite.head_branch == 'main'
+    if: github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - name: Check out the deployed commit
+      - name: Check out the production build commit
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.check_run.head_sha }}
+          ref: ${{ github.event.workflow_run.head_sha }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Notify IndexNow about published sitemap URLs
+      - name: Wait for Cloudflare Pages production deployment and submit sitemap URLs
         run: node scripts/submit-indexnow.mjs
         env:
           SITE_URL: https://cahayaselatankreasindo.my.id
+          DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}

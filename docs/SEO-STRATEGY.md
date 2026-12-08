@@ -171,3 +171,10 @@ Recommended owner actions after verification:
 5. Ask real customers for honest reviews without incentives or review gating.
 
 Windsor.ai is the strongest connector candidate for this work because its directory listing includes Google Business Profile search/Maps metrics, keywords, calls, directions, reviews, and confirmed profile updates, alongside GA4 and Search Console reporting. The owner must connect and authorize the correct Google account before any profile action.
+
+
+## Official social identity consistency (2026-12-09)
+
+- The public TikTok profile already linked in the website footer is now included in the shared business profile configuration.
+- The footer, LocalBusiness `sameAs` structured data, and generated `llms.txt` use the same TikTok profile URL and handle.
+- This improves consistency between the business entity and its official public profiles. It does not guarantee a ranking change or a Google knowledge panel.

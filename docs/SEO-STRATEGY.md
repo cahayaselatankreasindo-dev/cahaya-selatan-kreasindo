@@ -186,3 +186,11 @@ Windsor.ai is the strongest connector candidate for this work because its direct
 - GA4 currently lists `klik_whatsapp`, `qualify_lead`, `close_convert_lead`, and `purchase` as key events. The `generate_lead` event is not yet marked as a key event.
 - In the connected organic-search report for 2026-09-05 to 2026-12-05, GA4 recorded 5 key events, all attributed to `klik_whatsapp`. This measures WhatsApp handoffs, not confirmed quote submissions.
 - Owner action: mark `generate_lead` as a key event in GA4 Admin, then verify a successful quote submission in DebugView and confirm the event appears in key-event reports. Do not relabel a click as a lead.
+
+
+## Portfolio and contact content depth (2026-12-09)
+
+- Each published case study now explains what the gallery documents and clearly distinguishes known project facts from specifications that are not published.
+- Each case study provides a practical brief checklist for a similar project. These are planning considerations, not claims about the original project's exact materials, dimensions, or construction.
+- The About page now links the full service catalog and explains the production workflow from brief through delivery/installation.
+- The Contact page now helps prospective customers prepare useful information and explains the consultation sequence without promising unverified response times or delivery dates.

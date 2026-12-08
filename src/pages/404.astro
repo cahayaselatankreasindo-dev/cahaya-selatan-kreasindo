@@ -3,21 +3,30 @@ import Base from '../layouts/Base.astro';
 ---
 <Base
   title="Halaman Tidak Ditemukan"
-  description="Halaman yang Anda cari tidak ditemukan. Kembali ke beranda Cahaya Selatan Kreasindo."
+  description="Halaman yang Anda cari tidak tersedia. Temukan layanan, portofolio, atau hubungi tim Cahaya Selatan Kreasindo."
+  noindex={true}
 >
-  <section class="mx-auto flex max-w-2xl flex-col items-center px-5 py-24 text-center md:py-32">
+  <section class="mx-auto flex max-w-3xl flex-col items-center px-5 py-24 text-center md:py-32">
     <p class="text-7xl font-bold leading-none text-csk-amber md:text-8xl">404</p>
     <h1 class="mt-6 text-2xl font-semibold tracking-tight text-csk-black md:text-3xl">
       Halaman tidak ditemukan
     </h1>
     <p class="mt-4 max-w-md text-base leading-relaxed text-csk-gray">
-      Tautan mungkin salah ketik atau sudah dipindahkan.
-      Silakan kembali ke beranda untuk mulai lagi.
+      Tautan mungkin salah ketik atau sudah dipindahkan. Gunakan salah satu tautan berikut untuk melanjutkan.
     </p>
-    <a
-      href="/"
-      class="mt-8 inline-flex items-center gap-2 rounded-full bg-csk-amber px-7 py-3 text-sm font-medium text-csk-black transition-colors hover:bg-csk-amber/90">
-      Kembali ke Beranda
-    </a>
+    <nav aria-label="Navigasi bantuan" class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class="inline-flex min-h-11 items-center rounded-full bg-csk-amber px-6 py-3 text-sm font-semibold text-csk-black transition-colors hover:bg-csk-amber/90">
+        Beranda
+      </a>
+      <a href="/layanan/" class="inline-flex min-h-11 items-center rounded-full border border-csk-gray/25 px-6 py-3 text-sm font-semibold text-csk-black transition-colors hover:border-csk-amber">
+        Lihat Layanan
+      </a>
+      <a href="/portofolio/" class="inline-flex min-h-11 items-center rounded-full border border-csk-gray/25 px-6 py-3 text-sm font-semibold text-csk-black transition-colors hover:border-csk-amber">
+        Lihat Portofolio
+      </a>
+      <a href="/kontak/" class="inline-flex min-h-11 items-center rounded-full border border-csk-gray/25 px-6 py-3 text-sm font-semibold text-csk-black transition-colors hover:border-csk-amber">
+        Hubungi CSK
+      </a>
+    </nav>
   </section>
 </Base>

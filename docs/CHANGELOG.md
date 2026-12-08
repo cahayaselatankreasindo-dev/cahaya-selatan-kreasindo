@@ -1,3 +1,10 @@
+## 2026-12-09 - Improve 404 recovery and metadata validation
+
+- Marked the custom 404 page as noindex and removed its canonical link to avoid indexing broken request paths.
+- Added direct recovery links from the 404 page to the homepage, services, portfolio, and contact page.
+- Shortened the POSM service and privacy-page search descriptions.
+- Expanded regression coverage for product and service snippets, product-specific terms, privacy metadata, and 404 recovery behavior.
+
 ## 2026-12-09 - SEO metadata refresh from production crawl
 
 - Shortened the homepage title and meta descriptions on the POSM guide, service hub, service-area page, contact page, existing portfolio case study, and product catalog.

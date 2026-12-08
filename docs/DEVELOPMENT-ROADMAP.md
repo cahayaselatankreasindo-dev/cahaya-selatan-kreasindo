@@ -32,10 +32,11 @@
 ## PHASE 5 - LEAD GENERATION [IN PROGRESS]
 
 - [COMPLETED] CTA WhatsApp berkonteks (`waLink(msg)`) per halaman/layanan/FAQ
-- [COMPLETED] Form penawaran pada 17 halaman detail produk; nama, nomor WhatsApp, spesifikasi, persetujuan, dan metadata referensi dicatat ke D1 lalu disiapkan ke WhatsApp
+- [COMPLETED] Form penawaran pada 17 halaman detail produk meneruskan data ke Apps Script/Google Sheets, lalu menyiapkan pesan WhatsApp; file referensi tetap dilampirkan manual di WhatsApp
 - [COMPLETED] Referensi foto/PDF dapat dibagikan via Web Share API pada browser yang mendukung; fallback lampiran manual di WhatsApp
 - [NOT STARTED] Upload langsung ke penyimpanan website (R2 belum aktif pada akun Cloudflare); tidak ada file yang disimpan di server
-- [COMPLETED] D1 production + preview, tabel lead/status history/rate limit, Pages binding `DB`\n- [IN PROGRESS] API intake `POST /api/quotes` + dashboard `/admin/` + protected API `/admin/api/quotes`; `GET /api/health` verifies D1 binding; perlu deploy dan uji produksi\n- [BLOCKED] Proteksi dashboard melalui Cloudflare Access; perlu hostname, AUD, dan email admin yang disetujui\n- [BLOCKED] Upload lampiran langsung ke R2; akun meminta aktivasi R2 melalui Dashboard
+- [COMPLETED] D1 production + preview, tabel lead/status history/rate limit, Pages binding `DB`\n- [COMPLETED] Endpoint aktif `POST /api/lead` memvalidasi input, memakai D1 untuk pembatasan 10 pengiriman per IP per hari, lalu meneruskan prospek ke Apps Script/Google Sheets
+- [IN PROGRESS] Dashboard `/admin/` membaca D1, sedangkan form publik aktif menulis ke Google Sheets; tentukan dan implementasikan sinkronisasi atau satu sumber data sebelum dashboard dianggap menerima prospek live\n- [BLOCKED] Proteksi dashboard melalui Cloudflare Access; perlu hostname, AUD, dan email admin yang disetujui\n- [BLOCKED] Upload lampiran langsung ke R2; akun meminta aktivasi R2 melalui Dashboard
 
 ## PHASE 6 - SEO [IN PROGRESS]
 
@@ -74,7 +75,7 @@ Lanjutkan uji visual pada viewport 360 px dan 390 px serta ukur Core Web Vitals;
 - D1 resources created in APAC and bound to the Pages project for production and preview.
 - Database schema created: quote requests, status history, and daily rate-limit records.
 - Rate-limit secret stored as Pages secret in both environments.
-- Public intake and admin endpoints are implemented in Pages Functions. Production behavior must be verified after the next deployment.
+- Active public intake `POST /api/lead` proxies to Apps Script/Google Sheets; D1 `quote_rate_limits` provides daily IP-hash rate limiting. The separate `POST /api/quotes` endpoint and admin dashboard use D1 but are not connected to the current public form.
 - Admin data access remains fail-closed until Access application and Allow policy are configured.
 - R2 file storage remains blocked until account-level R2 activation.
 

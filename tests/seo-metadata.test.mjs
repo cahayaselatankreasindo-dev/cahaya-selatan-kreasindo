@@ -68,7 +68,7 @@ test('404 page is noindex and offers useful recovery links', () => {
   const base = readSource('src/layouts/Base.astro');
   const notFound = readSource('src/pages/404.astro');
   assert.match(base, /noindex = false/);
-  assert.match(base, /name="robots" content="noindex, nofollow"/);
+  assert.match(base, /name="robots" content="noindex, follow"/);
   assert.match(notFound, /noindex=\{true\}/);
   for (const path of ['/', '/layanan/', '/portofolio/', '/kontak/']) {
     assert.ok(notFound.includes('href="' + path + '"'), 'Missing 404 recovery link: ' + path);

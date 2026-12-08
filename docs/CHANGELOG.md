@@ -108,7 +108,7 @@
 
 ## 2026-12-09 - Improve 404 recovery and indexing signals
 
-- Marked the custom 404 page as `noindex, nofollow` and removed its canonical link so invalid request paths are not treated as canonical content.
+- Marked the custom 404 page as `noindex, follow` and removed its canonical link so invalid request paths are not treated as canonical content.
 - Added direct recovery links from the 404 page to the homepage, service catalog, portfolio, and contact page.
 - Added a regression test for the 404 robots directive and recovery links.
 

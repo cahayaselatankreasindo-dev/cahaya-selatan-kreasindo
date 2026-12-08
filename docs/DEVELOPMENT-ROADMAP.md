@@ -59,12 +59,13 @@
 
 - [COMPLETED] Gambar utama dan galeri berbasis `Picture.astro` menggunakan `astro:assets` dengan varian responsif 400/800/1200 px; gambar hero memakai eager loading + fetch priority tinggi, gambar bawah lipatan lazy-loaded
 - [COMPLETED] Menghapus generator gambar responsif yang tidak memiliki consumer dan hook build/dev terkait
-- [IN PROGRESS] Audit visual mobile dan pengukuran Lighthouse/Core Web Vitals; belum ada hasil lab/field metric yang tervalidasi
+- [BLOCKED: CREDITS] Technical crawl completed for 50 URLs with zero issues; Lighthouse was requested for 10 pages on mobile and desktop, but all 20 measurements returned `INSUFFICIENT_CREDITS`. Core Web Vitals remain unverified.
 
 ## PHASE 8 - ANALYTICS [IN PROGRESS]
 
 - [COMPLETED] GA4 dipasang hanya pada hostname produksi kanonis; Cloudflare Pages preview dan host lokal dikecualikan. Event klik WhatsApp dan klik layanan dari artikel tetap aktif.
-- [IN PROGRESS] Validasi event di GA4 DebugView dan pemeriksaan duplikasi konversi
+- [IN PROGRESS] Validate events in GA4 DebugView and check for duplicate conversions.
+- [OWNER ACTION] Mark the already-implemented `generate_lead` event as a GA4 key event. Current key-event reporting counts `klik_whatsapp` (5 organic key events in 2026-09-05 to 2026-12-05), while `generate_lead` is not yet in the active key-event list.
 - [NOT STARTED] Monitoring error frontend
 
 ## PHASE 9 - SECURITY AND RELIABILITY [IN PROGRESS]
@@ -79,7 +80,7 @@
 
 ## CURRENT PRIORITY
 
-- [COMPLETED] Re-crawl 50 production URLs after the latest SEO changes: all 50 returned HTTP 200 and the audit reported zero technical issues. Lighthouse was not run, so Core Web Vitals remain unverified.
+- [COMPLETED] Re-crawl 50 production URLs after the latest SEO changes: all 50 returned HTTP 200 and the audit reported zero technical issues. Lighthouse was requested for 10 pages on mobile and desktop, but all 20 measurements returned `INSUFFICIENT_CREDITS`; Core Web Vitals remain unverified.
 - [COMPLETED] IndexNow production notifier runs only after a successful Cloudflare Pages production check and submitted all 52 sitemap URLs successfully (HTTP 200).
 - [COMPLETED] LocalBusiness JSON-LD uses a verified contact point, keeps social URLs in `sameAs`, and omits unsupported `priceRange` and self-review `AggregateRating` markup.
 - [COMPLETED] GA4 initializes only on the canonical production hostname, excluding Cloudflare Pages preview hosts and local hosts.

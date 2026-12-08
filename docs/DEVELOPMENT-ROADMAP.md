@@ -44,6 +44,12 @@
 
 ## PHASE 6 - SEO [IN PROGRESS]
 
+- [COMPLETED] Added unique 70–160 character meta descriptions to all 17 product detail pages and connected them to the page metadata.
+- [COMPLETED] Refined the homepage, service hub, area, contact, POSM guide, catalog, and Channel 512 metadata.
+- [COMPLETED] Shortened three long-tail blog titles while preserving their main search intent.
+- [IN PROGRESS] Re-crawl the production site after deployment and verify the final title, description, canonical, and HTTP status for each URL.
+- [NOT STARTED] Validate indexing, query performance, and conversion data in Google Search Console.
+
 - [COMPLETED] Title/description/canonical/OG/Twitter per halaman, sitemap, robots, llms.txt, LocalBusiness+Breadcrumb+FAQ schema
 - [COMPLETED] Crawl 24 URL sitemap dan 40 tautan internal: seluruh 24 path internal terdaftar di sitemap, tanpa redirect mismatch pada URL yang diuji
 - [IN PROGRESS] Tagline/JSON-LD/footer masih perlu audit konsistensi copy

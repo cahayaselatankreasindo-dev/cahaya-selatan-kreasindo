@@ -48,6 +48,13 @@ Setiap halaman punya title + description sendiri.
 - `og-image.jpg` masih palet biru lama (generator `scripts/og-image.mjs` juga).
 - Tanpa `404.astro`; tanpa keyword research; tanpa analytics/Search Console di repo.
 
+## Search-result metadata refresh (2026-12-09)
+
+- Added a dedicated `metaDescription` field to all 17 product detail records and connected it to each product page's description tag.
+- Refined snippets for the homepage, service hub, service area, contact page, POSM guide, product catalog, and Channel 512 case study.
+- Shortened three long-tail blog titles without removing their primary topic terms.
+- Re-run a production crawl and inspect Google Search Console after deployment. Do not treat title/description length checks as evidence of indexing or ranking.
+
 ## Portfolio Case Studies (2026-12-09)
 
 - `/llms.txt` now lists published guides and case-study pages in addition to services, products, and portfolio entries.

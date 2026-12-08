@@ -93,6 +93,14 @@
 - Batas verifikasi: simulasi viewport perangkat dan pengukuran Lighthouse/Core Web Vitals belum dijalankan; perbaikan mobile di atas berdasarkan audit kode dan verifikasi deployment.
 # CHANGELOG.md - Cahaya Selatan Kreasindo
 
+## 2026-12-09 - Refine search-result metadata
+
+- Added unique, concise meta descriptions to all 17 product detail pages without changing their on-page descriptions or Service structured data.
+- Shortened the homepage, service hub, service-area, contact, POSM guide, product catalog, and Channel 512 case-study snippets while preserving their main service and location terms.
+- Tightened three long-tail article titles while retaining their primary search topics.
+- Added a regression test for product metadata presence, length, uniqueness, and title length.
+- Production recrawl and Google Search Console validation remain follow-up checks; metadata edits alone do not prove indexing or ranking gains.
+
 ## 2026-12-09 - Match the mini-counter guide image to its subject
 
 - Replaced the unrelated Happy Cat tabletop display image with the documented Beco mini counter already used in the CSK portfolio.

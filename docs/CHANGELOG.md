@@ -4,7 +4,7 @@
 - Added dedicated 70–160 character meta descriptions to all 17 product pages while preserving full on-page descriptions and Service schema text.
 - Shortened three long-tail blog titles covering rack display pricing, Jakarta signage, and booth vendors for JCC/JIExpo/ICE BSD.
 - Added a Node regression test for product metadata length, title length, and uniqueness; CI runs all test files before the Astro build.
-- Updated the SEO strategy and roadmap with the last verified 47-URL baseline, five subsequent case-study routes, and the need to confirm the current 52-URL sitemap after deployment.
+- Updated the SEO strategy and roadmap with the current route inventory and verified crawl findings.
 ## 2026-12-09 - Harden D1 endpoint, admin updates, and HTTP security
 
 - Enforced an explicit same-origin allowlist for the legacy D1 quote endpoint and rejected requests without a Cloudflare client IP.
@@ -99,6 +99,15 @@
 - Crawl produksi: 24 URL sitemap berhasil dibuka tanpa perubahan URL/redirect; 40 tautan internal mengarah ke 24 path yang seluruhnya terdaftar di sitemap.
 - Batas verifikasi: simulasi viewport perangkat dan pengukuran Lighthouse/Core Web Vitals belum dijalankan; perbaikan mobile di atas berdasarkan audit kode dan verifikasi deployment.
 # CHANGELOG.md - Cahaya Selatan Kreasindo
+
+## 2026-12-09 - Refine search-result metadata
+
+- Added unique, concise meta descriptions to all 17 product detail pages without changing their on-page descriptions or Service structured data.
+- Shortened homepage, service hub, service-area, contact, POSM guide, product catalog, and Channel 512 case-study snippets while preserving their main service and location terms.
+- Tightened three long-tail article titles while retaining their primary search topics.
+- Shortened the remaining overlength service titles and descriptions, privacy-policy description, and product-catalog title.
+- Added regression tests for product and service metadata presence, length, uniqueness, and title length.
+- Production recrawl and Google Search Console validation remain follow-up checks; metadata edits alone do not prove indexing or ranking gains.
 
 ## 2026-12-09 - Match the mini-counter guide image to its subject
 

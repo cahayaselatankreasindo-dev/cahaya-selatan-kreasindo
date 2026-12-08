@@ -4,7 +4,7 @@
 
 ## Current SEO Status (CONFIRMED)
 
-Baseline sitemap terakhir yang tercatat memuat 47 URL setelah artikel mini-counter diterbitkan, tetapi sebelum lima halaman studi kasus berbasis data ditambahkan. Crawl penuh sebelumnya memeriksa 46 URL: seluruhnya HTTP 200, setiap halaman memiliki title, description, dan H1, tanpa duplikasi metadata serta tanpa halaman di bawah 180 kata. Artikel mini-counter diuji terpisah dan mengembalikan HTTP 200. Lima halaman studi kasus baru membawa jumlah yang diharapkan menjadi 52 URL publik; hitung ulang sitemap produksi setelah deployment terbaru untuk memastikan jumlah aktual.
+Sumber route terbaru menghasilkan 51 URL publik yang diharapkan: 47 URL pada sitemap sebelum perluasan portofolio, ditambah 4 halaman studi kasus dari `caseStudies`. Full crawl 46 URL sebelum penambahan studi kasus menemukan HTTP 200, title, description, dan H1 pada setiap halaman, tanpa duplikasi metadata atau halaman di bawah 180 kata. Artikel mini-counter juga diuji langsung dan mengembalikan HTTP 200.
 
 ## Existing SEO Implementation (CONFIRMED)
 
@@ -46,6 +46,14 @@ Baseline sitemap terakhir yang tercatat memuat 47 URL setelah artikel mini-count
 - Audit metadata menemukan 4 title di atas 65 karakter dan 24 description di atas 165 karakter. PR metadata 2026-12-09 memadatkan homepage, halaman hub, area, kontak, portofolio, katalog, tiga judul artikel, dan 17 halaman produk.
 - Riset keyword formal dengan volume, tingkat persaingan, dan pemetaan intent masih perlu dilakukan.
 - Validasi Rich Results, status indeksasi Google Search Console, dan Core Web Vitals masih perlu diperiksa dari sumber masing-masing. Crawl HTTP 200 tidak membuktikan halaman sudah terindeks atau memperoleh ranking.
+
+## Search-result metadata refresh (2026-12-09)
+
+- Added a dedicated `metaDescription` field to all 17 product detail records and connected it to each product page's description tag.
+- Refined snippets for the homepage, service hub, service area, contact page, POSM guide, product catalog, Channel 512 case study, and privacy policy.
+- Shortened three long-tail blog titles while preserving their primary search intent.
+- Reduced the remaining overlength service titles/descriptions and the product catalog title. Regression tests enforce the chosen length limits.
+- Re-crawl production and inspect Google Search Console after deployment. Do not treat metadata length checks as evidence of indexing or ranking.
 
 ## Portfolio Case Studies (2026-12-09)
 

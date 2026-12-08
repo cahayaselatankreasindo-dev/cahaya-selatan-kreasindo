@@ -93,6 +93,45 @@ const contactMessage = 'Halo CSK, saya ingin konsultasi kebutuhan produksi.\\n\\
     </div>
   </section>
 
+  <section class="bg-white">
+    <div class="mx-auto max-w-7xl px-5 py-16 md:py-20">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-csk-amber-text">Persiapan Konsultasi</p>
+        <h2 class="mt-3 text-3xl font-bold leading-tight tracking-tight text-csk-black sm:text-4xl">Informasi singkat membuat pembahasan lebih terarah.</h2>
+        <p class="mt-5 text-sm leading-7 text-csk-gray sm:text-base">
+          Anda tidak harus memiliki gambar teknis lengkap untuk memulai konsultasi. Sampaikan gambaran kebutuhan terlebih dahulu. Tim CSK dapat membahas informasi yang masih perlu dilengkapi sebelum spesifikasi dan penawaran disusun.
+        </p>
+      </div>
+      <div class="mt-9 grid gap-8 md:grid-cols-2">
+        <div class="border-t border-csk-gray/25 pt-5">
+          <h3 class="text-base font-bold text-csk-black">Data yang sebaiknya disiapkan</h3>
+          <ul class="mt-4 space-y-3 text-sm leading-relaxed text-csk-gray">
+            {[
+              'Jenis kebutuhan dan fungsi produk, display, booth, atau signage',
+              'Perkiraan ukuran, jumlah unit, serta ukuran atau berat produk yang akan ditampilkan',
+              'Foto lokasi, denah, atau referensi desain jika tersedia',
+              'Pilihan material, finishing, warna, dan identitas brand yang perlu diikuti',
+              'Kota atau alamat pengiriman/pemasangan serta target waktu penggunaan',
+            ].map((item) => <li class="flex gap-2"><span class="text-csk-amber">—</span><span>{item}</span></li>)}
+          </ul>
+        </div>
+        <div class="border-t border-csk-gray/25 pt-5">
+          <h3 class="text-base font-bold text-csk-black">Apa yang terjadi setelah Anda menghubungi CSK?</h3>
+          <ol class="mt-4 space-y-4 text-sm leading-relaxed text-csk-gray">
+            <li><strong class="text-csk-black">1. Peninjauan kebutuhan.</strong> Informasi awal dibaca untuk memahami fungsi, jumlah, lokasi, dan target pekerjaan.</li>
+            <li><strong class="text-csk-black">2. Klarifikasi teknis.</strong> Tim membahas ukuran, material, finishing, gambar referensi, serta kebutuhan pengiriman atau instalasi yang belum jelas.</li>
+            <li><strong class="text-csk-black">3. Pembahasan penawaran.</strong> Ruang lingkup, spesifikasi, estimasi biaya, dan jadwal dibahas berdasarkan informasi yang telah disepakati.</li>
+          </ol>
+          <p class="mt-4 text-xs leading-relaxed text-csk-gray">Estimasi dan jadwal final bergantung pada kelengkapan brief, kompleksitas desain, jumlah unit, material, serta kondisi lokasi.</p>
+        </div>
+      </div>
+      <a href={waLink(contactMessage)} target="_blank" rel="noopener" data-cta-location="contact_preparation"
+         class="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-csk-amber-text underline-offset-4 hover:underline">
+        Kirim brief awal melalui WhatsApp <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
   <section class="bg-csk-white">
     <div class="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-[0.85fr_1.15fr] md:items-start md:py-20">
       <div>

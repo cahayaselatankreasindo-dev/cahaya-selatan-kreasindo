@@ -23,3 +23,14 @@ test('all product pages have unique, concise meta descriptions', () => {
 
   assert.equal(new Set(descriptions).size, descriptions.length, 'Product meta descriptions must be unique');
 });
+
+test('each product search description includes a product-specific term', () => {
+  for (const product of productDetails) {
+    const tokens = product.slug.split('-').filter((token) => token.length >= 4);
+    const description = product.metaDescription.toLowerCase();
+    assert.ok(
+      tokens.some((token) => description.includes(token)),
+      'Description should identify ' + product.slug
+    );
+  }
+});

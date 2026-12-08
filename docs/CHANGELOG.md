@@ -1,3 +1,9 @@
+## 2026-12-09 - Record measurement blockers accurately
+
+- Document that the fresh 50-page crawl returned HTTP 200 for every page with zero audit issues.
+- Record that Lighthouse was requested but all 20 device/page measurements failed with `INSUFFICIENT_CREDITS`; no Core Web Vitals are claimed.
+- Record the distinction between successful quote submissions (`generate_lead`) and WhatsApp handoffs (`klik_whatsapp`) in GA4, including the pending key-event configuration.
+
 ## 2026-12-09 - Align official social profiles across site entity signals
 
 - Add the existing public TikTok profile to the shared site configuration.

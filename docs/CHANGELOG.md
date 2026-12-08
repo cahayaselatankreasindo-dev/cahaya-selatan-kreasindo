@@ -1,3 +1,8 @@
+## 2026-12-09 - Trigger IndexNow from Cloudflare deployment completion
+
+- Switched the notifier trigger to the Cloudflare Pages `check_run` completion event, which reports the actual production build/deploy result in this repository.
+- Restricted execution to successful Cloudflare Pages checks for the `main` branch so preview deployments do not submit URLs.
+
 ## 2026-12-09 - Notify IndexNow after production deploy
 
 - Added a deployment-status workflow that submits the published sitemap URLs only after Cloudflare reports a successful production deployment.

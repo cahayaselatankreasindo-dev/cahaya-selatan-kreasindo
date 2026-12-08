@@ -1,21 +1,22 @@
 name: IndexNow Production Notification
 
 on:
-  deployment_status:
+  check_run:
+    types: [completed]
 
 permissions:
   contents: read
 
 jobs:
   notify:
-    if: github.event.deployment_status.state == 'success' && contains(github.event.deployment.environment, 'production')
+    if: github.event.check_run.name == 'Cloudflare Pages' && github.event.check_run.conclusion == 'success' && github.event.check_run.app.slug == 'cloudflare-workers-and-pages' && github.event.check_run.check_suite.head_branch == 'main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Check out the deployed commit
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.deployment.sha }}
+          ref: ${{ github.event.check_run.head_sha }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4

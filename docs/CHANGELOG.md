@@ -6,7 +6,8 @@
 - Updated product detail pages to use the dedicated metadata without shortening on-page product descriptions or structured data.
 - Tightened metadata descriptions on the homepage, service hub, service-area page, contact page, POSM guide, and product catalogue.
 - Shortened three long blog titles while preserving their core search intent.
-- Added automated regression checks for product metadata length, uniqueness, and completeness.
+- Added automated regression checks for product and service metadata length, uniqueness, and completeness.
+- Shortened two service SEO titles and refined the privacy-policy description for search snippets.
 
 ## 2026-12-09 - Harden D1 endpoint, admin updates, and HTTP security
 

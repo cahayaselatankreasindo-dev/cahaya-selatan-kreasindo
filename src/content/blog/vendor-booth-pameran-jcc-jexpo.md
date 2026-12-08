@@ -1,7 +1,8 @@
 ---
 title: "Vendor Booth Pameran JCC, JIExpo & ICE BSD: Checklist"
-description: "Apa yang perlu dicek saat memilih vendor booth pameran di JCC, JIExpo, ICE BSD? Dari gambar kerja, aturan venue, sampai jadwal loading."
+description: "Checklist memilih vendor booth pameran untuk JCC, JIExpo, dan ICE BSD. Cek gambar kerja, aturan venue, jadwal loading, instalasi, dan cakupan penawaran."
 pubDate: 2026-12-07
+updatedDate: 2026-12-09
 author: "Cahaya Selatan Kreasindo"
 image: "/assets/booth-exhibition/0452bbb6-c756-4e37-9c10-91a6274065b0.webp"
 imageAlt: "Booth pameran custom hasil produksi CSK"
@@ -10,108 +11,122 @@ relatedService: "/layanan/booth-pameran/"
 draft: false
 ---
 
-Memilih vendor booth pameran tidak hanya soal harga termurah atau desain paling bagus. Untuk venue seperti JCC, JIExpo Kemayoran, dan ICE BSD, vendor yang baik adalah yang memahami aturan venue, bisa mematuhi jadwal loading, dan memiliki tim produksi yang siap instalasi. Artikel ini memberikan checklist praktis sebelum Anda menandatangani kontrak booth.
+Memilih vendor booth pameran tidak cukup dengan membandingkan harga dan render 3D. Anda juga perlu memeriksa kemampuan produksi, gambar kerja, aturan venue, jadwal loading, serta pekerjaan yang termasuk dalam penawaran.
 
-## 1. Minta gambar kerja, bukan hanya render 3D
+Panduan ini membantu brand manager, tim procurement, event organizer, dan agensi menyiapkan pemeriksaan awal sebelum menunjuk vendor untuk pameran di Jakarta dan sekitarnya.
 
-Render 3D bagus untuk visualisasi, tetapi tidak cukup untuk produksi. Minta:
+## 1. Periksa portofolio dan ruang lingkup pekerjaan
 
-- Denah lantai dengan dimensi P × L.
-- Potongan tampak depan dan samping.
-- Detail sambungan rangka dan panel.
-- Peta titik listrik dan jalur kabel.
-- Daftar material utama (besi hollow, plywood/HPL, ACP, akrilik, LED).
+Lihat dokumentasi booth yang sudah diproduksi dan dipasang. Periksa apakah portofolio menampilkan tampilan keseluruhan, detail konstruksi, proses instalasi, dan hasil akhir. Tanyakan juga pekerjaan apa saja yang ditangani vendor dan mana yang melibatkan pihak lain.
 
-Jika vendor tidak bisa memberikan gambar kerja, besar kemungkinan booth akan direvisi di lokasi dan melewati deadline instalasi.
+Sebagai referensi, lihat [dokumentasi booth Jasa Tirta II untuk Pameran KIP 2025 di Hotel Bidakara](/portofolio/booth-jasa-tirta-ii-kip-2025/). Halaman tersebut menunjukkan dokumentasi booth dan detail pengerjaan yang tersedia, bukan spesifikasi teknis untuk semua proyek.
 
-## 2. Cek aturan venue sejak awal
+## 2. Minta gambar kerja, bukan hanya render 3D
 
-Setiap venue punya ketentuan berbeda:
+Render 3D membantu menyepakati tampilan. Workshop tetap memerlukan gambar teknis untuk menentukan ukuran, konstruksi, material, dan kebutuhan instalasi.
 
-- **JCC**: aturan ketinggian booth, beban lantai, dan jalur listrik sering berubah per event.
-- **JIExpo Kemayoran**: jadwal loading biasanya ketat; vendor perlu masuk sesuai slot.
-- **ICE BSD**: booth besar sering memerlukan engineering report dan asuransi.
+Sebelum produksi, minta atau sepakati dokumen yang relevan, seperti:
 
-Vendor yang berpengalaman akan bertanya detail ini di awal. Jika mereka hanya fokus pada desain tanpa menyinggung aturan venue, ada risiko konstruksi ditolak petugas keamanan gedung.
+- Denah booth dengan ukuran panjang dan lebar.
+- Tampak depan, samping, dan potongan yang diperlukan.
+- Dimensi keseluruhan serta pembagian panel.
+- Detail rangka, sambungan, dan bidang display.
+- Daftar material dan finishing utama.
+- Rencana titik listrik, lampu, dan jalur kabel jika digunakan.
+- Penempatan logo, grafis, layar, dan perangkat promosi.
 
-## 3. Tanyakan sistem konstruksi: sekali pakai atau knockdown
+Pastikan semua pihak bekerja dengan versi gambar yang sama. Perubahan setelah material dipotong atau produksi berjalan dapat memengaruhi biaya dan jadwal.
 
-Booth untuk satu event bisa dibuat sekali pakai dengan biaya lebih rendah. Namun, jika booth akan dipakai di pameran berikutnya, minta sistem **knockdown** yang memungkinkan:
+## 3. Periksa exhibitor manual dari venue
 
-- Rangka dibongkar tanpa merusak.
-- Panel dapat diganti saat branding berubah.
-- Packing lebih ringkas untuk transportasi.
-- Pemasangan ulang lebih cepat.
+JCC, JIExpo Kemayoran, dan ICE BSD tidak otomatis menggunakan ketentuan teknis yang sama. Persyaratan juga dapat berbeda antar acara. Gunakan exhibitor manual atau panduan teknis terbaru dari penyelenggara untuk memastikan:
 
-Biaya knockdown sedikit lebih tinggi, tetapi jauh lebih hemat daripada membangun booth baru setiap kali.
+- Batas tinggi dan batas area konstruksi booth.
+- Ketentuan beban lantai dan metode pemasangan.
+- Material yang diperbolehkan serta persyaratan keselamatan.
+- Kebutuhan instalasi listrik dan kapasitas daya.
+- Dokumen teknis yang harus diserahkan sebelum acara.
+- Jadwal kerja, akses pekerja, jalur barang, dan slot loading.
+- Ketentuan pembongkaran dan pengeluaran material.
 
-## 4. Pahami jadwal loading dan unloading
+Tanyakan sejak awal apakah acara memerlukan gambar struktur, persetujuan engineering, asuransi, atau dokumen tambahan. Jangan menganggap persyaratan satu venue atau satu acara berlaku untuk acara lainnya.
 
-Venue seperti JCC dan JIExpo hanya mengizinkan pekerjaan di luar jam operasional. Vendor yang andal akan:
+## 4. Tentukan booth sekali pakai atau knockdown
 
-- Menyebutkan slot loading yang sudah disepakati.
-- Menyiapkan tim standby sesuai jadwal.
-- Memiliki pengalaman bekerja di malam hari.
-- Menyediakan teknisi kelistrikan bersertifikat.
+Sampaikan apakah booth hanya digunakan untuk satu acara atau akan dipakai kembali. Informasi ini memengaruhi rancangan rangka, sambungan, panel grafis, metode packing, dan biaya.
 
-Jika vendor tidak bisa memastikan jadwal loading, ada risiko booth belum siap saat pameran dimulai.
+Untuk pemakaian berulang, sistem knockdown dapat dipertimbangkan. Pastikan vendor menjelaskan:
 
-## 5. Pastikan ada tim standby selama event
+- Komponen yang dapat dibongkar dan dipasang kembali.
+- Bagian grafis yang dapat diganti ketika kampanye berubah.
+- Cara memberi label dan mengemas setiap komponen.
+- Kebutuhan ruang penyimpanan setelah acara.
+- Pemeriksaan kondisi komponen sebelum digunakan kembali.
 
-Booth tidak selesai setelah instalasi. Selama event berlangsung, sering ada:
+Sistem knockdown tidak otomatis membuat semua bagian dapat digunakan tanpa perawatan. Komponen tetap perlu diperiksa setelah pembongkaran dan sebelum pemasangan berikutnya.
 
-- Penggantian grafis atau panel.
-- Perbaikan kabel yang longgar.
-- Penambahan spot lampu.
-- Perbaikan struktur akibat benturan.
+## 5. Pastikan jadwal loading dan instalasi tertulis
 
-Vendor yang profesional akan menawarkan opsi standby teknisi, atau setidaknya dapat dihubungi untuk perbaikan darurat.
+Jadwal instalasi mengikuti slot yang diberikan venue atau penyelenggara. Beberapa acara membatasi pekerjaan pada jam tertentu. Konfirmasikan jadwal resmi sebelum vendor menyusun rencana produksi dan pengiriman.
 
-## 6. Minta dokumentasi produksi
+Pastikan penawaran atau dokumen kerja menjelaskan:
 
-Dokumentasi menunjukkan kesiapan vendor. Perhatikan:
+- Tanggal produksi selesai dan pemeriksaan kualitas.
+- Waktu pengiriman ke venue.
+- Slot loading dan instalasi.
+- Penanggung jawab koordinasi dengan penyelenggara.
+- Jadwal pembongkaran dan pengeluaran material.
+- Kontak penanggung jawab saat pekerjaan berlangsung.
 
-- Foto booth dari workshop sebelum kirim.
-- Video proses instalasi di venue.
-- Foto hasil akhir saat event berlangsung.
+Jika jadwal berubah, minta konfirmasi tertulis agar tim brand, vendor, dan penyelenggara menggunakan informasi yang sama.
 
-Untuk referensi, lihat [portofolio booth CSK](/portofolio/) yang menampilkan dokumentasi dari proses produksi sampai booth terpasang.
+## 6. Bandingkan rincian penawaran
 
-## 7. Bandingkan cakupan, bukan hanya total
+Bandingkan komponen pekerjaan, bukan hanya total harga. Pastikan setiap penawaran menjelaskan apakah biaya berikut sudah termasuk:
 
-Saat membandingkan 2 vendor, pastikan keduanya memuat komponen yang sama:
+- Desain dan gambar kerja.
+- Rangka, panel, lantai, dan elemen konstruksi.
+- Grafis, cetak, dan aplikasi branding.
+- Lampu, perangkat listrik, dan instalasi jika diperlukan.
+- Transportasi dan packing.
+- Pemasangan serta pembongkaran.
+- Penyimpanan komponen setelah acara jika dibutuhkan.
+- Teknisi standby selama acara jika diminta.
 
-- Desain 3D dan gambar kerja
-- Rangka dan panel
-- Grafis / branding
-- Instalasi listrik
-- Transportasi
-- Pemasangan dan pembongkaran
-- Standby teknisi
+Minta vendor menuliskan pekerjaan yang tidak termasuk. Dengan begitu, Anda dapat membandingkan penawaran dengan cakupan yang setara dan mengurangi biaya tambahan yang tidak direncanakan.
 
-Vendor A Rp 150 juta tanpa instalasi listrik dan Vendor B Rp 180 juta lengkap bisa lebih ekonomis jangka panjang.
+## 7. Siapkan brief sebelum meminta estimasi
 
-## Kapan waktu terbaik menghubungi vendor?
+Informasi awal yang lengkap membantu vendor menilai kebutuhan dan mengajukan pertanyaan teknis yang tepat. Anda dapat menggunakan template berikut.
 
-Untuk pameran di JCC, JIExpo, atau ICE BSD, idealnya:
-
-- **4-6 minggu sebelum event**: brief dan gambar kerja.
-- **2-3 minggu sebelum event**: produksi selesai, quality check.
-- **3-5 hari sebelum event**: loading dan instalasi di venue.
-
-Vendor dengan jadwal padat seperti pameran internasional sering penuh 1-2 bulan sebelumnya.
+> **Nama brand dan acara:**  
+> **Venue dan kota:**  
+> **Tanggal acara:**  
+> **Ukuran area booth dan batas tinggi:**  
+> **Sisi booth yang terbuka:**  
+> **Tujuan booth dan aktivitas pengunjung:**  
+> **Jumlah petugas:**  
+> **Produk atau perangkat yang akan ditampilkan:**  
+> **Kebutuhan listrik dan penyimpanan:**  
+> **Booth sekali pakai atau knockdown:**  
+> **Referensi desain atau gambar kerja:**  
+> **Jadwal loading dan instalasi dari penyelenggara:**  
+> **Kebutuhan pembongkaran atau penyimpanan:**
 
 ## FAQ
 
-**Apakah CSK melayani venue di luar Jabodetabek?**
-Produksi tetap dilakukan di workshop Serpong. Untuk kota lain, pengiriman dan instalasi dapat dibahas berdasarkan lokasi dan jadwal.
+**Apakah CSK melayani proyek booth di luar Tangerang Selatan?**
 
-**Apakah booth CSK bisa dipakai untuk event berikutnya?**
-Bisa, jika dirancang modular dengan sistem knockdown. Sampaikan rencana ini sejak awal agar konstruksi disesuaikan.
+Kebutuhan booth di Jakarta dan area lain dapat dikonsultasikan. Pengiriman, pemasangan, biaya mobilisasi, dan jadwal dibahas berdasarkan lokasi serta ruang lingkup proyek.
 
-**Apakah CSK mengurus izin gedung?**
-CSK menyiapkan gambar kerja dan data teknis; pengurusan izin umumnya dilakukan oleh peserta pameran atau penyelenggara sesuai aturan venue.
+**Apakah booth dapat digunakan kembali untuk acara berikutnya?**
+
+Bisa dipertimbangkan melalui desain modular atau knockdown. Kelayakannya bergantung pada bentuk booth, material, sambungan, cara penyimpanan, dan kondisi komponen setelah acara.
+
+**Siapa yang mengurus persetujuan teknis venue?**
+
+Pembagian tanggung jawab perlu disepakati sejak awal. CSK dapat membahas gambar kerja dan data teknis sesuai ruang lingkup penawaran. Pengajuan dokumen dan persetujuan akhir mengikuti prosedur penyelenggara serta kesepakatan dengan klien.
 
 ---
 
-Butuh vendor booth pameran untuk event berikutnya? Kunjungi [layanan booth pameran & stand event CSK](/layanan/booth-pameran/).
+Butuh vendor untuk booth pameran dan stand event? Pelajari [layanan booth pameran custom CSK](/layanan/booth-pameran/) atau [hubungi tim CSK](/kontak/) untuk membahas brief proyek Anda.

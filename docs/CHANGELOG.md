@@ -1,3 +1,10 @@
+## 2026-12-09 - Improve technical accuracy in booth and signage guides
+
+- Rewrite the booth venue checklist to direct readers to the latest exhibitor manual instead of presenting venue requirements as universal.
+- Link the booth guide to the documented Jasa Tirta II case study.
+- Replace unsupported signage lifespan, component-failure, and fixed-dimension claims with practical checks for materials, electrical safety, weather protection, maintenance access, and warranty terms.
+- Add regression checks for these content-quality guardrails and update dates.
+
 ## 2026-12-09 - Improve portfolio case-study and contact-page usefulness
 
 - Add project-specific context and practical planning checklists to all five published portfolio case studies without inventing unrecorded project specifications.

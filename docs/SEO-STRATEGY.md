@@ -194,3 +194,10 @@ Windsor.ai is the strongest connector candidate for this work because its direct
 - Each case study provides a practical brief checklist for a similar project. These are planning considerations, not claims about the original project's exact materials, dimensions, or construction.
 - The About page now links the full service catalog and explains the production workflow from brief through delivery/installation.
 - The Contact page now helps prospective customers prepare useful information and explains the consultation sequence without promising unverified response times or delivery dates.
+
+
+## Technical accuracy in service guides (2026-12-09)
+
+- Venue-specific booth requirements are framed as items to verify against the current exhibitor manual for each event, not as universal rules for JCC, JIExpo, or ICE BSD.
+- The booth guide links to the documented Jasa Tirta II project as a relevant portfolio reference.
+- Signage guidance avoids fixed service-life, component-failure, and dimensional claims that vary by product and installation. It directs customers to confirm specifications, electrical safety, environmental protection, maintenance access, and warranty terms.

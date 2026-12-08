@@ -22,22 +22,22 @@ export const areas = [
   {
     name: 'Tangerang Selatan',
     detail:
-      'Workshop kami di Serpong, jadi Serpong, BSD, Pamulang, Ciputat, dan Bintaro adalah area harian kami. Survei lokasi dan pemasangan bisa dijadwalkan di hari yang sama.',
+      'Workshop kami berada di Serpong. Kebutuhan display, signage, dan pekerjaan custom untuk Serpong, BSD, Pamulang, Ciputat, Bintaro, dan sekitarnya dapat dikonsultasikan. Survei lokasi serta pemasangan dijadwalkan setelah kebutuhan dan lokasi proyek dikonfirmasi.',
   },
   {
     name: 'Tangerang & Kabupaten Tangerang',
     detail:
-      'Karawaci, Cikupa, Balaraja, dan sekitarnya. Pengiriman rak display dan neon box menggunakan armada sendiri.',
+      'Kebutuhan rak display, neon box, signage, dan branding outlet untuk Karawaci, Cikupa, Balaraja, dan sekitarnya dapat dikonsultasikan. Pengiriman dan pemasangan dibahas berdasarkan lokasi serta ruang lingkup proyek.',
   },
   {
     name: 'Jakarta',
     detail:
-      'Booth pameran di JCC, JIExpo Kemayoran, ICE BSD, dan aktivasi di mall Jakarta Selatan maupun Jakarta Pusat. Termasuk bongkar pasang di luar jam operasional mall.',
+      'Kebutuhan booth pameran dan aktivasi brand di venue seperti JCC, JIExpo Kemayoran, dan ICE BSD, serta area komersial Jakarta Selatan dan Jakarta Pusat, dapat dikonsultasikan. Jadwal pemasangan dan pembongkaran mengikuti ketentuan venue serta kesepakatan proyek.',
   },
   {
     name: 'Depok, Bogor & Bekasi',
     detail:
-      'Rak display ritel dan signage toko untuk area Jabodetabek timur dan selatan. Biaya kirim dihitung per proyek.',
+      'Kebutuhan rak display ritel dan signage toko untuk Depok, Bogor, Bekasi, dan sekitarnya dapat dikonsultasikan. Pengiriman, pemasangan, dan biaya mobilisasi dikonfirmasi berdasarkan lokasi serta ruang lingkup proyek.',
   },
 ];
 

@@ -25,3 +25,13 @@ test('allows a same-origin request to continue to Cloudflare Access authenticati
   assert.equal(response.status, 503);
   assert.match((await response.json()).message, /Cloudflare Access/);
 });
+
+import { onRequestGet as aliasList } from '../functions/api/admin/quotes.js';
+import { onRequestGet as canonicalList } from '../functions/admin/api/quotes.js';
+import { onRequestPatch as aliasPatch } from '../functions/api/admin/quotes/[id].js';
+import { onRequestPatch as canonicalPatch } from '../functions/admin/api/quotes/[id].js';
+
+test('legacy /api/admin routes reuse the canonical /admin/api handlers', () => {
+  assert.equal(aliasList, canonicalList);
+  assert.equal(aliasPatch, canonicalPatch);
+});

@@ -8,6 +8,14 @@ const statuses = ['new', 'contacted', 'quoted', 'won', 'lost', 'archived'];
 const clean = (value, max = 1000) => String(value ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 
 export async function onRequestPatch({ request, env, params }) {
+  const origin = request.headers.get('Origin');
+  if (!origin || origin !== new URL(request.url).origin) {
+    return json({ ok: false, message: 'Permintaan lintas situs tidak diizinkan.' }, 403);
+  }
+  if (!request.headers.get('content-type')?.toLowerCase().includes('application/json')) {
+    return json({ ok: false, message: 'Format permintaan tidak didukung.' }, 415);
+  }
+
   const auth = await requireAdmin(request, env);
   if (!auth.ok) return auth.response;
   if (!env.DB) return json({ ok: false, message: 'Database dashboard belum terhubung.' }, 503);
@@ -15,7 +23,12 @@ export async function onRequestPatch({ request, env, params }) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ ok: false, message: 'ID permintaan tidak valid.' }, 400);
 
   let body;
-  try { body = await request.json(); } catch { return json({ ok: false, message: 'Format data tidak valid.' }, 400); }
+  try {
+    const raw = await request.text();
+    if (new TextEncoder().encode(raw).byteLength > 4_000) return json({ ok: false, message: 'Data permintaan terlalu besar.' }, 413);
+    body = JSON.parse(raw);
+  } catch { return json({ ok: false, message: 'Format data tidak valid.' }, 400); }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ ok: false, message: 'Format data tidak valid.' }, 400);
   const nextStatus = String(body.status || '');
   if (!statuses.includes(nextStatus)) return json({ ok: false, message: 'Status tidak dikenal.' }, 400);
   const note = clean(body.note, 1000);

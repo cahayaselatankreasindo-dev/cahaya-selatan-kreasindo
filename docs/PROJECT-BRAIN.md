@@ -3,6 +3,19 @@
 > Master document. Sumber kebenaran untuk AI agent dan developer.
 > Aturan baca: bagian **CONFIRMED** = fakta dari repo. Bagian **RECOMMENDED** = usulan, bukan keputusan.
 
+## Verified implementation snapshot (2026-12-09)
+
+This snapshot supersedes older dated status notes below when they conflict.
+
+- Production is deployed on Cloudflare Pages at `https://cahayaselatankreasindo.my.id`; the active `main` commit after the lead-intake hardening batch is `57e084d`.
+- Public quote forms on product pages submit to `POST /api/lead`, which validates requests, applies a 10-per-IP daily limit using a keyed IP hash in D1, and forwards validated leads to Google Apps Script/Google Sheets.
+- The separate `POST /api/quotes` endpoint writes to D1 and is not used by the current public form. It is being hardened independently; it must not be treated as the live source of public leads.
+- `/admin/` reads D1 through `/admin/api/quotes`. It does not currently receive the Google Sheets leads automatically. Do not represent the dashboard as a live inbox until a deliberate synchronization or single-source migration is implemented and tested.
+- Cloudflare Access environment configuration and the Access application/policy remain prerequisites for admin access. R2 uploads remain unavailable until the account enables and binds R2.
+- GitHub Actions runs Node regression tests and the Astro static build before a change is accepted.
+- Static-site HTTP security headers are defined in `public/_headers`; no strict Content-Security-Policy is set until the actual third-party script and embed requirements are audited.
+
+
 ## Project Identity (CONFIRMED)
 
 - **Nama:** Cahaya Selatan Kreasindo (CSK)

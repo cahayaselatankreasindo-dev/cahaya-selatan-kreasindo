@@ -40,7 +40,10 @@ export async function requireAdmin(request, env) {
     const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
     if (!audiences.includes(env.ACCESS_AUD)) return unauthorized('Audience token tidak cocok.');
 
-    const jwksResponse = await fetch(issuer + '/cdn-cgi/access/certs', { cf: { cacheTtl: 300, cacheEverything: true } });
+    const jwksResponse = await fetch(issuer + '/cdn-cgi/access/certs', {
+      cf: { cacheTtl: 300, cacheEverything: true },
+      signal: AbortSignal.timeout(5000),
+    });
     if (!jwksResponse.ok) return unauthorized('Kunci verifikasi Cloudflare Access tidak dapat diambil.');
     const jwks = await jwksResponse.json();
     const jwk = (jwks.keys || []).find((key) => key.kid === header.kid && key.kty === 'RSA');

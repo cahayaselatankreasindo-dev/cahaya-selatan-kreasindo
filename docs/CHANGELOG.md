@@ -2,7 +2,7 @@
 
 - Marked the custom 404 page as noindex and removed its canonical link to avoid indexing broken request paths.
 - Added direct recovery links from the 404 page to the homepage, services, portfolio, and contact page.
-- Shortened the POSM service and privacy-page search descriptions; shortened the product catalog title.
+- Shortened the POSM service description, two service titles, privacy-page description, and product catalog title.
 - Expanded regression coverage for product and service snippets, product-specific terms, privacy metadata, and 404 recovery behavior.
 
 ## 2026-12-09 - SEO metadata refresh from production crawl

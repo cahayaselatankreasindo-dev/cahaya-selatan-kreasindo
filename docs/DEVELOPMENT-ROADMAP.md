@@ -25,7 +25,7 @@
 
 ## PHASE 4 - PORTFOLIO [COMPLETED dengan catatan]
 
-- [COMPLETED] Dedicated detail pages for four documented projects: Jasa Tirta II, Potens, Bioxsine, and Kavo House.
+- [COMPLETED] Dedicated detail pages for five documented projects: Jasa Tirta II, Beco, Potens, Bioxsine, and Kavo House.
 - [COMPLETED] Portfolio image links connect each documented project to its detail page; existing Slow Move Bazaar case study remains intact.
 - [IN PROGRESS] Synchronize the homepage featured portfolio and full portfolio sources.
 
@@ -47,7 +47,7 @@
 - [COMPLETED] Title/description/canonical/OG/Twitter per halaman, sitemap, robots, llms.txt, LocalBusiness+Breadcrumb+FAQ schema
 - [COMPLETED] Full crawl 46 URL sebelum perluasan portofolio: seluruhnya HTTP 200, title/description unik, H1 tersedia, dan tidak ada halaman di bawah 180 kata; artikel mini-counter diverifikasi langsung HTTP 200. Lima halaman studi kasus ditambahkan sesudah baseline tersebut; sitemap terbaru perlu dihitung ulang setelah deployment.
 - [COMPLETED] Penambahan 5 halaman studi kasus melalui `caseStudies`; total route publik yang diharapkan menjadi 52 termasuk halaman Channel 512 yang sudah ada
-- [IN PROGRESS] Metadata refresh memadatkan 4 title panjang dan 24 description panjang; re-crawl final setelah deployment untuk verifikasi
+- [IN PROGRESS] Metadata refresh memadatkan 7 title panjang dan 26 description panjang, termasuk dua title layanan, deskripsi POSM, dan kebijakan privasi; re-crawl final setelah deployment untuk verifikasi
 - [IN PROGRESS] Re-crawl metadata final setelah deployment dan validasi Rich Results
 - [NOT STARTED] Keyword research formal, pemetaan intent, dan evaluasi Google Search Console
 

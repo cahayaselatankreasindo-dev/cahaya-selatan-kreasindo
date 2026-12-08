@@ -43,7 +43,7 @@ Baseline sitemap terakhir yang tercatat memuat 47 URL setelah artikel mini-count
 ## Outstanding SEO Work (CONFIRMED - 2026-12-09)
 
 - Sumber route terbaru menghasilkan 51 URL publik yang diharapkan: 47 URL pada sitemap sebelum perluasan portofolio, ditambah 4 halaman studi kasus. Full crawl 46 URL sebelum penambahan studi kasus menemukan HTTP 200, title/description/H1 tersedia, metadata unik, dan tidak ada halaman di bawah 180 kata. Artikel mini-counter terbaru diuji langsung dengan HTTP 200.
-- Audit metadata menemukan 4 title di atas 65 karakter dan 24 description di atas 165 karakter. PR metadata 2026-12-09 memadatkan homepage, halaman hub, area, kontak, portofolio, katalog, tiga judul artikel, dan 17 halaman produk.
+- Audit metadata menemukan 7 title di atas 65 karakter dan 26 description di atas 165 karakter. Pembaruan 2026-12-09 memadatkan homepage, halaman hub, area, kontak, POSM, portofolio, katalog, kebijakan privasi, tiga judul artikel, dan 17 halaman produk.
 - Riset keyword formal dengan volume, tingkat persaingan, dan pemetaan intent masih perlu dilakukan.
 - Validasi Rich Results, status indeksasi Google Search Console, dan Core Web Vitals masih perlu diperiksa dari sumber masing-masing. Crawl HTTP 200 tidak membuktikan halaman sudah terindeks atau memperoleh ranking.
 
@@ -51,7 +51,7 @@ Baseline sitemap terakhir yang tercatat memuat 47 URL setelah artikel mini-count
 
 - `/llms.txt` now lists published guides and case-study pages in addition to services, products, and portfolio entries.
 
-- Added dedicated project detail pages for documented work: Jasa Tirta II, Potens, Bioxsine, and Kavo House.
+- Added dedicated project detail pages for documented work: Jasa Tirta II, Beco, Potens, Bioxsine, and Kavo House.
 - Each page links to the relevant service page and uses only existing portfolio images/captions. No sales, reach, or campaign-performance outcomes are claimed without evidence.
 - The main portfolio links to each case study from the matching project image. Sitemap inclusion is handled by the Astro static build.
 

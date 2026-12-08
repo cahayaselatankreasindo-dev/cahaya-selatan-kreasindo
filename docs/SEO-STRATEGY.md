@@ -42,10 +42,17 @@ Baseline sitemap terakhir yang tercatat memuat 47 URL setelah artikel mini-count
 
 ## Outstanding SEO Work (CONFIRMED - 2026-12-09)
 
-- Sumber route terbaru menghasilkan 51 URL publik yang diharapkan: 47 URL pada sitemap sebelum perluasan portofolio, ditambah 4 halaman studi kasus. Full crawl 46 URL sebelum penambahan studi kasus menemukan HTTP 200, title/description/H1 tersedia, metadata unik, dan tidak ada halaman di bawah 180 kata. Artikel mini-counter terbaru diuji langsung dengan HTTP 200.
+- Sumber route terbaru menghasilkan 52 URL publik yang diharapkan: baseline 47 URL sebelum lima halaman studi kasus berbasis data ditambahkan. Full crawl 46 URL sebelum perluasan studi kasus menemukan HTTP 200, title/description/H1 tersedia, metadata unik, dan tidak ada halaman di bawah 180 kata. Artikel mini-counter terbaru diuji langsung dengan HTTP 200; hitung ulang sitemap produksi tetap diperlukan setelah deployment.
 - Audit metadata menemukan 4 title di atas 65 karakter dan 24 description di atas 165 karakter. PR metadata 2026-12-09 memadatkan homepage, halaman hub, area, kontak, portofolio, katalog, tiga judul artikel, dan 17 halaman produk.
 - Riset keyword formal dengan volume, tingkat persaingan, dan pemetaan intent masih perlu dilakukan.
 - Validasi Rich Results, status indeksasi Google Search Console, dan Core Web Vitals masih perlu diperiksa dari sumber masing-masing. Crawl HTTP 200 tidak membuktikan halaman sudah terindeks atau memperoleh ranking.
+
+## Service and privacy snippet follow-up (2026-12-09)
+
+- Shortened the POSM service description, rack-display service title, and visual-merchandising service title to fit the target snippet limits while preserving core service terms.
+- Added a concise privacy-policy description and aligned the product catalog title with POSM and acrylic display search intent.
+- Regression tests now check all seven service titles and descriptions, all 17 product descriptions, product-specific terms, the privacy description, and the catalog title.
+- Re-crawl the deployed site before claiming indexing or ranking improvement.
 
 ## Portfolio Case Studies (2026-12-09)
 

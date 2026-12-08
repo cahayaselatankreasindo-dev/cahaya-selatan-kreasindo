@@ -48,6 +48,8 @@
 - [COMPLETED] Full crawl 46 URL sebelum perluasan portofolio: seluruhnya HTTP 200, title/description unik, H1 tersedia, dan tidak ada halaman di bawah 180 kata; artikel mini-counter diverifikasi langsung HTTP 200. Lima halaman studi kasus ditambahkan sesudah baseline tersebut; sitemap terbaru perlu dihitung ulang setelah deployment.
 - [COMPLETED] Penambahan 5 halaman studi kasus melalui `caseStudies`; total route publik yang diharapkan menjadi 52 termasuk halaman Channel 512 yang sudah ada
 - [IN PROGRESS] Metadata refresh memadatkan 4 title panjang dan 24 description panjang; re-crawl final setelah deployment untuk verifikasi
+- [COMPLETED] Refined POSM, rack-display, and visual-merchandising service snippets; added privacy-policy metadata and aligned the product-catalog title.
+- [COMPLETED] Expanded metadata regression coverage to all seven service pages, 17 product pages, privacy policy, and catalog.
 - [IN PROGRESS] Re-crawl metadata final setelah deployment dan validasi Rich Results
 - [NOT STARTED] Keyword research formal, pemetaan intent, dan evaluasi Google Search Console
 

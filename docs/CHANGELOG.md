@@ -1,3 +1,9 @@
+## 2026-12-09 - Complete service and privacy search snippets
+
+- Shortened POSM, rack-display, and visual-merchandising service metadata while preserving primary service and location terms.
+- Added a concise privacy-policy meta description and refined the product catalog title.
+- Expanded regression checks to cover all seven service snippets, all 17 product descriptions, product-specific terms, privacy metadata, and catalog title length.
+
 ## 2026-12-09 - SEO metadata refresh from production crawl
 
 - Shortened the homepage title and meta descriptions on the POSM guide, service hub, service-area page, contact page, existing portfolio case study, and product catalog.

@@ -119,6 +119,22 @@ test('local business schema uses verified contact details without self-serving r
   assert.doesNotMatch(base, /aggregateRating|priceRange/);
 });
 
+test('booth and signage guides avoid unsupported venue-wide and product-lifespan claims', () => {
+  const booth = readSource('src/content/blog/vendor-booth-pameran-jcc-jexpo.md');
+  const signage = readSource('src/content/blog/jasa-neon-box-signage-jakarta.md');
+  assert.match(booth, /exhibitor manual atau panduan teknis terbaru/);
+  assert.match(booth, /Persyaratan juga dapat berbeda antar acara/);
+  assert.match(booth, /booth-jasa-tirta-ii-kip-2025/);
+  assert.doesNotMatch(booth, /loading biasanya ketat|ICE BSD: booth besar sering memerlukan engineering report dan asuransi/);
+  for (const unsupportedClaim of ['5-10 tahun', '5-8 tahun', 'setelah 1 tahun', '10-15 cm']) {
+    assert.ok(!signage.includes(unsupportedClaim), 'Unqualified signage lifespan or dimension claim remains: ' + unsupportedClaim);
+  }
+  assert.match(signage, /ketentuan garansi/);
+  assert.match(signage, /IP rating/);
+  assert.match(booth, /updatedDate: 2026-12-09/);
+  assert.match(signage, /updatedDate: 2026-12-09/);
+});
+
 test('all portfolio case studies include unique project context and a useful planning brief', () => {
   assert.equal(caseStudies.length, 5, 'Expected the complete CSK case-study catalog');
   for (const study of caseStudies) {

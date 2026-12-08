@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { productDetails, serviceDetails } from '../src/site.js';
+import { areas, productDetails, serviceDetails } from '../src/site.js';
 
 const readSource = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
@@ -73,4 +73,25 @@ test('404 page is noindex and offers useful recovery links', () => {
   for (const path of ['/', '/layanan/', '/portofolio/', '/kontak/']) {
     assert.ok(notFound.includes('href="' + path + '"'), 'Missing 404 recovery link: ' + path);
   }
+});
+
+test('service-area copy stays within verified operating claims', () => {
+  const details = areas.map((area) => area.detail).join(' ').toLowerCase();
+  for (const unsupportedClaim of [
+    'di hari yang sama',
+    'armada sendiri',
+    'di luar jam operasional mall',
+    'area harian kami',
+  ]) {
+    assert.ok(!details.includes(unsupportedClaim), 'Unsupported service promise remains: ' + unsupportedClaim);
+  }
+
+  for (const areaName of ['Tangerang Selatan', 'Tangerang & Kabupaten Tangerang', 'Jakarta', 'Depok, Bogor & Bekasi']) {
+    assert.ok(areas.some((area) => area.name === areaName), 'Missing service area: ' + areaName);
+  }
+
+  const areaPage = readSource('src/pages/area-layanan.astro');
+  assert.match(areaPage, /Pengiriman dan pemasangan disepakati dalam ruang lingkup penawaran/);
+  assert.match(areaPage, /Kelayakan pengiriman, kebutuhan pemasangan, dan biaya mobilisasi ditentukan/);
+  assert.doesNotMatch(areaPage, /dikerjakan oleh tim CSK sesuai ruang lingkup pekerjaan/);
 });

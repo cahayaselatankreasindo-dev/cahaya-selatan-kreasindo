@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Picture from '../components/Picture.astro';
 import WaIcon from '../components/WaIcon.astro';
-import { waLink } from '../site.js';
+import { waLink, serviceDetails } from '../site.js';
 ---
 
 <Base
@@ -120,6 +120,54 @@ import { waLink } from '../site.js';
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="mx-auto max-w-7xl px-5 py-16 md:py-20">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-csk-amber-text">Lingkup Produksi</p>
+        <h2 class="mt-3 text-3xl font-bold leading-tight tracking-tight text-csk-black sm:text-4xl">Satu workshop untuk beragam kebutuhan visual brand.</h2>
+        <p class="mt-5 text-sm leading-7 text-csk-gray sm:text-base">
+          Kebutuhan setiap brand berbeda. Ada yang memerlukan display untuk memperkenalkan produk, rak untuk menata barang, signage untuk memperjelas identitas lokasi, atau booth untuk kegiatan pameran. CSK membantu meninjau fungsi, ukuran, jumlah, material, dan kondisi penempatan sebelum menyusun spesifikasi produksi.
+        </p>
+      </div>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {serviceDetails.map((service) => (
+          <a href={`/layanan/${service.slug}/`} class="group border-t border-csk-gray/25 pt-5 transition-colors hover:border-csk-amber">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-csk-amber-text">Layanan CSK</p>
+            <h3 class="mt-2 text-lg font-bold text-csk-black group-hover:text-csk-amber-text">{service.nav}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-csk-gray">{service.description}</p>
+            <span class="mt-4 inline-flex min-h-9 items-center text-sm font-semibold text-csk-black">Pelajari layanan <span aria-hidden="true" class="ml-2">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-csk-white">
+    <div class="mx-auto max-w-7xl px-5 py-16 md:py-20">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-csk-amber-text">Tahapan Pekerjaan</p>
+        <h2 class="mt-3 text-3xl font-bold leading-tight tracking-tight text-csk-black sm:text-4xl">Setiap produksi dimulai dari brief yang jelas.</h2>
+        <p class="mt-5 text-sm leading-7 text-csk-gray sm:text-base">
+          Alur berikut membantu menyamakan kebutuhan brand, batas teknis, dan ruang lingkup pekerjaan sebelum produksi berjalan.
+        </p>
+      </div>
+      <ol class="mt-9 grid gap-7 border-t border-csk-gray/20 pt-7 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { number: '01', title: 'Brief kebutuhan', detail: 'Bahas fungsi produk, ukuran, jumlah unit, lokasi penempatan, referensi visual, dan target waktu.' },
+          { number: '02', title: 'Desain & spesifikasi', detail: 'Tinjau konsep, gambar kerja, material, finishing, konstruksi, serta kebutuhan instalasi.' },
+          { number: '03', title: 'Produksi & pemeriksaan', detail: 'Kerjakan unit di workshop dan periksa dimensi, konstruksi, tampilan, serta fungsi sesuai spesifikasi yang disetujui.' },
+          { number: '04', title: 'Pengiriman & instalasi', detail: 'Atur packing, pengiriman, dan pemasangan berdasarkan lokasi serta ruang lingkup penawaran.' },
+        ].map((step) => (
+          <li class="border-t-2 border-csk-amber pt-4">
+            <p class="text-xs font-bold tracking-[0.18em] text-csk-amber-text">{step.number}</p>
+            <h3 class="mt-3 text-base font-bold text-csk-black">{step.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-csk-gray">{step.detail}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 

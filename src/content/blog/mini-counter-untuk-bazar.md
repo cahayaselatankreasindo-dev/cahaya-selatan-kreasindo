@@ -3,8 +3,8 @@ title: "Menentukan ukuran mini counter untuk bazar"
 description: "Cara mengukur mini counter dari barang yang akan dipajang, ruang kerja penjaga, dan jalur masuk venue agar counter bisa dipakai lagi di acara berikutnya."
 pubDate: 2026-11-20
 author: "Cahaya Selatan Kreasindo"
-image: "/assets/rak-display-pvc/mini-counter-happy-cat.webp"
-imageAlt: "Contoh display meja Happy Cat"
+image: "/assets/booth-pameran/mini-counter-booth-custom-beco.webp"
+imageAlt: "Mini counter custom Beco sebagai contoh counter untuk booth bazar"
 category: "Booth & Pameran"
 relatedService: "/layanan/peralatan-event/"
 ---

@@ -93,6 +93,12 @@
 - Batas verifikasi: simulasi viewport perangkat dan pengukuran Lighthouse/Core Web Vitals belum dijalankan; perbaikan mobile di atas berdasarkan audit kode dan verifikasi deployment.
 # CHANGELOG.md - Cahaya Selatan Kreasindo
 
+## 2026-12-09 - Match the mini-counter guide image to its subject
+
+- Replaced the unrelated Happy Cat tabletop display image with the documented Beco mini counter already used in the CSK portfolio.
+- Added a public image copy so the blog hero, social metadata, and blog index use the same relevant project visual.
+- Updated the alternative text to describe the actual counter shown.
+
 ## 2026-12-09 - Unify admin API compatibility routes
 
 - Replaced duplicate `/api/admin/quotes` handlers with re-exports of the canonical `/admin/api/quotes` handlers.

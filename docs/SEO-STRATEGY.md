@@ -4,7 +4,7 @@
 
 ## Current SEO Status (CONFIRMED)
 
-Sitemap produksi memuat 47 URL publik. Crawl penuh sebelumnya memeriksa 46 URL: seluruhnya HTTP 200, setiap halaman memiliki title, description, dan H1, tanpa duplikasi title atau description serta tanpa halaman di bawah 180 kata. Artikel mini-counter yang ditambahkan setelah crawl diuji langsung dan mengembalikan HTTP 200.
+Baseline sitemap terakhir yang tercatat memuat 47 URL setelah artikel mini-counter diterbitkan, tetapi sebelum lima halaman studi kasus berbasis data ditambahkan. Crawl penuh sebelumnya memeriksa 46 URL: seluruhnya HTTP 200, setiap halaman memiliki title, description, dan H1, tanpa duplikasi metadata serta tanpa halaman di bawah 180 kata. Artikel mini-counter diuji terpisah dan mengembalikan HTTP 200. Lima halaman studi kasus baru membawa jumlah yang diharapkan menjadi 52 URL publik; hitung ulang sitemap produksi setelah deployment terbaru untuk memastikan jumlah aktual.
 
 ## Existing SEO Implementation (CONFIRMED)
 

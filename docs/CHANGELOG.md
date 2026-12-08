@@ -4,7 +4,7 @@
 - Added dedicated 70–160 character meta descriptions to all 17 product pages while preserving their full on-page descriptions and Service schema text.
 - Shortened three long-tail blog titles covering rack display pricing, Jakarta signage, and booth vendors for JCC/JIExpo/ICE BSD.
 - Added a Node regression test for product metadata length, title length, and uniqueness; CI already runs all test files before the Astro build.
-- Updated the SEO strategy and roadmap with the current 47-URL sitemap and verified crawl findings.
+- Updated the SEO strategy and roadmap with the last verified 47-URL baseline, the five subsequent case-study routes, and the need to confirm the current 52-URL sitemap after deployment.
 ## 2026-12-09 - Harden D1 endpoint, admin updates, and HTTP security
 
 - Enforced an explicit same-origin allowlist for the legacy D1 quote endpoint and rejected requests without a Cloudflare client IP.

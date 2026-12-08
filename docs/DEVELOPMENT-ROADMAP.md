@@ -45,8 +45,9 @@
 ## PHASE 6 - SEO [IN PROGRESS]
 
 - [COMPLETED] Title/description/canonical/OG/Twitter per halaman, sitemap, robots, llms.txt, LocalBusiness+Breadcrumb+FAQ schema
-- [COMPLETED] Sitemap produksi memuat 47 URL; full crawl 46 URL sebelumnya seluruhnya HTTP 200, title/description unik, H1 tersedia, dan tidak ada halaman di bawah 180 kata; artikel mini-counter terbaru diverifikasi langsung HTTP 200
-- [IN PROGRESS] Metadata refresh memadatkan 4 title panjang dan 24 description panjang; re-crawl final setelah deployment untuk verifikasi
+- [COMPLETED] Baseline sitemap terakhir yang tercatat berisi 47 URL; full crawl 46 URL sebelumnya menemukan HTTP 200, title/description unik, H1 tersedia, dan tidak ada halaman di bawah 180 kata. Artikel mini-counter diverifikasi terpisah.
+- [COMPLETED] Lima halaman studi kasus berbasis data ditambahkan di luar baseline tersebut; jumlah sitemap yang diharapkan menjadi 52 URL termasuk halaman Channel 512 yang sudah ada.
+- [IN PROGRESS] Hitung ulang sitemap dan crawl produksi setelah deployment terbaru untuk memastikan 52 URL, status HTTP, canonical, dan metadata.
 - [IN PROGRESS] Re-crawl metadata final setelah deployment dan validasi Rich Results
 - [NOT STARTED] Keyword research formal, pemetaan intent, dan evaluasi Google Search Console
 

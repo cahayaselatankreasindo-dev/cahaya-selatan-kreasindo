@@ -15,6 +15,7 @@ const {
   modifiedTime,
   waMessage,
   rating,
+  noindex = false,
 } = Astro.props;
 
 const cleanTitle = title?.replace(/\s*(?:[|—]\s*(?:Cahaya Selatan Kreasindo|CSK))$/i, '');
@@ -80,7 +81,8 @@ const GA_ID = 'G-YH56PC1XQZ';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/favicon-192.png" />

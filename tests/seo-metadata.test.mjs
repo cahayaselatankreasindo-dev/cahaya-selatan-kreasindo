@@ -184,3 +184,17 @@ test('GA4 only loads on the canonical production hostname', () => {
   assert.match(base, /googletagmanager\.com\/gtag\/js\?id=/);
   assert.doesNotMatch(base, /<script async src=/);
 });
+
+test('service hub has a complete crawlable directory, local coverage links, and valid inquiry line breaks', () => {
+  const hub = readSource('src/pages/layanan.astro');
+  assert.equal(serviceDetails.length, 7, 'Expected all seven service lines');
+  assert.match(hub, /serviceDetails\.map/);
+  assert.ok(hub.includes("href={'/layanan/' + s.slug + '/'}"), 'Every service card must link to its detail route');
+  assert.match(hub, /@type': 'CollectionPage'/);
+  assert.match(hub, /@type': 'ItemList'/);
+  assert.match(hub, /itemListElement: serviceDetails\.map/);
+  assert.ok(hub.includes('href="/area-layanan/"'), 'Service hub should link to the local service-area page');
+  assert.ok(hub.includes('href="/portofolio/"'), 'Service hub should link to project evidence');
+  assert.ok(hub.includes(".join('\\n')"), 'WhatsApp brief should use real newline separators');
+  assert.ok(!hub.includes("\\\\n"), 'WhatsApp brief must not contain double-escaped newline text');
+});

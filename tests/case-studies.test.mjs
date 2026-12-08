@@ -29,6 +29,13 @@ test('every case study uses existing portfolio images and service pages', () => 
   }
 });
 
+test('case study meta descriptions stay within search snippet limits', () => {
+  for (const study of caseStudies) {
+    const description = study.metaDescription ?? study.description;
+    assert.ok(description.length >= 70 && description.length <= 160, study.slug + ' meta description length: ' + description.length);
+  }
+});
+
 test('each case study has a distinct WhatsApp consultation message', () => {
   const messages = caseStudies.map((study) => study.waMessage);
   assert.equal(new Set(messages).size, messages.length);

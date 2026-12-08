@@ -1,3 +1,8 @@
+## 2026-12-09 - Tighten case-study search metadata
+
+- Added a dedicated 129-character meta description for the Beco mini-counter case study while preserving its fuller on-page description.
+- Extended regression tests to keep all five case-study meta descriptions within 70–160 characters.
+
 ## 2026-12-09 - Complete service and privacy search snippets
 
 - Shortened POSM, rack-display, and visual-merchandising service metadata while preserving primary service and location terms.

@@ -135,20 +135,6 @@ export const portfolio = [
 
 export const caseStudies = [
   {
-    slug: 'booth-512-slow-move-bazaar',
-    title: 'Booth Custom Channel 512 untuk Slow Move Bazaar',
-    client: 'Channel 512',
-    eventName: 'Slow Move Bazaar',
-    category: 'Booth & Pameran',
-    description: 'Dokumentasi booth custom Channel 512 pada Slow Move Bazaar. Galeri memperlihatkan tampilan booth, area display, signage, aktivitas pengunjung, serta dokumentasi persiapan dan instalasi yang tersedia.',
-    deliverables: ['Booth custom Channel 512', 'Area display dan signage', 'Dokumentasi persiapan dan instalasi', 'Dokumentasi aktivitas pengunjung'],
-    images: ['booth-512-slow-move-bazaar', 'slow-move-bazaar-booth-detail', 'slow-move-bazaar-event-activity', 'slow-move-bazaar-installation', 'slow-move-bazaar-setup', 'slow-move-bazaar-signage'],
-    serviceHref: '/layanan/booth-pameran/',
-    serviceLabel: 'Booth pameran custom',
-    relatedGuide: { href: '/blog/checklist-brief-booth-pameran-custom/', label: 'Checklist brief booth pameran custom' },
-    waMessage: 'Halo CSK, saya melihat studi kasus booth Channel 512 di Slow Move Bazaar. Saya ingin konsultasi kebutuhan booth pameran.'
-  },
-  {
     slug: 'booth-jasa-tirta-ii-kip-2025',
     title: 'Booth Pameran Jasa Tirta II — Pameran KIP 2025',
     client: 'Jasa Tirta II',

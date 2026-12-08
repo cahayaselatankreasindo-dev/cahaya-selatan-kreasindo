@@ -22,6 +22,6 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Test lead intake endpoint
-        run: node --test tests/lead-intake.test.mjs
+        run: node --test tests/*.test.mjs
       - name: Generate static website
         run: npm run build

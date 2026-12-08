@@ -1,10 +1,12 @@
 import type { APIRoute } from 'astro';
-import { site, areas, products, portfolio, serviceDetails } from '../site.js';
+import { getCollection } from 'astro:content';
+import { site, areas, products, portfolio, serviceDetails, caseStudies } from '../site.js';
 
 const pages = [
   ['/', 'Beranda', 'Ringkasan layanan POSM dan POP display, product glorifier, rak display, booth, signage, digital printing, dan large-format graphics.'],
   ['/tentang/', 'Tentang Kami', 'Profil workshop di Serpong, Tangerang Selatan. Satu tim dari desain sampai instalasi.'],
   ['/layanan/', 'Layanan', 'POSM dan POP display, product glorifier, acrylic display, rak gondola, booth, event & venue branding, neon box, signage, digital printing, large-format graphics, visual merchandising, dan peralatan event.'],
+  ['/blog/', 'Panduan Produksi', 'Artikel praktis tentang booth pameran, POSM, retail display, rak gondola, dan signage.'],
   ['/portofolio/', 'Portofolio', 'Dokumentasi pekerjaan booth pameran, POSM, retail display, akrilik, signage, dan produksi custom.'],
   ['/area-layanan/', 'Area Layanan', 'Cakupan Tangerang Selatan, Tangerang, Jakarta, Depok, Bogor, Bekasi.'],
   ['/kontak/', 'Kontak', `WhatsApp ${site.waDisplay}, email ${site.email}, alamat workshop, dan jam operasional.`],
@@ -13,8 +15,10 @@ const pages = [
   ['/syarat-ketentuan/', 'Syarat & Ketentuan', 'Penawaran, pembayaran, revisi desain, jadwal, pengiriman, instalasi, garansi, dan pembatalan.'],
 ];
 
-export const GET: APIRoute = ({ site: base }) => {
+export const GET: APIRoute = async ({ site: base }) => {
   const url = (path: string) => new URL(path, base).href;
+  const articles = (await getCollection('blog', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
   const body = `# ${site.name}
 
@@ -31,6 +35,14 @@ ${pages.map(([path, title, desc]) => `- [${title}](${url(path)}): ${desc}`).join
 ## Layanan
 
 ${serviceDetails.map((s) => `- [${s.title}](${url(`/layanan/${s.slug}/`)}): ${s.description}`).join('\n')}
+
+## Panduan
+
+${articles.map((entry) => `- [${entry.data.title}](${url(`/blog/${entry.id}/`)}): ${entry.data.description}`).join('\n')}
+
+## Studi kasus
+
+${caseStudies.map((study) => `- [${study.title}](${url(`/portofolio/${study.slug}/`)}): ${study.description}`).join('\n')}
 
 ## Produk
 

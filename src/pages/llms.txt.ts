@@ -14,8 +14,10 @@ const pages = [
   ['/syarat-ketentuan/', 'Syarat & Ketentuan', 'Penawaran, pembayaran, revisi desain, jadwal, pengiriman, instalasi, garansi, dan pembatalan.'],
 ];
 
-export const GET: APIRoute = ({ site: base }) => {
+export const GET: APIRoute = async ({ site: base }) => {
   const url = (path: string) => new URL(path, base).href;
+  const articles = (await getCollection('blog', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
   const body = `# ${site.name}
 

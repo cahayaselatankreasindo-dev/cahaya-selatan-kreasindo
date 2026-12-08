@@ -32,7 +32,7 @@ const projectSchema = {
   name: study.title,
   description: study.description,
   creator: { '@type': 'Organization', name: 'Cahaya Selatan Kreasindo' },
-  locationCreated: { '@type': 'Place', name: study.location },
+  ...(study.location && { locationCreated: { '@type': 'Place', name: study.location } }),
   about: { '@type': 'Thing', name: study.category },
   url: projectUrl,
 };
@@ -52,8 +52,13 @@ const projectSchema = {
     lead={study.description}
   >
     <div class="mt-7 flex flex-wrap gap-3 text-sm">
-      <span class="rounded-full border border-csk-gray/20 px-4 py-2 text-csk-gray">Brand: <strong class="text-csk-black">{study.client}</strong></span>
-      <span class="rounded-full border border-csk-gray/20 px-4 py-2 text-csk-gray">Lokasi: <strong class="text-csk-black">{study.location}</strong></span>
+      <span class="rounded-full border border-csk-gray/20 px-4 py-2 text-csk-gray">Klien: <strong class="text-csk-black">{study.client}</strong></span>
+      {study.eventName && (
+        <span class="rounded-full border border-csk-gray/20 px-4 py-2 text-csk-gray">Acara: <strong class="text-csk-black">{study.eventName}</strong></span>
+      )}
+      {study.location && (
+        <span class="rounded-full border border-csk-gray/20 px-4 py-2 text-csk-gray">Lokasi: <strong class="text-csk-black">{study.location}</strong></span>
+      )}
     </div>
     <div class="mt-7 flex flex-wrap gap-3">
       <a href={waLink(study.waMessage)} data-cta-location="case_study_top" target="_blank" rel="noopener"
@@ -73,6 +78,11 @@ const projectSchema = {
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-csk-amber-text">Ringkasan proyek</p>
         <h2 class="mt-3 text-2xl font-semibold tracking-tight text-csk-black">Kebutuhan dan hasil pengerjaan</h2>
         <p class="mt-4 leading-relaxed text-csk-gray">{study.description}</p>
+        {study.relatedGuide && (
+          <p class="mt-5 text-sm leading-relaxed text-csk-gray">
+            Baca juga <a href={study.relatedGuide.href} class="font-semibold text-csk-amber-text underline-offset-4 hover:underline">{study.relatedGuide.label}</a> untuk menyiapkan kebutuhan sebelum produksi.
+          </p>
+        )}
       </div>
       <div class="rounded-2xl border border-csk-gray/20 bg-csk-gray/5 p-6">
         <h2 class="text-sm font-semibold uppercase tracking-[0.12em] text-csk-amber-text">Dokumentasi yang tersedia</h2>

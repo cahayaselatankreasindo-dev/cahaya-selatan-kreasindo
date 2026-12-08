@@ -95,3 +95,17 @@ test('service-area copy stays within verified operating claims', () => {
   assert.match(areaPage, /Kelayakan pengiriman, kebutuhan pemasangan, dan biaya mobilisasi ditentukan/);
   assert.doesNotMatch(areaPage, /dikerjakan oleh tim CSK sesuai ruang lingkup pekerjaan/);
 });
+
+test('local business schema uses verified contact details without self-serving review markup', () => {
+  const base = readSource('src/layouts/Base.astro');
+  assert.match(base, /'@type': 'LocalBusiness'/);
+  assert.match(base, /alternateName: 'CSK'/);
+  assert.match(base, /contactType: 'sales'/);
+  assert.match(base, /availableLanguage: \['Indonesian'\]/);
+  assert.match(base, /hasMap:/);
+  assert.match(base, /knowsAbout: \[/);
+  assert.match(base, /https:\/\/www\\.instagram\\.com/);
+  assert.match(base, /https:\/\/www\\.threads\\.com/);
+  assert.doesNotMatch(base, /aggregateRating|priceRange/);
+  assert.doesNotMatch(base, /sameAs: \[\`https:\/\/wa\\.me/);
+});

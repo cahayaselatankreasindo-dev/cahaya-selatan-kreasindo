@@ -219,7 +219,7 @@ export const serviceDetails = [
     title: 'Jasa Pembuatan POSM & Display Promosi',
     metaTitle: 'Jasa Pembuatan POSM (Point of Sale Material)',
     seoTitle: 'Jasa POSM & Display Promosi Custom untuk Brand | CSK',
-    seoDescription: 'POSM & POP display custom di Tangerang Selatan: floor display, counter display, glorifier, standee, materi rak, dan acrylic display untuk retail dan event.'
+    seoDescription: 'POSM & POP display custom di Tangerang Selatan: floor display, counter display, glorifier, standee, materi rak, dan acrylic display untuk retail dan event.',
     description:
       'Produksi POSM dan POP display custom di Tangerang Selatan: floor display, counter display, product glorifier, display LED, standee, materi rak, dan acrylic display. Desain serta fabrikasi mengikuti spesifikasi produk dan kebutuhan outlet; pengiriman dan instalasi dibahas per proyek.',
     lead:

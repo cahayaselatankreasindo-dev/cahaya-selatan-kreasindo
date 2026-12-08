@@ -1,3 +1,14 @@
+## 2026-12-09 - Harden website lead intake and correct data-flow documentation
+
+- Added server-side origin, content-type, payload-size, consent, contact, phone, service, and source-path validation to `POST /api/lead`.
+- Added a 10-submission daily per-IP limit using the existing D1 `quote_rate_limits` table and HMAC IP hashes.
+- Restricted the upstream proxy to the expected HTTPS Google Apps Script Web App URL and normalized upstream errors.
+- Added Node regression tests for origin checks, payload validation, honeypot handling, rate limiting, and Apps Script failures.
+- Corrected the privacy policy and project documentation: the active public form writes to Apps Script/Google Sheets; the D1 admin dashboard is a separate, currently unsynchronized path.
+- Removed WhatsApp message query strings from custom GA4 events to avoid sending contact details and project briefs as analytics parameters.
+- Set the quote form to POST rather than native GET, added a no-JavaScript fallback contact link, and corrected the phone input pattern.
+- Preserved line breaks in the intake message and bounded the upstream request to 12 seconds.
+
 ## 2026-11-24 - Correct service card imagery
 
 - Memisahkan foto kartu layanan POSM dan Glorifier agar tidak lagi memakai foto display BT21 yang sama.

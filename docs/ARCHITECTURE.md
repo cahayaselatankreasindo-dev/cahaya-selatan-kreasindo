@@ -14,14 +14,14 @@ Halaman `.ts` memakai `import type { APIRoute }` (endpoint, bukan SSR page).
 
 ## Rendering Strategy
 
-Static-first untuk halaman publik. `npm run build` menghasilkan `dist/`; Cloudflare Pages Functions di folder root `functions/` menyediakan API server-side untuk intake dan dashboard leads.
+Static-first untuk halaman publik. `npm run build` menghasilkan `dist/`; Cloudflare Pages Functions di folder root `functions/` menyediakan proxy intake ke Apps Script, endpoint D1, dan API dashboard leads.
 Sitemap otomatis (`/sitemap-index.xml`). Lightbox/summary accordion = JS/CSS client minimal,
 tanpa framework client.
 
 ## Project Structure
 
 ```text
-functions/api/           Pages Functions API (quote intake + admin leads)\nfunctions/_lib/          helper JSON dan verifikasi Cloudflare Access JWT\nmigrations/              SQL schema D1 untuk lead intake\nsrc/site.js            konten bisnis tunggal (kontak, hours, areas, products,
+functions/api/           Pages Functions API (Apps Script lead proxy + D1 quote intake)\nfunctions/_lib/          helper JSON dan verifikasi Cloudflare Access JWT\nmigrations/              SQL schema D1 untuk lead intake\nsrc/site.js            konten bisnis tunggal (kontak, hours, areas, products,
                        portfolio, portfolioCats, serviceDetails[7], productDetails[17])
 src/layouts/Base.astro satu-satunya layout (head, SEO, JSON-LD, header, footer)
 src/components/        9 komponen (lihat bawah)
@@ -44,7 +44,7 @@ scripts/og-image.mjs   generator og-image manual (sharp)
 | `/layanan` | `layanan.astro` | `serviceDetails` + `products` + `portfolio.find` (sampel) |
 | `/layanan/:slug` | `layanan/[slug].astro` | `getStaticPaths` dari `serviceDetails` (7 halaman), sampel dari `portfolio` + productDetails |
 | `/produk` | `produk/index.astro` | Katalog 17 jenis produk, dikelompokkan berdasarkan kategori |
-| `/produk/:slug` | `produk/[slug].astro` | Detail produk, fungsi, material, finishing, form penawaran tersimpan ke D1 + WhatsApp |\n| `/admin` | `admin/index.astro` | Dashboard leads; noindex; data API dilindungi Cloudflare Access |\n| `POST /api/quotes` | `functions/api/quotes.js` | Validasi dan simpan permintaan penawaran ke D1 |\n| `GET /api/health` | `functions/api/health.js` | Pemeriksaan kesiapan DB tanpa membuka data pelanggan |\n| `GET /admin/api/quotes` | `functions/admin/api/quotes.js` | Daftar leads + ringkasan status, wajib Access JWT valid |\n| `PATCH /admin/api/quotes/:id` | `functions/admin/api/quotes/[id].js` | Perbarui status + catatan riwayat, wajib Access JWT valid |
+| `/produk/:slug` | `produk/[slug].astro` | Detail produk, fungsi, material, finishing, form penawaran diteruskan ke Apps Script/Google Sheets + WhatsApp |\n| `/admin` | `admin/index.astro` | Dashboard leads berbasis D1; noindex; data API dilindungi Cloudflare Access |\n| `POST /api/lead` | `functions/api/lead.js` | Validasi server-side, pembatasan harian berbasis hash IP di D1, lalu proxy ke Apps Script/Google Sheets |\n| `POST /api/quotes` | `functions/api/quotes.js` | Endpoint D1 untuk intake langsung; tidak dipakai oleh form publik saat ini |\n| `GET /api/health` | `functions/api/health.js` | Pemeriksaan kesiapan DB tanpa membuka data pelanggan |\n| `GET /admin/api/quotes` | `functions/admin/api/quotes.js` | Daftar leads + ringkasan status, wajib Access JWT valid |\n| `PATCH /admin/api/quotes/:id` | `functions/admin/api/quotes/[id].js` | Perbarui status + catatan riwayat, wajib Access JWT valid |
 | `/portofolio` | `portofolio.astro` | `portfolio` + `portfolioCats` (chip anchor per kategori) |
 | `/tentang`, `/area-layanan`, `/kontak`, `/apa-itu-posm` | masing-masing | `site/areas` + Section |
 | `/kebijakan-privasi`, `/syarat-ketentuan` | masing-masing | konten hardcode + `site/waLink` |

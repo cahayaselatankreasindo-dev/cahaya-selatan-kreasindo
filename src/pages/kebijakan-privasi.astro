@@ -5,7 +5,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { site, waLink } from '../site.js';
 
 const crumbs = [{ href: '/kebijakan-privasi/', label: 'Kebijakan Privasi' }];
-const updated = '23 November 2026';
+const updated = '9 Desember 2026';
 ---
 <Base
   title="Kebijakan Privasi"
@@ -18,9 +18,9 @@ const updated = '23 November 2026';
     <div class="mt-10 max-w-3xl space-y-8 leading-relaxed text-slate-600">
       <div>
         <h2 class="text-lg font-semibold text-slate-900">1. Data melalui formulir permintaan penawaran</h2>
-        <p class="mt-2">Website menyediakan formulir permintaan penawaran. Jika Anda mengirimkannya, kami menerima nama kontak, nomor WhatsApp, email (jika diisi), perusahaan atau brand, detail produk, ukuran, jumlah, pilihan material dan finishing, lokasi, target waktu, catatan, serta nama dan informasi dasar file referensi yang dipilih.</p>
-        <p class="mt-3">Data formulir disimpan pada database Cloudflare D1 yang terhubung ke website CSK, dengan lokasi utama database di kawasan Asia-Pacific (APAC). Saat ini isi file referensi tidak diunggah ke database atau penyimpanan website; Anda perlu melampirkannya sendiri di percakapan WhatsApp.</p>
-        <p class="mt-3">Formulir juga menggunakan pemeriksaan teknis anti-spam. Nilai alamat IP yang diproses untuk pembatasan pengiriman diubah menjadi hash berkunci sebelum disimpan sebagai penanda pembatasan; alamat IP mentah tidak disimpan di tabel permintaan penawaran.</p>
+        <p class="mt-2">Website menyediakan formulir permintaan penawaran. Jika Anda mengirimkannya, kami menerima nama kontak, nomor WhatsApp, email (jika diisi), perusahaan atau brand, produk atau layanan yang dipilih, ukuran, jumlah, material, finishing, lokasi, target waktu, catatan kebutuhan, halaman asal formulir, persetujuan penggunaan data, serta nama file referensi jika dipilih.</p>
+        <p class="mt-3">Data formulir diteruskan melalui Cloudflare Pages Functions ke Google Apps Script dan dicatat pada Google Sheets yang digunakan CSK untuk menindaklanjuti permintaan penawaran. Cloudflare D1 digunakan untuk menyimpan hash alamat IP dan jumlah pengiriman harian sebagai bagian dari pembatasan spam. Isi file referensi tidak diunggah ke database atau penyimpanan website; Anda perlu melampirkannya sendiri di percakapan WhatsApp.</p>
+        <p class="mt-3">Formulir menggunakan pemeriksaan teknis anti-spam dan batas maksimal 10 pengiriman per alamat IP per hari. Cloudflare D1 menyimpan hash HMAC alamat IP dan penghitung pengiriman harian, bukan alamat IP mentah. Alamat IP diteruskan dari Cloudflare Pages Functions ke Apps Script untuk proses intake.</p>
       </div>
       <div>
         <h2 class="text-lg font-semibold text-slate-900">2. Data yang kami terima melalui saluran lain</h2>
@@ -50,7 +50,8 @@ const updated = '23 November 2026';
         <ul class="mt-3 list-disc space-y-1.5 pl-5">
           <li><strong>Cloudflare</strong> — hosting website, Pages Functions, dan database D1; Cloudflare juga memproses log teknis untuk keamanan dan pencegahan penyalahgunaan.</li>
           <li><strong>WhatsApp (Meta)</strong> — sebagai saluran percakapan dan pengiriman file referensi yang Anda lampirkan.</li>
-          <li><strong>Google</strong> — layanan analitik website dan email, sesuai konfigurasi yang aktif.</li>
+          <li><strong>Google Apps Script dan Google Sheets</strong> — memproses serta mencatat data formulir permintaan penawaran untuk tindak lanjut prospek.</li>
+          <li><strong>Google Analytics</strong> — layanan analitik penggunaan website, sesuai konfigurasi yang aktif.</li>
           <li><strong>Mitra pengiriman dan instalasi</strong> — hanya menerima nama, alamat, dan kontak penerima ketika barang perlu dikirim.</li>
         </ul>
       </div>
@@ -60,7 +61,7 @@ const updated = '23 November 2026';
       </div>
       <div>
         <h2 class="text-lg font-semibold text-slate-900">6. Penyimpanan dan keamanan</h2>
-        <p class="mt-2">Data permintaan penawaran disimpan selama diperlukan untuk menanggapi permintaan dan mengelola hubungan bisnis. Dokumen proyek dapat disimpan selama hubungan kerja berlangsung dan sesudahnya untuk keperluan garansi, pemesanan ulang, serta kewajiban pembukuan dan perpajakan. Akses dashboard internal dibatasi melalui autentikasi Cloudflare Access setelah konfigurasi akses selesai. Tidak ada metode pengiriman atau penyimpanan data yang sepenuhnya bebas risiko.</p>
+        <p class="mt-2">Data permintaan penawaran pada Google Sheets disimpan selama diperlukan untuk menanggapi permintaan dan mengelola hubungan bisnis. Cloudflare D1 menyimpan hash alamat IP dan penghitung pengiriman untuk pembatasan spam. Dokumen proyek dapat disimpan selama hubungan kerja berlangsung dan sesudahnya untuk keperluan garansi, pemesanan ulang, serta kewajiban pembukuan dan perpajakan. Dashboard internal hanya dapat menampilkan data D1 setelah konfigurasi Cloudflare Access selesai dan diuji. Tidak ada metode pengiriman atau penyimpanan data yang sepenuhnya bebas risiko.</p>
       </div>
       <div>
         <h2 class="text-lg font-semibold text-slate-900">7. Hak Anda</h2>

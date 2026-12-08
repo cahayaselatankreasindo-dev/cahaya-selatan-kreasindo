@@ -136,3 +136,10 @@ Catatan: cluster ini sengaja tidak mengejar volume besar di head term; ia mengis
 1. Kumpulkan seed keyword per 6 slug + `/apa-itu-posm`.
 2. Ambil volume, kesulitan, intent; pilih 1 primer + 2 sekunder per halaman.
 3. Tulis ke file ini (tabel), lalu selaraskan title/description/H1.
+
+\n## LocalBusiness schema accuracy (2026-12-09)
+
+- The site-wide LocalBusiness entity uses the verified Serpong address, coordinates, contact details, opening hours, and Jabodetabek service areas.
+- WhatsApp is represented as a sales contact point, not as a social profile in `sameAs`.
+- The generic `priceRange` was removed because CSK does not publish a verified fixed price band.
+- Self-referential `AggregateRating` markup was removed. Google does not show review rich results for a business's own `LocalBusiness` or `Organization` pages when the business controls those reviews. Genuine customer reviews should still be collected and displayed for visitors, without using them to promise organic star snippets.

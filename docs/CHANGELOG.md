@@ -1,3 +1,11 @@
+## 2026-12-09 - Improve LocalBusiness structured data accuracy
+
+- Add the CSK short name, sales contact point, Google Maps address lookup, and service expertise to the LocalBusiness entity.
+- Keep social profile URLs in `sameAs`; represent WhatsApp as a contact method instead.
+- Remove the unverified generic price range.
+- Remove conditional self-review AggregateRating markup from the business entity to avoid implying Google review-star eligibility for a business's own website.
+- Add regression coverage for the business entity fields and prohibited markup.
+
 ## 2026-12-09 - Trigger IndexNow from Cloudflare deployment completion
 
 - Switched the notifier trigger to the Cloudflare Pages `check_run` completion event, which reports the actual production build/deploy result in this repository.

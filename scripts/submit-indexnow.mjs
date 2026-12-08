@@ -1,4 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { selectIndexNowUrls, hasIndexableChanges } from './indexnow-targets.mjs';
 
 const site = new URL(process.env.SITE_URL || 'https://cahayaselatankreasindo.my.id');
 const siteRoot = new URL('/', site);
@@ -57,7 +59,44 @@ async function collectSitemapUrls(sitemapUrl, visited = new Set(), depth = 0) {
   return locations.map((location) => new URL(location, siteRoot).href);
 }
 
+function getChangedFiles() {
+  if (process.env.CHANGED_FILES !== undefined) {
+    return process.env.CHANGED_FILES.split(/\r?\n/).filter(Boolean);
+  }
+
+  return execFileSync('git', ['diff', '--name-only', 'HEAD^1', 'HEAD'], {
+    encoding: 'utf8',
+  }).split(/\r?\n/).filter(Boolean);
+}
+
 async function main() {
+  const changedFiles = getChangedFiles();
+
+  if (!hasIndexableChanges(changedFiles)) {
+    console.log('No indexable URL changes in deployed commit; skipping IndexNow.');
+    return;
+  }
+
+  const sitemapUrl = new URL('/sitemap-index.xml', siteRoot).href;
+  const submitted = await collectSitemapUrls(sitemapUrl);
+  const sitemapUrls = [...new Set(submitted)]
+    .map((value) => new URL(value))
+    .filter((url) => url.origin === siteRoot.origin)
+    .map((url) => {
+      url.hash = '';
+      return url.href;
+    });
+
+  const urlList = selectIndexNowUrls(changedFiles, sitemapUrls);
+
+  if (urlList.length === 0) {
+    console.log('No affected sitemap URLs found for the deployed commit; skipping IndexNow.');
+    return;
+  }
+  if (urlList.length > 10000) {
+    throw new Error('Unexpected IndexNow URL count: ' + urlList.length);
+  }
+
   const publicFiles = await readdir(new URL('../public/', import.meta.url));
   const keyFiles = publicFiles.filter((name) => /^[a-f0-9]{32}\.txt$/i.test(name));
 
@@ -80,23 +119,6 @@ async function main() {
     throw new Error('The production IndexNow verification file is not available or does not match.');
   }
 
-  const sitemapUrl = new URL('/sitemap-index.xml', siteRoot).href;
-  const submitted = await collectSitemapUrls(sitemapUrl);
-  const urlList = [...new Set(submitted)]
-    .map((value) => new URL(value))
-    .filter((url) => url.origin === siteRoot.origin)
-    .map((url) => {
-      url.hash = '';
-      return url.href;
-    })
-    .filter((value) => value !== siteRoot.href)
-    .concat(siteRoot.href)
-    .sort();
-
-  if (urlList.length === 0 || urlList.length > 10000) {
-    throw new Error('Unexpected IndexNow URL count: ' + urlList.length);
-  }
-
   const response = await fetch('https://api.indexnow.org/indexnow', {
     method: 'POST',
     headers: { 'content-type': 'application/json; charset=utf-8' },
@@ -114,7 +136,7 @@ async function main() {
     throw new Error('IndexNow submission failed: HTTP ' + response.status + ' ' + detail);
   }
 
-  console.log('IndexNow accepted ' + urlList.length + ' production sitemap URLs for ' + siteHost + ' (HTTP ' + response.status + ').');
+  console.log('IndexNow accepted ' + urlList.length + ' changed production URLs for ' + siteHost + ' (HTTP ' + response.status + ').');
 }
 
 main().catch((error) => {

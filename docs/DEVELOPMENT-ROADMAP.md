@@ -81,7 +81,7 @@
 ## CURRENT PRIORITY
 
 - [COMPLETED] Re-crawl 50 production URLs after the latest SEO changes: all 50 returned HTTP 200 and the audit reported zero technical issues. Lighthouse was requested for 10 pages on mobile and desktop, but all 20 measurements returned `INSUFFICIENT_CREDITS`; Core Web Vitals remain unverified.
-- [COMPLETED] IndexNow production notifier runs only after a successful Cloudflare Pages production check and submitted all 52 sitemap URLs successfully (HTTP 200).
+- [COMPLETED] IndexNow notifier runs only after a successful Cloudflare Pages production check. It maps the deployed commit's changed files to affected sitemap URLs, skips docs/tests/API-only commits, and submits the full sitemap only for site-wide changes.
 - [COMPLETED] LocalBusiness JSON-LD uses a verified contact point, keeps social URLs in `sameAs`, and omits unsupported `priceRange` and self-review `AggregateRating` markup.
 - [COMPLETED] GA4 initializes only on the canonical production hostname, excluding Cloudflare Pages preview hosts and local hosts.
 - [OWNER ACTION] Verify the Google Business Profile identity and resolve the NAP discrepancy before changing the public listing.

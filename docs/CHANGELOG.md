@@ -1,3 +1,12 @@
+## 2026-12-09 - Submit only changed URLs to IndexNow
+
+- Read the deployed commit diff before sending an IndexNow notification.
+- Skip documentation, test, workflow, script, API-only, and noindex 404 changes.
+- Submit only the exact changed page, the affected dynamic route family, or the affected blog article plus its index page.
+- Keep full-sitemap submission for global changes such as shared layout, business data, components, styles, and site configuration.
+- Fetch two commits in GitHub Actions so the deployed commit's parent diff is available.
+- Add regression tests for targeted routes, global changes, and non-indexable-only commits.
+
 ## 2026-12-09 - Record measurement blockers accurately
 
 - Document that the fresh 50-page crawl returned HTTP 200 for every page with zero audit issues.

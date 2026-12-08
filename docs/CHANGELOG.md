@@ -1,3 +1,10 @@
+## 2026-12-09 - Make IndexNow submission wait for the live production build
+
+- Added a noindex deployment marker containing Cloudflare Pages' current commit SHA.
+- Changed the notifier to run after the successful main build, then wait until the production marker matches that exact commit before submitting sitemap URLs.
+- Excluded the marker from the XML sitemap and set no-store response headers.
+- Added a regression test for the public IndexNow key file.
+
 ## 2026-12-09 - Trigger IndexNow from Cloudflare deployment completion
 
 - Switched the notifier trigger to the Cloudflare Pages `check_run` completion event, which reports the actual production build/deploy result in this repository.

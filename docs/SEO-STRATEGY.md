@@ -143,3 +143,31 @@ Catatan: cluster ini sengaja tidak mengejar volume besar di head term; ia mengis
 - WhatsApp is represented as a sales contact point, not as a social profile in `sameAs`.
 - The generic `priceRange` was removed because CSK does not publish a verified fixed price band.
 - Self-referential `AggregateRating` markup was removed. Google does not show review rich results for a business's own `LocalBusiness` or `Organization` pages when the business controls those reviews. Genuine customer reviews should still be collected and displayed for visitors, without using them to promise organic star snippets.
+
+\n## Search Console and GA4 baseline (2026-12-09)
+
+**Measurement window:** 2026-09-05 through 2026-12-05. These are baseline observations, not proof of ranking growth.
+
+- Homepage Search Console: 199 impressions, 35 clicks, 17.59% CTR, average position 4.82.
+- Brand query `cahaya selatan kreasindo`: 47 impressions, 12 clicks, 25.53% CTR, average position 2.7.
+- The non-brand query `pembuatan booth pameran` appeared once at average position 2.0. The sample is too small to infer stable non-brand visibility.
+- Joined Search Console/GA4 opportunity scores: homepage 93, POSM service 35, booth service 18, neon-box service 10. The homepage is the clearest optimization priority; service-page scores remain based on small impression counts.
+- Organic landing-page sessions included 43 on the homepage, 4 on booth pameran, 2 on neon-box signage, and 1 each on POSM, rack display, visual merchandising, and one guide page. GA4 also recorded 2 sessions on a Cloudflare Pages preview hostname; GA4 is now restricted to the canonical production hostname.
+- URL Inspection: homepage, booth service, POSM service, and portfolio hub were indexed at inspection time. `/produk/` and `/blog/` were reported as unknown to Google. The HTTP homepage correctly redirects to the HTTPS canonical URL.
+- A fresh technical crawl checked 50 URLs: 50 returned HTTP 200 and the audit reported zero technical issues. Lighthouse was not run, so Core Web Vitals and lab performance scores remain unverified.
+- IndexNow accepted all 52 production sitemap URLs with HTTP 200 after the latest production deployment. This notifies participating search engines; it does not guarantee Google indexing.
+
+## Local Business Profile consistency (OWNER VERIFICATION REQUIRED)
+
+A Google Maps/business lookup for the name Cahaya Selatan Kreasindo surfaced a listing at **Gg. Sukma 3 No. 37B, Serua, Ciputat** with phone **+62 851-2442-9536** and rating **3.0/5 from 15 reviews**. The official website and the matching LinkedIn profile instead publish **Jl. Doel Silem No. 45, Rawa Mekar Jaya, Serpong, Tangerang Selatan** and **0888-8533-488**. A third-party directory also lists the Doel Silem address and website phone.
+
+Treat this as a possible outdated or duplicate Google Business Profile, not as permission to change it. Before editing the profile or creating another listing, the owner must confirm the current customer-facing workshop address, phone, business name, and whether the Serua listing is theirs. Do not create a duplicate profile.
+
+Recommended owner actions after verification:
+1. Claim and verify the correct Google Business Profile.
+2. Align name, address, phone, website, primary category, service areas, and hours across the website, Google, LinkedIn, and business directories.
+3. If the Serua listing is obsolete or duplicate, resolve it through Google's Business Profile support rather than creating a second profile.
+4. Add genuine workshop, production, finished-project, and team photos; publish useful updates; respond professionally to every review.
+5. Ask real customers for honest reviews without incentives or review gating.
+
+Windsor.ai is the strongest connector candidate for this work because its directory listing includes Google Business Profile search/Maps metrics, keywords, calls, directions, reviews, and confirmed profile updates, alongside GA4 and Search Console reporting. The owner must connect and authorize the correct Google account before any profile action.

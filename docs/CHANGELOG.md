@@ -1,3 +1,10 @@
+## 2026-12-09 - Record SEO measurement baseline and local listing discrepancy
+
+- Added the connected Search Console and GA4 baseline for 2026-09-05 to 2026-12-05.
+- Recorded the latest 50-URL technical crawl result and 52-URL IndexNow acceptance.
+- Documented product/blog hub indexing gaps and the need for a future Lighthouse/Core Web Vitals run.
+- Flagged a possible Google Business Profile NAP mismatch for owner verification; no public listing was changed.
+
 ## 2026-12-09 - Exclude Cloudflare preview traffic from GA4
 
 - Load GA4 only when the browser hostname is the canonical production domain.

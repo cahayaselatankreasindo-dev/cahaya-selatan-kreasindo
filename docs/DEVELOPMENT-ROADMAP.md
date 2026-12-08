@@ -79,7 +79,15 @@
 
 ## CURRENT PRIORITY
 
-Setelah metadata refresh terdeploy, re-crawl seluruh URL untuk memastikan title dan description. Lanjutkan Lighthouse/Core Web Vitals mobile, GA4 DebugView, dan keputusan sinkronisasi D1 dashboard dengan Google Sheets.
+- [COMPLETED] Re-crawl 50 production URLs after the latest SEO changes: all 50 returned HTTP 200 and the audit reported zero technical issues. Lighthouse was not run, so Core Web Vitals remain unverified.
+- [COMPLETED] IndexNow production notifier runs only after a successful Cloudflare Pages production check and submitted all 52 sitemap URLs successfully (HTTP 200).
+- [COMPLETED] LocalBusiness JSON-LD uses a verified contact point, keeps social URLs in `sameAs`, and omits unsupported `priceRange` and self-review `AggregateRating` markup.
+- [COMPLETED] GA4 initializes only on the canonical production hostname, excluding Cloudflare Pages preview hosts and local hosts.
+- [OWNER ACTION] Verify the Google Business Profile identity and resolve the NAP discrepancy before changing the public listing.
+- [NEXT] Request Google indexing for the product catalog and blog hub, then monitor Search Console recrawls.
+- [NEXT] Run mobile Lighthouse/Core Web Vitals when audit credits are available; validate GA4 production events in DebugView.
+- [NEXT] Complete keyword-volume and difficulty research when the connected SEO data provider has sufficient plan/credits.
+- [NEXT] Decide how the D1 admin dashboard and Google Sheets public lead source should be synchronized.
 
 ## NEXT 5 RECOMMENDED ACTIONS
 

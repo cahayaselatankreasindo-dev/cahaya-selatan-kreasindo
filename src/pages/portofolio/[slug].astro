@@ -23,15 +23,18 @@ const breadcrumbs = [
   { href: `/portofolio/${study.slug}/`, label: study.client },
 ];
 
+const projectUrl = new URL(`/portofolio/${study.slug}/`, Astro.site).href;
 const projectSchema = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
+  '@id': projectUrl + '#project',
+  mainEntityOfPage: projectUrl,
   name: study.title,
   description: study.description,
   creator: { '@type': 'Organization', name: 'Cahaya Selatan Kreasindo' },
-  locationCreated: study.location,
-  about: study.category,
-  url: new URL(`/portofolio/${study.slug}/`, Astro.site).href,
+  locationCreated: { '@type': 'Place', name: study.location },
+  about: { '@type': 'Thing', name: study.category },
+  url: projectUrl,
 };
 ---
 <Base

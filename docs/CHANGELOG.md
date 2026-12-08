@@ -1,3 +1,10 @@
+## 2026-12-09 - SEO metadata refresh from 46-page production crawl
+
+- Shortened the homepage title and descriptions on the POSM guide, service hub, service-area page, contact page, portfolio case study, and product catalog.
+- Added dedicated, concise meta descriptions to all 17 product pages while preserving their full on-page descriptions and Service schema text.
+- Shortened three long blog titles covering rack display pricing, Jakarta signage, and booth vendors for JCC/JIExpo/ICE BSD.
+- Added a Node regression test for product metadata length and uniqueness; CI now runs all test files before the Astro build.
+- Updated the SEO strategy and roadmap with verified 46-URL crawl results and remaining Search Console, Rich Results, keyword, and Core Web Vitals checks.
 ## 2026-12-09 - Harden website lead intake and correct data-flow documentation
 
 - Added server-side origin, content-type, payload-size, consent, contact, phone, service, and source-path validation to `POST /api/lead`.

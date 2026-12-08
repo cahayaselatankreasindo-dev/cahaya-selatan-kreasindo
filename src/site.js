@@ -353,7 +353,7 @@ export const serviceDetails = [
     nav: 'Rak Display & Gondola',
     title: 'Rak Display Custom & Gondola Supermarket',
     metaTitle: 'Jasa Pembuatan Rak Display Custom & Gondola',
-    seoTitle: 'Jasa Pembuatan Rak Display & Gondola Custom di Tangerang | CSK',
+    seoTitle: 'Rak Display & Gondola Custom Tangerang | CSK',
     seoDescription: 'Pembuatan rak display custom dan gondola supermarket di Tangerang Selatan. Dikerjakan tim sendiri, dikirim dan dirakit di lokasi untuk area Jabodetabek.',
     description:
       'Display manufacturer Jakarta untuk rak display custom dan gondola supermarket di Tangerang Selatan. Ukuran menyesuaikan lokasi, finishing rapi, dikirim dan dirakit oleh tim sendiri.',
@@ -521,7 +521,7 @@ export const serviceDetails = [
     nav: 'Visual Merchandising',
     title: 'Visual Merchandising & In-Store Branding',
     metaTitle: 'Jasa Visual Merchandising & In-Store Branding',
-    seoTitle: 'Jasa Visual Merchandising & In-Store Branding di Jakarta | CSK',
+    seoTitle: 'Visual Merchandising Jakarta | In-Store Branding | CSK',
     seoDescription: 'Fit out dan branding retail di Jabodetabek: penataan display, window display, store build-up, dan penyeragaman tampilan outlet oleh tim CSK.',
     description:
       'Fit out contractor Jakarta untuk visual merchandising dan in-store branding: penataan display, window display, store build-up, dan branding outlet retail di Jabodetabek.',

@@ -206,3 +206,10 @@ Windsor.ai is the strongest connector candidate for this work because its direct
 ## Booth inquiry conversion improvement (2026-12-09)
 
 GA4 page reporting for 2026-09-05 to 2026-12-05 recorded 81 views and 67 active users on `/layanan/booth-pameran/`, with no key events attributed to that page. The page now includes a contextual WhatsApp brief CTA after its project gallery. The message asks for event, venue, date, dimensions, open sides, activity, staffing, products, electrical needs, and references. This is a testable conversion improvement, not a claim that the CTA will increase leads. Review page-level `klik_whatsapp` events after the next 28-day measurement window.
+
+
+## Google indexing follow-up (2026-12-09)
+
+A Google Search Console URL inspection checked the service hub and all seven service detail URLs. The service hub and four service detail pages (Glorifier & Product Display, Rak Display & Gondola, Visual Merchandising, and Peralatan Event) returned "URL is unknown to Google". Three service pages (POSM, Booth Pameran, and Neon Box) returned "Submitted and indexed". A 50-page technical crawl found the service hub and all seven service detail pages return HTTP 200, are indexable, appear in the generated sitemap, and contain between 643 and 1,324 words. This points to an indexing/discovery lag rather than a current HTTP, noindex, or sitemap exclusion problem; the inspection result does not establish the cause.
+
+The service hub now exposes a CollectionPage/ItemList description of all seven services and adds a contextual link to the local service-area page and portfolio. The service directory's WhatsApp brief was also corrected to use real line breaks. Continue monitoring URL inspection and Search Console impressions. IndexNow can notify Bing and other participating engines, but it does not submit URLs to Google.

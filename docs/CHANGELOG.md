@@ -1,3 +1,10 @@
+## 2026-12-09 - Strengthen the service hub and local discovery
+
+- Fix the service directory WhatsApp brief so its fields are separated by actual line breaks.
+- Add a CollectionPage and ItemList schema describing all seven service detail pages.
+- Add a concise workshop and service-area section linking to the area page and portfolio.
+- Add regression coverage for all seven service links, local discovery links, structured data, and WhatsApp message formatting.
+
 ## 2026-12-09 - Improve booth inquiry conversion path
 
 - Add a booth-specific WhatsApp brief CTA immediately after the project gallery on the booth service page.

@@ -93,6 +93,12 @@
 - Batas verifikasi: simulasi viewport perangkat dan pengukuran Lighthouse/Core Web Vitals belum dijalankan; perbaikan mobile di atas berdasarkan audit kode dan verifikasi deployment.
 # CHANGELOG.md - Cahaya Selatan Kreasindo
 
+## 2026-12-09 - Unify admin API compatibility routes
+
+- Replaced duplicate `/api/admin/quotes` handlers with re-exports of the canonical `/admin/api/quotes` handlers.
+- Both admin API route families now share identical Cloudflare Access authentication, same-origin status-update protection, request limits, and database behavior.
+- Added regression checks to prevent the compatibility routes from drifting away from the canonical handlers.
+
 ## 2026-12-09 - Publish documented project case studies
 
 - Extended `/llms.txt` with every published blog guide and the new case-study URLs so AI crawlers can discover deeper service and project content.

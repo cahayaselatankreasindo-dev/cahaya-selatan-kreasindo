@@ -1,6 +1,6 @@
 # ARCHITECTURE.md - Cahaya Selatan Kreasindo
 
-> Arsitektur AKTUAL per 2026-09-13 (scan workspace). Rekomendasi masa depan hanya di bagian bawah.
+> Snapshot awal per 2026-09-13. Untuk implementasi terbaru, gunakan bagian Verified implementation snapshot pada `docs/PROJECT-BRAIN.md` per 2026-12-09. Rekomendasi masa depan tetap dipisahkan dari fakta.
 
 ## Framework
 
@@ -45,6 +45,7 @@ scripts/og-image.mjs   generator og-image manual (sharp)
 | `/layanan/:slug` | `layanan/[slug].astro` | `getStaticPaths` dari `serviceDetails` (7 halaman), sampel dari `portfolio` + productDetails |
 | `/produk` | `produk/index.astro` | Katalog 17 jenis produk, dikelompokkan berdasarkan kategori |
 | `/produk/:slug` | `produk/[slug].astro` | Detail produk, fungsi, material, finishing, form penawaran diteruskan ke Apps Script/Google Sheets + WhatsApp |\n| `/admin` | `admin/index.astro` | Dashboard leads berbasis D1; noindex; data API dilindungi Cloudflare Access |\n| `POST /api/lead` | `functions/api/lead.js` | Validasi server-side, pembatasan harian berbasis hash IP di D1, lalu proxy ke Apps Script/Google Sheets |\n| `POST /api/quotes` | `functions/api/quotes.js` | Endpoint D1 untuk intake langsung; tidak dipakai oleh form publik saat ini |\n| `GET /api/health` | `functions/api/health.js` | Pemeriksaan kesiapan DB tanpa membuka data pelanggan |\n| `GET /admin/api/quotes` | `functions/admin/api/quotes.js` | Daftar leads + ringkasan status, wajib Access JWT valid |\n| `PATCH /admin/api/quotes/:id` | `functions/admin/api/quotes/[id].js` | Perbarui status + catatan riwayat, wajib Access JWT valid |
+| `/api/admin/quotes` + `/api/admin/quotes/:id` | `functions/api/admin/...` | Compatibility aliases yang meneruskan ke handler `/admin/api` yang sama |
 | `/portofolio` | `portofolio.astro` | `portfolio` + `portfolioCats` (chip anchor per kategori) |
 | `/tentang`, `/area-layanan`, `/kontak`, `/apa-itu-posm` | masing-masing | `site/areas` + Section |
 | `/kebijakan-privasi`, `/syarat-ketentuan` | masing-masing | konten hardcode + `site/waLink` |

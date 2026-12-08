@@ -19,10 +19,10 @@ function extractLocations(xml) {
   );
 }
 
-async function fetchText(url) {
+async function fetchText(url, timeoutMs = 20000) {
   const response = await fetch(url, {
     headers: { 'user-agent': 'CSK-IndexNow/1.0' },
-    signal: AbortSignal.timeout(20000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
 
   if (!response.ok) {
@@ -30,6 +30,35 @@ async function fetchText(url) {
   }
 
   return response.text();
+}
+
+async function waitForProductionCommit() {
+  const expectedSha = process.env.DEPLOYED_SHA;
+
+  if (!/^[a-f0-9]{40}$/i.test(expectedSha || '')) {
+    throw new Error('DEPLOYED_SHA must contain the 40-character commit SHA from the completed main build.');
+  }
+
+  const markerUrl = new URL('/deployment-version.txt', siteRoot).href;
+
+  for (let attempt = 1; attempt <= 24; attempt += 1) {
+    try {
+      const publishedSha = (await fetchText(markerUrl, 5000)).trim();
+
+      if (publishedSha === expectedSha) {
+        console.log('Confirmed production is serving commit ' + expectedSha + '.');
+        return;
+      }
+
+      console.log('Production currently serves ' + publishedSha + '; waiting for ' + expectedSha + '.');
+    } catch (error) {
+      console.log('Production marker is not ready yet: ' + error.message);
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 10000));
+  }
+
+  throw new Error('Timed out waiting for Cloudflare Pages to publish commit ' + expectedSha + '.');
 }
 
 async function collectSitemapUrls(sitemapUrl, visited = new Set(), depth = 0) {
@@ -58,6 +87,8 @@ async function collectSitemapUrls(sitemapUrl, visited = new Set(), depth = 0) {
 }
 
 async function main() {
+  await waitForProductionCommit();
+
   const publicFiles = await readdir(new URL('../public/', import.meta.url));
   const keyFiles = publicFiles.filter((name) => /^[a-f0-9]{32}\.txt$/i.test(name));
 

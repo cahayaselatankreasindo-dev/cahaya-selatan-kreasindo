@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { areas, productDetails, serviceDetails } from '../src/site.js';
+import { areas, productDetails, serviceDetails, site } from '../src/site.js';
 
 const readSource = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
@@ -109,6 +109,12 @@ test('local business schema uses verified contact details without self-serving r
   const sameAs = base.match(/sameAs:\s*\[([\s\S]*?)\]/)?.[1] ?? '';
   assert.ok(sameAs.includes('instagram.com'));
   assert.ok(sameAs.includes('threads.com'));
+  assert.ok(sameAs.includes('tiktok.com'));
+  assert.equal(site.tiktok, 'cahayaselatankreasindo');
+  const footer = readSource('src/components/Footer.astro');
+  assert.match(footer, /tiktok\.com\/@\$\{site\.tiktok\}/);
+  const llms = readSource('src/pages/llms.txt.ts');
+  assert.match(llms, /TikTok @\$\{site\.tiktok\}/);
   assert.ok(!sameAs.includes('wa.me'));
   assert.doesNotMatch(base, /aggregateRating|priceRange/);
 });

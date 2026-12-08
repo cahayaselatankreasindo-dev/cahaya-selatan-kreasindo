@@ -1,3 +1,9 @@
+## 2026-12-09 - Align official social profiles across site entity signals
+
+- Add the existing public TikTok profile to the shared site configuration.
+- Use the same configured TikTok URL in the footer, LocalBusiness `sameAs` structured data, and generated `llms.txt`.
+- Add regression coverage so the footer, structured data, and AI-readable site summary stay aligned.
+
 ## 2026-12-09 - Record SEO measurement baseline and local listing discrepancy
 
 - Added the connected Search Console and GA4 baseline for 2026-09-05 to 2026-12-05.

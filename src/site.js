@@ -5,6 +5,7 @@ export const site = {
   waDisplay: '0888-8533-488',
   email: 'halo@cahayaselatankreasindo.my.id',
   ig: 'cahayaselatankreasindo',
+  tiktok: 'cahayaselatankreasindo',
   address:
     'Jl. Doel Silem No. 45, Rawa Mekar Jaya, Serpong, Tangerang Selatan, Banten, Indonesia',
   street: 'Jl. Doel Silem No. 45, Rawa Mekar Jaya, Serpong',

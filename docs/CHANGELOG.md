@@ -1,3 +1,11 @@
+# CHANGELOG.md - Cahaya Selatan Kreasindo
+
+## 2026-12-09 - Complete service and policy search snippets
+
+- Shortened the POSM, rack display, and visual merchandising service SEO metadata to meet concise search-snippet limits.
+- Added a focused privacy-policy meta description and shortened the product catalogue title.
+- Expanded regression checks to cover all 17 product descriptions, service metadata, privacy metadata, and catalogue title length.
+
 ## 2026-12-09 - SEO metadata refresh from production crawl
 
 - Shortened the homepage title and meta descriptions on the POSM guide, service hub, service-area page, contact page, existing portfolio case study, and product catalog.
@@ -98,7 +106,6 @@
 - Verifikasi Cloudflare Pages: build dan deploy sukses pada commit `cd2c41ce294cb9e435702a5c653641ed7b987fd1`.
 - Crawl produksi: 24 URL sitemap berhasil dibuka tanpa perubahan URL/redirect; 40 tautan internal mengarah ke 24 path yang seluruhnya terdaftar di sitemap.
 - Batas verifikasi: simulasi viewport perangkat dan pengukuran Lighthouse/Core Web Vitals belum dijalankan; perbaikan mobile di atas berdasarkan audit kode dan verifikasi deployment.
-# CHANGELOG.md - Cahaya Selatan Kreasindo
 
 ## 2026-12-09 - Match the mini-counter guide image to its subject
 

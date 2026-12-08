@@ -1,0 +1,28 @@
+name: IndexNow Production Notification
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: github.event.deployment_status.state == 'success' && contains(github.event.deployment.environment, 'production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the deployed commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Notify IndexNow about published sitemap URLs
+        run: node scripts/submit-indexnow.mjs
+        env:
+          SITE_URL: https://cahayaselatankreasindo.my.id

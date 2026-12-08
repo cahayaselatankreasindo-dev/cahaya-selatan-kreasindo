@@ -23,5 +23,7 @@ jobs:
         run: npm ci
       - name: Run regression tests
         run: node --test tests/*.test.mjs
+      - name: Validate IndexNow notifier syntax
+        run: node --check scripts/submit-indexnow.mjs
       - name: Generate static website
         run: npm run build

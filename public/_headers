@@ -18,3 +18,7 @@
 
 /admin/*
   X-Robots-Tag: noindex, nofollow
+
+/deployment-version.txt
+  Cache-Control: no-store, max-age=0
+  X-Robots-Tag: noindex, nofollow

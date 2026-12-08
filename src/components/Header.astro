@@ -3,6 +3,7 @@ import { site, waLink } from '../site.js';
 import WaIcon from './WaIcon.astro';
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isActive = (href) => href === '/' ? path === '/' : path.startsWith(href);
 const nav = [
   { href: '/', label: 'Beranda' },
   { href: '/tentang/', label: 'Tentang' },
@@ -24,10 +25,10 @@ const nav = [
       {nav.map((n) => (
         <a
           href={n.href}
-          aria-current={path === n.href ? 'page' : undefined}
+          aria-current={isActive(n.href) ? 'page' : undefined}
           class:list={[
             'rounded-sm px-3 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors',
-            path === n.href
+            isActive(n.href)
               ? 'text-csk-black underline decoration-2 decoration-csk-amber underline-offset-[9px]'
               : 'text-csk-gray hover:text-csk-black',
           ]}
@@ -51,10 +52,10 @@ const nav = [
           {nav.map((n) => (
             <a
               href={n.href}
-              aria-current={path === n.href ? 'page' : undefined}
+              aria-current={isActive(n.href) ? 'page' : undefined}
               class:list={[
                 'flex min-h-11 items-center px-3 py-3 text-xs font-bold uppercase tracking-[0.1em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-csk-black',
-                path === n.href ? 'bg-csk-black/5 text-csk-black' : 'text-csk-gray hover:bg-csk-black/5 hover:text-csk-black',
+                isActive(n.href) ? 'bg-csk-black/5 text-csk-black' : 'text-csk-gray hover:bg-csk-black/5 hover:text-csk-black',
               ]}
             >{n.label}</a>
           ))}

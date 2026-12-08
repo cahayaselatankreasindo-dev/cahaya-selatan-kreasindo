@@ -7,9 +7,9 @@
 
 This snapshot supersedes older dated status notes below when they conflict.
 
-- Production is deployed on Cloudflare Pages at `https://cahayaselatankreasindo.my.id`; the active `main` commit after the lead-intake hardening batch is `57e084d`.
+- Production is hosted on Cloudflare Pages at `https://cahayaselatankreasindo.my.id`. Verify the latest successful production deployment in Cloudflare Pages; do not infer production status from a GitHub merge alone.
 - Public quote forms on product pages submit to `POST /api/lead`, which validates requests, applies a 10-per-IP daily limit using a keyed IP hash in D1, and forwards validated leads to Google Apps Script/Google Sheets.
-- The separate `POST /api/quotes` endpoint writes to D1 and is not used by the current public form. It is being hardened independently; it must not be treated as the live source of public leads.
+- The separate `POST /api/quotes` endpoint writes to D1, is protected by same-origin and input checks, and fails closed when its rate-limit check cannot run. The public product form does not use this endpoint.
 - `/admin/` reads D1 through `/admin/api/quotes`. It does not currently receive the Google Sheets leads automatically. Do not represent the dashboard as a live inbox until a deliberate synchronization or single-source migration is implemented and tested.
 - Cloudflare Access environment configuration and the Access application/policy remain prerequisites for admin access. R2 uploads remain unavailable until the account enables and binds R2.
 - GitHub Actions runs Node regression tests and the Astro static build before a change is accepted.
@@ -20,11 +20,8 @@ This snapshot supersedes older dated status notes below when they conflict.
 
 - **Nama:** Cahaya Selatan Kreasindo (CSK)
 - **Jenis:** Perusahaan B2B advertising production dan visual merchandising.
-- **Tagline di kode (`src/site.js`):** `Jasa Pembuatan Stand Event & Booth Pameran Premium`
-- **Catatan konflik:** tagline kode menyempit ke booth/event, sementara H1 homepage sudah luas
-  (`Production Partner untuk Brand dan Bisnis.`). Update tagline = pekerjaan tertunda, bukan keputusan.
-- **Kontak:** WhatsApp `0888-8533-488`, email `cahayaselatankreasindo@gmail.com`,
-  workshop Jl. Doel Silem No. 45, Rawa Mekar Jaya, Serpong, Tangerang Selatan.
+- **Tagline di kode (`src/site.js`):** `Production Partner untuk Brand dan Bisnis`.
+- **Kontak:** WhatsApp `0888-8533-488`, email `halo@cahayaselatankreasindo.my.id`, workshop Jl. Doel Silem No. 45, Rawa Mekar Jaya, Serpong, Tangerang Selatan.
 - **Repo:** Astro + Tailwind, deploy Cloudflare Pages, remote GitHub.
 
 ## Business Purpose (CONFIRMED dari konten situs)
@@ -60,7 +57,7 @@ Setiap entri punya: `nav`, `title`, `metaTitle`, `description`, `lead`, `intro[]
 2. B2B marketing (6 kartu layanan + halaman detail per layanan).
 3. Lead generation (CTA WhatsApp + form penawaran yang meneruskan prospek ke Apps Script/Google Sheets dan menyiapkan pesan WhatsApp).
 4. Sales support (katalog 10 grup + halaman detail 17 jenis produk awal, dashboard internal leads, FAQ per layanan + FAQ homepage).
-5. Portfolio & capability proof (grid 4 kategori + halaman `/portofolio` + strip proses produksi).
+5. Portfolio & capability proof (grid 4 kategori, halaman `/portofolio`, five data-driven project detail pages, standalone Channel 512 case study, and production-process gallery).
 
 ## Actual Technology Stack (CONFIRMED - `package.json`, `.node-version`)
 

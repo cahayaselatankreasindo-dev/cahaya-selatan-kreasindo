@@ -1,3 +1,11 @@
+## 2026-12-09 - Improve booth inquiry conversion path
+
+- Add a booth-specific WhatsApp brief CTA immediately after the project gallery on the booth service page.
+- Prefill the inquiry with event, venue, date, booth dimensions, open sides, activity, staffing, products, electrical needs, and design-reference fields.
+- Link the CTA to the booth preparation and venue guides.
+- Fix double-escaped newline characters in the Contact page WhatsApp message.
+- Add regression tests for the booth inquiry path and contact-message formatting.
+
 ## 2026-12-09 - Improve technical accuracy in booth and signage guides
 
 - Rewrite the booth venue checklist to direct readers to the latest exhibitor manual instead of presenting venue requirements as universal.

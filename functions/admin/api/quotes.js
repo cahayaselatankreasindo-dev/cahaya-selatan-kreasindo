@@ -18,6 +18,16 @@ export async function onRequestGet({ request, env }) {
   const where = [];
   const params = [];
   const allowedStatuses = ['new', 'contacted', 'quoted', 'won', 'lost', 'archived'];
+  if (status !== 'all' && !allowedStatuses.includes(status)) {
+    return json({ ok: false, message: 'Filter status tidak dikenal.' }, 400);
+  }
+  if (status !== 'all') {
+    where.push('status = ?');
+    params.push(status);
+  }
+  if (query) {
+    where.push('(contact_name LIKE ? ESCAPE char(92) OR contact_phone LIKE ? ESCAPE char(92) OR contact_email LIKE ? ESCAPE char(92) OR company LIKE ? ESCAPE char(92) OR product_name LIKE ? ESCAPE char(92))');
+    const like = '%' + query.replace(/[\\%_]/g, '\\  const allowedStatuses = ['new', 'contacted', 'quoted', 'won', 'lost', 'archived'];
   if (status !== 'all' && allowedStatuses.includes(status)) {
     where.push('status = ?');
     params.push(status);
@@ -25,6 +35,8 @@ export async function onRequestGet({ request, env }) {
   if (query) {
     where.push('(contact_name LIKE ? OR contact_phone LIKE ? OR contact_email LIKE ? OR company LIKE ? OR product_name LIKE ?)');
     const like = '%' + query + '%';
+    params.push(like, like, like, like, like);
+  }') + '%';
     params.push(like, like, like, like, like);
   }
   const whereSql = where.length ? ' WHERE ' + where.join(' AND ') : '';

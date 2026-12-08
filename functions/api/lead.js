@@ -69,7 +69,9 @@ export async function onRequestPost({ request, env }) {
   const nama = clean(input.nama, 120);
   const wa = clean(input.wa, 24).replace(/[\s()-]/g, '');
   const layanan = clean(input.layanan, 160);
-  const pesan = clean(input.pesan, 2000);
+  const pesan = typeof input.pesan === 'string'
+    ? input.pesan.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, 2000)
+    : '';
   const halaman = clean(input.halaman, 200);
 
   if (!nama || !/^\+?\d{8,16}$/.test(wa) || !layanan || !pesan) {
@@ -143,6 +145,7 @@ export async function onRequestPost({ request, env }) {
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload),
       redirect: 'follow',
+      signal: AbortSignal.timeout(12_000),
     });
     const data = await response.json();
 

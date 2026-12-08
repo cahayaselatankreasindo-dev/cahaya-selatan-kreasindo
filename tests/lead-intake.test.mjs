@@ -201,6 +201,7 @@ test('hashes the IP for D1 and forwards a validated lead to Apps Script', async 
     assert.equal(forwardedPayload.secret, 'test-intake-secret');
     assert.equal(forwardedPayload.consent, true);
     assert.equal(forwardedPayload.halaman, validInput.halaman);
+    assert.equal(forwardedPayload.pesan, validInput.pesan);
     assert.match(db.boundValues[0], /^[a-f0-9]{64}$/);
     assert.notEqual(db.boundValues[0], ip);
   } finally {
@@ -269,6 +270,32 @@ test('returns a gateway error when Apps Script rejects a lead', async () => {
 
     assert.equal(response.status, 502);
     assert.equal((await readJson(response)).status, 'error');
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('preserves line breaks in project specifications and rejects non-text messages', async () => {
+  const originalFetch = globalThis.fetch;
+  let forwarded;
+  globalThis.fetch = async (_url, options) => {
+    forwarded = JSON.parse(options.body);
+    assert.ok(options.signal instanceof AbortSignal);
+    return new Response(JSON.stringify({ status: 'success', id: 'WEB-TEST' }));
+  };
+  try {
+    const response = await onRequestPost({
+      request: makeRequest({ body: { ...validInput, pesan: 'Produk: Booth\r\nLokasi: Jakarta\nJumlah: 2' } }),
+      env: makeEnv(),
+    });
+    assert.equal(response.status, 200);
+    assert.equal(forwarded.pesan, 'Produk: Booth\nLokasi: Jakarta\nJumlah: 2');
+
+    const invalid = await onRequestPost({
+      request: makeRequest({ body: { ...validInput, pesan: { text: 'not a string' } } }),
+      env: makeEnv(),
+    });
+    assert.equal(invalid.status, 400);
   } finally {
     globalThis.fetch = originalFetch;
   }

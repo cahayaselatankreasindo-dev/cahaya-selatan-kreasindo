@@ -172,7 +172,7 @@ const GA_ID = 'G-YH56PC1XQZ';
               ).trim().slice(0, 100);
 
               gtag('event', 'klik_whatsapp', {
-                link_url: destination.href,
+                link_url: destination.origin + destination.pathname,
                 link_text: linkText,
                 page_path: window.location.pathname,
                 cta_location: link.dataset.ctaLocation || (link.closest('footer') ? 'footer' : link.closest('header') ? 'header' : 'content')

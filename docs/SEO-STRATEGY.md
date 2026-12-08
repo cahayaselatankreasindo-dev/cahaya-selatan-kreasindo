@@ -154,7 +154,7 @@ Catatan: cluster ini sengaja tidak mengejar volume besar di head term; ia mengis
 - Joined Search Console/GA4 opportunity scores: homepage 93, POSM service 35, booth service 18, neon-box service 10. The homepage is the clearest optimization priority; service-page scores remain based on small impression counts.
 - Organic landing-page sessions included 43 on the homepage, 4 on booth pameran, 2 on neon-box signage, and 1 each on POSM, rack display, visual merchandising, and one guide page. GA4 also recorded 2 sessions on a Cloudflare Pages preview hostname; GA4 is now restricted to the canonical production hostname.
 - URL Inspection: homepage, booth service, POSM service, and portfolio hub were indexed at inspection time. `/produk/` and `/blog/` were reported as unknown to Google. The HTTP homepage correctly redirects to the HTTPS canonical URL.
-- A fresh technical crawl checked 50 URLs: 50 returned HTTP 200 and the audit reported zero technical issues. Lighthouse was not run, so Core Web Vitals and lab performance scores remain unverified.
+- A fresh technical crawl checked 50 URLs: all 50 returned HTTP 200 and the audit reported zero technical issues. Lighthouse was requested for 10 representative URLs on desktop and mobile, but all 20 measurements returned `INSUFFICIENT_CREDITS`; no performance scores or Core Web Vitals were produced.
 - IndexNow accepted all 52 production sitemap URLs with HTTP 200 after the latest production deployment. This notifies participating search engines; it does not guarantee Google indexing.
 
 ## Local Business Profile consistency (OWNER VERIFICATION REQUIRED)
@@ -178,3 +178,11 @@ Windsor.ai is the strongest connector candidate for this work because its direct
 - The public TikTok profile already linked in the website footer is now included in the shared business profile configuration.
 - The footer, LocalBusiness `sameAs` structured data, and generated `llms.txt` use the same TikTok profile URL and handle.
 - This improves consistency between the business entity and its official public profiles. It does not guarantee a ranking change or a Google knowledge panel.
+
+
+## Conversion measurement follow-up (2026-12-09)
+
+- The public quote form already emits GA4 `generate_lead` only after the `/api/lead` endpoint confirms that a request was saved successfully. It does not send contact details to GA4.
+- GA4 currently lists `klik_whatsapp`, `qualify_lead`, `close_convert_lead`, and `purchase` as key events. The `generate_lead` event is not yet marked as a key event.
+- In the connected organic-search report for 2026-09-05 to 2026-12-05, GA4 recorded 5 key events, all attributed to `klik_whatsapp`. This measures WhatsApp handoffs, not confirmed quote submissions.
+- Owner action: mark `generate_lead` as a key event in GA4 Admin, then verify a successful quote submission in DebugView and confirm the event appears in key-event reports. Do not relabel a click as a lead.

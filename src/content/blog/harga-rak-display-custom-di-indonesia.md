@@ -1,5 +1,5 @@
 ---
-title: "Harga Rak Display Custom: Faktor yang Menentukan Biaya Produksi"
+title: "Harga Rak Display Custom: Faktor Biaya"
 description: "Mengapa harga rak display custom berbeda-beda? Pahami faktor material, ukuran, finishing, dan jumlah unit agar estimasi lebih akurat sebelum produksi."
 pubDate: 2026-12-07
 author: "Cahaya Selatan Kreasindo"

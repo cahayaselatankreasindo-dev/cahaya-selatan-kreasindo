@@ -201,3 +201,8 @@ Windsor.ai is the strongest connector candidate for this work because its direct
 - Venue-specific booth requirements are framed as items to verify against the current exhibitor manual for each event, not as universal rules for JCC, JIExpo, or ICE BSD.
 - The booth guide links to the documented Jasa Tirta II project as a relevant portfolio reference.
 - Signage guidance avoids fixed service-life, component-failure, and dimensional claims that vary by product and installation. It directs customers to confirm specifications, electrical safety, environmental protection, maintenance access, and warranty terms.
+
+
+## Booth inquiry conversion improvement (2026-12-09)
+
+GA4 page reporting for 2026-09-05 to 2026-12-05 recorded 81 views and 67 active users on `/layanan/booth-pameran/`, with no key events attributed to that page. The page now includes a contextual WhatsApp brief CTA after its project gallery. The message asks for event, venue, date, dimensions, open sides, activity, staffing, products, electrical needs, and references. This is a testable conversion improvement, not a claim that the CTA will increase leads. Review page-level `klik_whatsapp` events after the next 28-day measurement window.

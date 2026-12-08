@@ -104,8 +104,11 @@ test('local business schema uses verified contact details without self-serving r
   assert.match(base, /availableLanguage: \['Indonesian'\]/);
   assert.match(base, /hasMap:/);
   assert.match(base, /knowsAbout: \[/);
-  assert.match(base, /https:\/\/www\\.instagram\\.com/);
-  assert.match(base, /https:\/\/www\\.threads\\.com/);
+  assert.match(base, /https:\/\/www\.instagram\.com/);
+  assert.match(base, /https:\/\/www\.threads\.com/);
+  const sameAs = base.match(/sameAs:\s*\[([\s\S]*?)\]/)?.[1] ?? '';
+  assert.ok(sameAs.includes('instagram.com'));
+  assert.ok(sameAs.includes('threads.com'));
+  assert.ok(!sameAs.includes('wa.me'));
   assert.doesNotMatch(base, /aggregateRating|priceRange/);
-  assert.doesNotMatch(base, /sameAs: \[\`https:\/\/wa\\.me/);
 });

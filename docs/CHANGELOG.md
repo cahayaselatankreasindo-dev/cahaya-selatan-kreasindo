@@ -1,3 +1,9 @@
+## 2026-12-09 - Notify IndexNow after production deploy
+
+- Added a deployment-status workflow that submits the published sitemap URLs only after Cloudflare reports a successful production deployment.
+- Added a dependency-free Node.js notifier that verifies the public key file, reads the production sitemap index, restricts submissions to the CSK host, and sends the URL list to IndexNow.
+- Added a CI syntax check for the notifier; no API token or private key is required because IndexNow verification keys are public.
+
 ## 2026-12-09 - Tighten case-study search metadata
 
 - Added a dedicated 129-character meta description for the Beco mini-counter case study while preserving its fuller on-page description.

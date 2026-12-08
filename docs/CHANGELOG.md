@@ -1,3 +1,10 @@
+## 2026-12-09 - Exclude Cloudflare preview traffic from GA4
+
+- Load GA4 only when the browser hostname is the canonical production domain.
+- Prevent Cloudflare Pages preview deployments and local hosts from polluting production analytics.
+- Keep the existing WhatsApp and service-link event tracking on production.
+- Add a regression test for the production-host guard.
+
 ## 2026-12-09 - Improve LocalBusiness structured data accuracy
 
 - Add the CSK short name, sales contact point, Google Maps address lookup, and service expertise to the LocalBusiness entity.

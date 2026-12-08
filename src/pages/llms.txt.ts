@@ -6,6 +6,7 @@ const pages = [
   ['/', 'Beranda', 'Ringkasan layanan POSM dan POP display, product glorifier, rak display, booth, signage, digital printing, dan large-format graphics.'],
   ['/tentang/', 'Tentang Kami', 'Profil workshop di Serpong, Tangerang Selatan. Satu tim dari desain sampai instalasi.'],
   ['/layanan/', 'Layanan', 'POSM dan POP display, product glorifier, acrylic display, rak gondola, booth, event & venue branding, neon box, signage, digital printing, large-format graphics, visual merchandising, dan peralatan event.'],
+  ['/blog/', 'Panduan Produksi', 'Artikel praktis tentang booth pameran, POSM, retail display, rak gondola, dan signage.'],
   ['/portofolio/', 'Portofolio', 'Dokumentasi pekerjaan booth pameran, POSM, retail display, akrilik, signage, dan produksi custom.'],
   ['/area-layanan/', 'Area Layanan', 'Cakupan Tangerang Selatan, Tangerang, Jakarta, Depok, Bogor, Bekasi.'],
   ['/kontak/', 'Kontak', `WhatsApp ${site.waDisplay}, email ${site.email}, alamat workshop, dan jam operasional.`],

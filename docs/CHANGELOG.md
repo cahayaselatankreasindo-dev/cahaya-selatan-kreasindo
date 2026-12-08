@@ -1,10 +1,17 @@
+## 2026-12-09 - Improve 404 recovery and metadata validation
+
+- Marked the custom 404 page as noindex and removed its canonical link to avoid indexing broken request paths.
+- Added direct recovery links from the 404 page to the homepage, services, portfolio, and contact page.
+- Shortened the POSM service and privacy-page search descriptions; shortened the product catalog title.
+- Expanded regression coverage for product and service snippets, product-specific terms, privacy metadata, and 404 recovery behavior.
+
 ## 2026-12-09 - SEO metadata refresh from production crawl
 
 - Shortened the homepage title and meta descriptions on the POSM guide, service hub, service-area page, contact page, existing portfolio case study, and product catalog.
 - Added dedicated 70–160 character meta descriptions to all 17 product pages while preserving full on-page descriptions and Service schema text.
 - Shortened three long-tail blog titles covering rack display pricing, Jakarta signage, and booth vendors for JCC/JIExpo/ICE BSD.
 - Added a Node regression test for product metadata length, title length, and uniqueness; CI runs all test files before the Astro build.
-- Updated the SEO strategy and roadmap with the last verified 47-URL baseline, five subsequent case-study routes, and the need to confirm the current 52-URL sitemap after deployment.
+- Updated the SEO strategy and roadmap with the current route inventory and verified crawl findings.
 ## 2026-12-09 - Harden D1 endpoint, admin updates, and HTTP security
 
 - Enforced an explicit same-origin allowlist for the legacy D1 quote endpoint and rejected requests without a Cloudflare client IP.

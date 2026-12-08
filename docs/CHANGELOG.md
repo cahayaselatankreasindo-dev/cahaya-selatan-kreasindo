@@ -1,3 +1,13 @@
+# CHANGELOG.md - Cahaya Selatan Kreasindo
+
+## 2026-12-09 - Refine search metadata for product and service pages
+
+- Added concise, distinct meta descriptions to all 17 product detail records.
+- Updated product detail pages to use the dedicated metadata without shortening on-page product descriptions or structured data.
+- Tightened metadata descriptions on the homepage, service hub, service-area page, contact page, POSM guide, and product catalogue.
+- Shortened three long blog titles while preserving their core search intent.
+- Added automated regression checks for product metadata length, uniqueness, and completeness.
+
 ## 2026-12-09 - Harden D1 endpoint, admin updates, and HTTP security
 
 - Enforced an explicit same-origin allowlist for the legacy D1 quote endpoint and rejected requests without a Cloudflare client IP.
@@ -91,7 +101,6 @@
 - Verifikasi Cloudflare Pages: build dan deploy sukses pada commit `cd2c41ce294cb9e435702a5c653641ed7b987fd1`.
 - Crawl produksi: 24 URL sitemap berhasil dibuka tanpa perubahan URL/redirect; 40 tautan internal mengarah ke 24 path yang seluruhnya terdaftar di sitemap.
 - Batas verifikasi: simulasi viewport perangkat dan pengukuran Lighthouse/Core Web Vitals belum dijalankan; perbaikan mobile di atas berdasarkan audit kode dan verifikasi deployment.
-# CHANGELOG.md - Cahaya Selatan Kreasindo
 
 ## 2026-12-09 - Match the mini-counter guide image to its subject
 

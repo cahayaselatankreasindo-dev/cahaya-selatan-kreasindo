@@ -1,6 +1,6 @@
 # ARCHITECTURE.md - Cahaya Selatan Kreasindo
 
-> Arsitektur AKTUAL per 2026-09-13 (scan workspace). Rekomendasi masa depan hanya di bagian bawah.
+> Snapshot awal per 2026-09-13. Untuk implementasi terbaru, gunakan bagian Verified implementation snapshot pada `docs/PROJECT-BRAIN.md` per 2026-12-09. Rekomendasi masa depan tetap dipisahkan dari fakta.
 
 ## Framework
 

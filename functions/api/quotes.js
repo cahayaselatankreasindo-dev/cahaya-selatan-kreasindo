@@ -95,7 +95,7 @@ export async function onRequestPost({ request, env }) {
     'id, status, contact_name, contact_phone, contact_email, company, product_slug, product_name, ' +
     'service_name, size, quantity, material, finishing, location, deadline, notes, ' +
     'reference_name, reference_mime, reference_size, source_url, source_ip_hash, consent_at' +
-    ') VALUES (?, \\'new\\', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    ") VALUES (?, 'new', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
   ).bind(
     id, contactName, contactPhone, contactEmail || null, clean(body.company, 160) || null,
     productSlug || null, productName, serviceName || null, clean(body.size, 120) || null,
@@ -105,8 +105,8 @@ export async function onRequestPost({ request, env }) {
   );
   const history = env.DB.prepare(
     'INSERT INTO quote_status_history (id, quote_id, from_status, to_status, changed_by, note) ' +
-    'VALUES (?, ?, NULL, \\'new\\', \\'system\\', \\'Permintaan dibuat melalui formulir website\\')'
-  ).bind(crypto.randomUUID(), id, 'system', null);
+    "VALUES (?, ?, NULL, 'new', 'system', 'Permintaan dibuat melalui formulir website')"
+  ).bind(crypto.randomUUID(), id);
   try {
     await env.DB.batch([insertQuote, history]);
   } catch {

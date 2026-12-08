@@ -44,6 +44,8 @@
 
 ## PHASE 6 - SEO [IN PROGRESS]
 
+- [COMPLETED] The custom 404 route is noindex, omits canonical, and links to the homepage, services, portfolio, and contact page.
+
 - [COMPLETED] Title/description/canonical/OG/Twitter per halaman, sitemap, robots, llms.txt, LocalBusiness+Breadcrumb+FAQ schema
 - [COMPLETED] Full crawl 46 URL sebelum perluasan portofolio: seluruhnya HTTP 200, title/description unik, H1 tersedia, dan tidak ada halaman di bawah 180 kata; artikel mini-counter diverifikasi langsung HTTP 200. Lima halaman studi kasus ditambahkan sesudah baseline tersebut; sitemap terbaru perlu dihitung ulang setelah deployment.
 - [COMPLETED] Penambahan 5 halaman studi kasus melalui `caseStudies`; total route publik yang diharapkan menjadi 52 termasuk halaman Channel 512 yang sudah ada

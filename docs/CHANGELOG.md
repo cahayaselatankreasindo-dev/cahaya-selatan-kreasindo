@@ -106,6 +106,12 @@
 - Batas verifikasi: simulasi viewport perangkat dan pengukuran Lighthouse/Core Web Vitals belum dijalankan; perbaikan mobile di atas berdasarkan audit kode dan verifikasi deployment.
 # CHANGELOG.md - Cahaya Selatan Kreasindo
 
+## 2026-12-09 - Improve 404 recovery and indexing signals
+
+- Marked the custom 404 page as `noindex, follow` and removed its canonical link so invalid request paths are not treated as canonical content.
+- Added direct recovery links from the 404 page to the homepage, service catalog, portfolio, and contact page.
+- Added a regression test for the 404 robots directive and recovery links.
+
 ## 2026-12-09 - Match the mini-counter guide image to its subject
 
 - Replaced the unrelated Happy Cat tabletop display image with the documented Beco mini counter already used in the CSK portfolio.

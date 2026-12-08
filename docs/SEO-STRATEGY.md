@@ -54,6 +54,11 @@ Baseline sitemap terakhir yang tercatat memuat 47 URL setelah artikel mini-count
 - Regression tests now check all seven service titles and descriptions, all 17 product descriptions, product-specific terms, the privacy description, and the catalog title.
 - Re-crawl the deployed site before claiming indexing or ranking improvement.
 
+## 404 handling (2026-12-09)
+
+- The custom 404 page sends `noindex, nofollow` and omits the canonical link, avoiding a canonical URL for arbitrary invalid paths.
+- The page provides direct recovery paths to the homepage, service hub, portfolio, and contact page.
+
 ## Portfolio Case Studies (2026-12-09)
 
 - `/llms.txt` now lists published guides and case-study pages in addition to services, products, and portfolio entries.

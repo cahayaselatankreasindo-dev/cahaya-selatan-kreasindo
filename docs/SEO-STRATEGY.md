@@ -4,13 +4,11 @@
 
 ## Current SEO Status (CONFIRMED)
 
-Halaman: `/`, `/tentang`, `/layanan`, `/layanan/:slug` -6, `/portofolio`,
-`/area-layanan`, `/kontak`, `/apa-itu-posm`, `/kebijakan-privasi`, `/syarat-ketentuan`.
-Setiap halaman punya title + description sendiri.
+Sumber route terbaru menghasilkan 51 URL publik yang diharapkan: 47 URL pada sitemap sebelum perluasan portofolio, ditambah 4 halaman studi kasus dari `caseStudies`. Full crawl 46 URL sebelum penambahan studi kasus menemukan HTTP 200, title, description, dan H1 pada setiap halaman, tanpa duplikasi metadata atau halaman di bawah 180 kata. Artikel mini-counter juga diuji langsung dan mengembalikan HTTP 200.
 
 ## Existing SEO Implementation (CONFIRMED)
 
-- Canonical per halaman; OG `1200x630` + Twitter `summary_large_image` (`public/og-image.jpg`).
+- Canonical per halaman; OG `1200x630` + Twitter `summary_large_image` (`public/og-image.webp`).
 - `LocalBusiness` JSON-LD: nama, tagline, telepon, email, alamat Serpong lengkap,
   area 6 kota, jam Mo-Sa. `BreadcrumbList` di halaman ber-crumb. `FAQPage` di tiap `[slug]`.
 - `@astrojs/sitemap` ? `/sitemap-index.xml`; `/robots.txt` allow-all + pointer sitemap.
@@ -42,11 +40,12 @@ Setiap halaman punya title + description sendiri.
 - [ ] Minta 3 review dari klien (Jasa Tirta II, Perfetto, SOSRAIT) dan tampilkan di website.
 - [ ] Tautan dari 2 blog/agency partner yang sudah bekerja sama.
 
-## Missing SEO Implementation
+## Outstanding SEO Work (CONFIRMED - 2026-12-09)
 
-- Tagline/JSON-LD/footer "Event Booth & Exhibition Specialist" menyempit ke booth.
-- `og-image.jpg` masih palet biru lama (generator `scripts/og-image.mjs` juga).
-- Tanpa `404.astro`; tanpa keyword research; tanpa analytics/Search Console di repo.
+- Sumber route terbaru menghasilkan 51 URL publik yang diharapkan: 47 URL pada sitemap sebelum perluasan portofolio, ditambah 4 halaman studi kasus. Full crawl 46 URL sebelum penambahan studi kasus menemukan HTTP 200, title/description/H1 tersedia, metadata unik, dan tidak ada halaman di bawah 180 kata. Artikel mini-counter terbaru diuji langsung dengan HTTP 200.
+- Audit metadata menemukan 4 title di atas 65 karakter dan 24 description di atas 165 karakter. PR metadata 2026-12-09 memadatkan homepage, halaman hub, area, kontak, portofolio, katalog, tiga judul artikel, dan 17 halaman produk.
+- Riset keyword formal dengan volume, tingkat persaingan, dan pemetaan intent masih perlu dilakukan.
+- Validasi Rich Results, status indeksasi Google Search Console, dan Core Web Vitals masih perlu diperiksa dari sumber masing-masing. Crawl HTTP 200 tidak membuktikan halaman sudah terindeks atau memperoleh ranking.
 
 ## Portfolio Case Studies (2026-12-09)
 
@@ -82,11 +81,13 @@ embed). Rekomendasi: samakan NAP dengan profil bisnis, minta review klien, perti
 ## Technical SEO Checklist
 
 - [x] Title/description unik, canonical, sitemap, robots, llms.txt
-- [x] Schema LocalBusiness/Breadcrumb/FAQ
-- [ ] Validasi Rich Results setelah ubah schema/meta
-- [ ] Perbarui `site:` bila domain berubah (feed canonical/sitemap/OG/`@id`)
-- [ ] Kompres 183 file (berat ? LCP/CLS mobile)
-- [ ] 404 kustom + audit link internal mati
+- [x] Schema LocalBusiness/Breadcrumb/Service/FAQ
+- [x] Halaman 404 kustom
+- [x] Audit metadata dan pemadatan snippet pada homepage, hub, katalog, blog, dan 17 halaman produk
+- [ ] Validasi Rich Results setelah pembaruan metadata
+- [ ] Tinjau indeksasi, kueri, dan konversi di Google Search Console
+- [ ] Riset keyword formal dan pemetaan intent per layanan
+- [ ] Ukur Core Web Vitals serta audit tautan internal secara berkala
 
 ## Content Strategy
 

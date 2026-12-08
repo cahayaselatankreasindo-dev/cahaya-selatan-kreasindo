@@ -106,6 +106,11 @@
 - Batas verifikasi: simulasi viewport perangkat dan pengukuran Lighthouse/Core Web Vitals belum dijalankan; perbaikan mobile di atas berdasarkan audit kode dan verifikasi deployment.
 # CHANGELOG.md - Cahaya Selatan Kreasindo
 
+## 2026-12-09 - Tighten Beco case study metadata
+
+- Added a dedicated 129-character meta description for the Mini Counter Beco case study while preserving its fuller on-page project description.
+- Added a regression test to keep all case-study meta descriptions within 70–160 characters.
+
 ## 2026-12-09 - Match the mini-counter guide image to its subject
 
 - Replaced the unrelated Happy Cat tabletop display image with the documented Beco mini counter already used in the CSK portfolio.

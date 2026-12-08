@@ -39,7 +39,7 @@ const projectSchema = {
 ---
 <Base
   title={study.title}
-  description={study.description}
+  description={study.metaDescription ?? study.description}
   image="/og-image.webp"
   breadcrumbs={breadcrumbs}
 >

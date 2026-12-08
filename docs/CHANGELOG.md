@@ -1,3 +1,10 @@
+## 2026-12-09 - Improve portfolio case-study and contact-page usefulness
+
+- Add project-specific context and practical planning checklists to all five published portfolio case studies without inventing unrecorded project specifications.
+- Expand the About page with the seven service categories and a clear brief-to-installation workflow.
+- Expand the Contact page with a consultation preparation checklist and realistic follow-up steps.
+- Add regression tests for complete case-study context and contact guidance.
+
 ## 2026-12-09 - Submit only changed URLs to IndexNow
 
 - Read the deployed commit diff before sending an IndexNow notification.

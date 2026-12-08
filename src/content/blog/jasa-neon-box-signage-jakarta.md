@@ -1,5 +1,5 @@
 ---
-title: "Jasa Neon Box & Signage Jakarta: Pilihan Material dan Estimasi Biaya"
+title: "Jasa Neon Box & Signage Jakarta"
 description: "Panduan memilih neon box, huruf timbul, dan papan nama untuk toko/brand di Jakarta. Material, kelistrikan, dan hal yang perlu ditanyakan sebelum produksi."
 pubDate: 2026-12-07
 author: "Cahaya Selatan Kreasindo"

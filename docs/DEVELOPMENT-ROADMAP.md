@@ -63,7 +63,7 @@
 
 ## PHASE 8 - ANALYTICS [IN PROGRESS]
 
-- [COMPLETED] GA4 dipasang di `Base.astro`; event klik WhatsApp dan klik layanan dari artikel sudah memiliki handler
+- [COMPLETED] GA4 dipasang hanya pada hostname produksi kanonis; Cloudflare Pages preview dan host lokal dikecualikan. Event klik WhatsApp dan klik layanan dari artikel tetap aktif.
 - [IN PROGRESS] Validasi event di GA4 DebugView dan pemeriksaan duplikasi konversi
 - [NOT STARTED] Monitoring error frontend
 

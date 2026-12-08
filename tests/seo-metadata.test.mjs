@@ -118,5 +118,5 @@ test('GA4 only loads on the canonical production hostname', () => {
   assert.match(base, /window\.location\.hostname === 'cahayaselatankreasindo\.my\.id'/);
   assert.match(base, /window\.gtag\('config', '\$\{GA_ID\}'\)/);
   assert.match(base, /googletagmanager\.com\/gtag\/js\?id=/);
-  assert.doesNotMatch(base, /<script async src=\{\`https:\/\/www\.googletagmanager/);
+  assert.doesNotMatch(base, /<script async src=/);
 });

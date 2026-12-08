@@ -1,3 +1,9 @@
+## 2026-12-09 - Improve 404 recovery and indexing controls
+
+- Added a noindex directive and removed the canonical link from the custom 404 page.
+- Added recovery links from the 404 page to the homepage, services, portfolio, and contact page.
+- Added regression tests for 404 indexing controls and recovery routes.
+
 ## 2026-12-09 - Complete service and privacy search snippets
 
 - Shortened POSM, rack-display, and visual-merchandising service metadata while preserving primary service and location terms.

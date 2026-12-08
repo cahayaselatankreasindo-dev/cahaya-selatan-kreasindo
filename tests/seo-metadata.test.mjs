@@ -55,3 +55,15 @@ test('privacy and product catalog snippets stay concise', () => {
   const title = catalog.match(/<Base title="([^"]+)"/)?.[1];
   assert.ok(title && title.length + ' | CSK'.length <= 60);
 });
+
+
+test('404 page is noindex and offers useful recovery links', () => {
+  const base = readFileSync(new URL('../src/layouts/Base.astro', import.meta.url), 'utf8');
+  const notFound = readFileSync(new URL('../src/pages/404.astro', import.meta.url), 'utf8');
+  assert.match(base, /noindex = false/);
+  assert.match(base, /name="robots" content="noindex, nofollow"/);
+  assert.match(notFound, /noindex=\{true\}/);
+  for (const path of ['/', '/layanan/', '/portofolio/', '/kontak/']) {
+    assert.ok(notFound.includes('href="' + path + '"'), 'Missing 404 recovery link: ' + path);
+  }
+});

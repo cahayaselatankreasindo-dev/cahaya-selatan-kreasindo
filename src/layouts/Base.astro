@@ -14,7 +14,6 @@ const {
   publishedTime,
   modifiedTime,
   waMessage,
-  rating,
   noindex = false,
 } = Astro.props;
 
@@ -28,13 +27,21 @@ const business = {
   '@type': 'LocalBusiness',
   '@id': new URL('/#business', Astro.site).href,
   name: site.name,
-  description: site.tagline,
+  alternateName: 'CSK',
+  description: 'Production partner untuk brand dan bisnis. Menangani produksi retail display, POSM, booth pameran, rak display, signage, dan custom fabrication dari workshop di Serpong, Tangerang Selatan.',
   url: Astro.site?.href,
   image: ogImage.href,
   logo: new URL('/img/logo.webp', Astro.site).href,
   telephone: `+${site.wa}`,
   email: site.email,
-  priceRange: '$$',
+  contactPoint: [{
+    '@type': 'ContactPoint',
+    telephone: `+${site.wa}`,
+    contactType: 'sales',
+    availableLanguage: ['Indonesian'],
+    url: `https://wa.me/${site.wa}`,
+  }],
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`,
   geo: {
     '@type': 'GeoCoordinates',
     latitude: -6.3147379,
@@ -58,7 +65,18 @@ const business = {
     opens: h.open,
     closes: h.close,
   })),
-  sameAs: [`https://wa.me/${site.wa}`, `https://www.instagram.com/${site.ig}`, `https://www.threads.com/@${site.ig}`],
+  knowsAbout: [
+    'Retail display fabrication',
+    'Point of sale materials (POSM)',
+    'Custom exhibition booth production',
+    'Custom gondola and retail shelving',
+    'Neon box and signage production',
+    'Visual merchandising',
+  ],
+  sameAs: [
+    `https://www.instagram.com/${site.ig}`,
+    `https://www.threads.com/@${site.ig}`,
+  ],
 };
 
 const crumbList = breadcrumbs.length ? {
@@ -107,20 +125,6 @@ const GA_ID = 'G-YH56PC1XQZ';
     <link rel="preload" href="/fonts/montserrat-600-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <script type="application/ld+json" set:html={JSON.stringify(business)} />
-  {rating?.count > 0 && rating?.rating > 0 && (
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'LocalBusiness',
-      '@id': new URL('/#business', Astro.site).href,
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: rating.rating,
-        reviewCount: rating.count,
-        bestRating: 5,
-        worstRating: 1,
-      },
-    })} />
-  )}
   {crumbList && <script type="application/ld+json" set:html={JSON.stringify(crumbList)} />}
 
     {import.meta.env.PROD && (

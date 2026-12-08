@@ -18,7 +18,7 @@
 
 Menjadi production partner yang mengerjakan kebutuhan visual/fisik brand dari
 desain sampai pemasangan. Alur homepage: Attention ? Understand ? Explore ? Proof ? Contact.
-Corak layanan di `src/site.js` ? `serviceDetails` (7 entri), `products` (10 grup), `productDetails` (17 detail produk awal), dan Cloudflare D1 `quote_requests` untuk penyimpanan leads.
+Corak layanan di `src/site.js` mencakup `serviceDetails` (7 entri), `products` (10 grup), dan `productDetails` (17 detail produk awal). Form publik saat ini meneruskan prospek melalui Apps Script ke Google Sheets; Cloudflare D1 dipakai untuk pembatasan spam dan endpoint dashboard terpisah.
 
 ## Target Audience (CONFIRMED dari copy situs)
 
@@ -45,7 +45,7 @@ Setiap entri punya: `nav`, `title`, `metaTitle`, `description`, `lead`, `intro[]
 
 1. Brand positioning (H1 + 3-panel hero arah bisnis).
 2. B2B marketing (6 kartu layanan + halaman detail per layanan).
-3. Lead generation (CTA WhatsApp + form penawaran yang mencatat prospek ke Cloudflare D1 dan menyiapkan pesan WhatsApp).
+3. Lead generation (CTA WhatsApp + form penawaran yang meneruskan prospek ke Apps Script/Google Sheets dan menyiapkan pesan WhatsApp).
 4. Sales support (katalog 10 grup + halaman detail 17 jenis produk awal, dashboard internal leads, FAQ per layanan + FAQ homepage).
 5. Portfolio & capability proof (grid 4 kategori + halaman `/portofolio` + strip proses produksi).
 
@@ -185,15 +185,15 @@ Tidak ada `404.astro` kustom, tidak ada `[...slug].astro`.
    Jika bertentangan: kode yang jalan menang; dokumen diperbarui.
 
 
-## Lead Intake Backend (CONFIRMED - 2026-11-23)
+## Lead Intake Backend (CONFIRMED - 2026-12-09)
 
 - Cloudflare Pages project: `cahaya-selatan-kreasindo`.
-- D1 production: `csk-quote-leads-prod` (primary location APAC), binding `DB`.
-- D1 preview: `csk-quote-leads-preview` (primary location APAC), binding `DB`.
-- Tables: `quote_requests`, `quote_status_history`, `quote_rate_limits`.
-- Public endpoints: `POST /api/quotes`, `GET /api/health`; validates consent, required contact name/WhatsApp, product, form timing, same-origin request, allowed file metadata, and daily rate limit.
-- Admin endpoints: `GET /admin/api/quotes`, `PATCH /admin/api/quotes/:id`. They fail closed until Cloudflare Access environment values and Access application/policy are configured.
-- Admin UI: `/admin/` (noindex), with all admin APIs under the same `/admin*` Access path. Do not expose lead records until Access is configured and tested.
-- Reference files are not uploaded yet. Current form stores reference filename/type/size metadata only; visitor must attach the file in WhatsApp.
-- R2 activation is blocked until the account owner enables R2 from Cloudflare Dashboard. Do not claim file upload is live before bucket creation, binding, and end-to-end tests.
-- Required secrets/config before admin launch: `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ACCESS_ALLOWED_EMAILS`. Rate-limit HMAC secret is stored as a Pages secret, not in Git.
+- D1 production and preview are bound as `DB`; both contain `quote_requests`, `quote_status_history`, and `quote_rate_limits`.
+- Active public form route: `POST /api/lead`. It validates same-origin requests, JSON content type and size, consent, contact name, WhatsApp number, service, and source path before forwarding to Apps Script.
+- `POST /api/lead` uses `quote_rate_limits` for a 10-submission daily limit per IP. D1 stores an HMAC hash and counter; the raw IP is forwarded server-to-server to Apps Script for intake processing.
+- The active Apps Script destination records website leads in the `CSK Website Lead Intake` Google Sheets spreadsheet. The form still prepares a WhatsApp follow-up message; reference files are not uploaded to the website.
+- `POST /api/quotes` remains a separate D1-backed intake endpoint, but the current public `QuoteForm` does not call it.
+- The `/admin/` dashboard and `/admin/api/quotes` read D1. They are not currently synchronized with the active Apps Script/Google Sheets intake route.
+- Admin endpoints fail closed until `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ACCESS_ALLOWED_EMAILS`, and the corresponding Cloudflare Access application/policy are configured and tested.
+- `GET /api/health` checks the D1 binding without exposing lead data.
+- R2 file storage is not active. Do not claim direct reference-file upload is live before bucket creation, binding, and end-to-end tests.

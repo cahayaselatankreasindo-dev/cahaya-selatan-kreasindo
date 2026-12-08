@@ -47,6 +47,14 @@ Sumber route terbaru menghasilkan 51 URL publik yang diharapkan: 47 URL pada sit
 - Riset keyword formal dengan volume, tingkat persaingan, dan pemetaan intent masih perlu dilakukan.
 - Validasi Rich Results, status indeksasi Google Search Console, dan Core Web Vitals masih perlu diperiksa dari sumber masing-masing. Crawl HTTP 200 tidak membuktikan halaman sudah terindeks atau memperoleh ranking.
 
+## Search-result metadata refresh (2026-12-09)
+
+- Added a dedicated `metaDescription` field to all 17 product detail records and connected it to each product page's description tag.
+- Refined snippets for the homepage, service hub, service area, contact page, POSM guide, product catalog, Channel 512 case study, and privacy policy.
+- Shortened three long-tail blog titles while preserving their primary search intent.
+- Reduced the remaining overlength service titles/descriptions and the product catalog title. Regression tests enforce the chosen length limits.
+- Re-crawl production and inspect Google Search Console after deployment. Do not treat metadata length checks as evidence of indexing or ranking.
+
 ## Portfolio Case Studies (2026-12-09)
 
 - `/llms.txt` now lists published guides and case-study pages in addition to services, products, and portfolio entries.

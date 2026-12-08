@@ -44,6 +44,12 @@
 
 ## PHASE 6 - SEO [IN PROGRESS]
 
+- [COMPLETED] Added unique 70–160 character meta descriptions to all 17 product detail pages and connected them to the page metadata.
+- [COMPLETED] Refined homepage, service hub, area, contact, POSM guide, catalog, Channel 512, and privacy metadata.
+- [COMPLETED] Shortened long service titles/descriptions and three long-tail blog titles.
+- [IN PROGRESS] Re-crawl production and verify title, description, canonical, and HTTP status for each URL.
+- [NOT STARTED] Validate indexing, query performance, and conversion data in Google Search Console.
+
 - [COMPLETED] Title/description/canonical/OG/Twitter per halaman, sitemap, robots, llms.txt, LocalBusiness+Breadcrumb+FAQ schema
 - [COMPLETED] Full crawl 46 URL sebelum perluasan portofolio: seluruhnya HTTP 200, title/description unik, H1 tersedia, dan tidak ada halaman di bawah 180 kata; artikel mini-counter terbaru diverifikasi langsung HTTP 200
 - [COMPLETED] Penambahan 4 halaman studi kasus melalui `caseStudies`; total route publik yang diharapkan menjadi 51

@@ -1,3 +1,13 @@
+## 2026-12-09 - Harden D1 endpoint, admin updates, and HTTP security
+
+- Enforced an explicit same-origin allowlist for the legacy D1 quote endpoint and rejected requests without a Cloudflare client IP.
+- Made D1 rate-limit checks fail closed when the database is unavailable; invalid/missing client identity can no longer bypass the daily limit.
+- Added same-origin and JSON content-type checks to admin status updates, with a 4 KB payload cap.
+- Bounded Cloudflare Access JWKS retrieval to five seconds to prevent stalled admin requests.
+- Added Cloudflare Pages security headers and long-lived caching for fingerprinted build assets.
+- Added an explicit dashboard notice that public form leads are stored in Google Sheets and are not synchronized to the separate D1 dashboard.
+- Added automated regression tests for the D1 quote endpoint and admin update request protections.
+
 ## 2026-12-09 - Harden website lead intake and correct data-flow documentation
 
 - Added server-side origin, content-type, payload-size, consent, contact, phone, service, and source-path validation to `POST /api/lead`.

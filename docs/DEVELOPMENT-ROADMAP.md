@@ -57,6 +57,16 @@
 - [IN PROGRESS] Validasi event di GA4 DebugView dan pemeriksaan duplikasi konversi
 - [NOT STARTED] Monitoring error frontend
 
+## PHASE 9 - SECURITY AND RELIABILITY [IN PROGRESS]
+
+- [COMPLETED] Public lead intake validates origin, consent, payload size, and required contact fields; applies a daily per-IP limit.
+- [COMPLETED] Legacy D1 quote endpoint rejects missing/untrusted origins and fails closed when client IP or rate-limit storage is unavailable.
+- [COMPLETED] Admin status changes require same-origin JSON requests and have a bounded request body.
+- [COMPLETED] Cloudflare Access JWKS retrieval has a five-second timeout.
+- [COMPLETED] Static website responses receive baseline security headers; fingerprinted assets receive immutable caching.
+- [IN PROGRESS] Verify security headers and API behavior against the deployed production host after deployment.
+- [BLOCKED] Configure Cloudflare Access application and allow policy before using the D1 admin dashboard for operational lead management.
+
 ## CURRENT PRIORITY
 
 Lanjutkan uji visual pada viewport 360 px dan 390 px serta ukur Core Web Vitals; setelah itu validasi event WhatsApp di GA4 DebugView dan sinkronisasi sumber data homepage/portofolio.

@@ -119,6 +119,25 @@ test('local business schema uses verified contact details without self-serving r
   assert.doesNotMatch(base, /aggregateRating|priceRange/);
 });
 
+test('booth service page offers an event-specific WhatsApp brief after the project gallery', () => {
+  const service = readSource('src/pages/layanan/[slug].astro');
+  assert.ok(service.includes('const boothBriefMessage = ['));
+  assert.ok(service.includes('booth_brief_after_gallery'));
+  assert.ok(service.includes("s.slug === 'booth-pameran'"));
+  for (const field of ['Nama acara dan venue:', 'Tanggal acara:', 'Ukuran area booth:', 'Sisi booth yang terbuka:', 'Tujuan/aktivitas booth:']) {
+    assert.ok(service.includes(field), 'Missing booth brief field: ' + field);
+  }
+  assert.ok(service.includes('/blog/checklist-brief-booth-pameran-custom/'));
+  assert.ok(service.includes('/blog/vendor-booth-pameran-jcc-jexpo/'));
+});
+
+test('contact WhatsApp brief uses actual line breaks instead of escaped backslash text', () => {
+  const contact = readSource('src/pages/kontak.astro');
+  const message = contact.match(/const contactMessage = '([^']+)'/)?.[1] ?? '';
+  assert.ok(message.includes('\\n'), 'Contact brief should separate fields with line breaks');
+  assert.ok(!message.includes('\\\\n'), 'Contact brief must not send literal backslash-n characters');
+});
+
 test('booth and signage guides avoid unsupported venue-wide and product-lifespan claims', () => {
   const booth = readSource('src/content/blog/vendor-booth-pameran-jcc-jexpo.md');
   const signage = readSource('src/content/blog/jasa-neon-box-signage-jakarta.md');

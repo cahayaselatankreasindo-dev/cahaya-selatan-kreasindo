@@ -26,6 +26,21 @@ const guides = (await getCollection('blog', ({ data }) => !data.draft))
   .filter((post) => post.data.relatedService === `/layanan/${s.slug}/`)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
+const boothBriefMessage = [
+  'Halo CSK, saya ingin konsultasi pembuatan booth pameran.',
+  '',
+  'Nama brand/perusahaan:',
+  'Nama acara dan venue:',
+  'Tanggal acara:',
+  'Ukuran area booth:',
+  'Sisi booth yang terbuka:',
+  'Tujuan/aktivitas booth:',
+  'Jumlah petugas:',
+  'Produk/perangkat yang ditampilkan:',
+  'Kebutuhan listrik/penyimpanan:',
+  'Referensi desain/foto:',
+].join('\n');
+
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -175,6 +190,39 @@ const serviceSchema = {
         Lihat semua portofolio →
       </a>
     </Section>
+  )}
+
+  {s.slug === 'booth-pameran' && (
+    <section class="border-y border-white/10 bg-csk-black text-white">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 py-14 md:grid-cols-[1.05fr_0.95fr] md:items-center md:py-16">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-csk-amber">Langkah Berikutnya</p>
+          <h2 class="mt-3 max-w-2xl text-2xl font-bold leading-tight tracking-tight sm:text-3xl">Sedang menyiapkan pameran? Mulai dari brief awal.</h2>
+          <p class="mt-4 max-w-2xl text-sm leading-7 text-white/70">
+            Belum memiliki gambar kerja lengkap tidak masalah. Kirim informasi dasar acara dan kebutuhan booth terlebih dahulu. Tim CSK dapat meninjau ruang lingkup, data teknis yang masih diperlukan, serta kemungkinan jadwal pengerjaan sebelum estimasi dibahas.
+          </p>
+          <a href={waLink(boothBriefMessage)} data-cta-location="booth_brief_after_gallery" target="_blank" rel="noopener"
+             class="mt-7 inline-flex min-h-12 items-center gap-2 rounded-sm bg-csk-amber px-6 py-3 text-sm font-bold text-csk-black transition-colors hover:brightness-95">
+            <WaIcon />Kirim Brief Booth via WhatsApp
+          </a>
+          <p class="mt-3 text-xs leading-relaxed text-white/50">Estimasi dan ketersediaan jadwal ditentukan setelah kebutuhan, tanggal acara, dan ketentuan venue ditinjau.</p>
+        </div>
+        <div class="border border-white/15 bg-white/[0.04] p-6 sm:p-7">
+          <h3 class="text-sm font-bold uppercase tracking-[0.14em] text-csk-amber">Data yang membantu konsultasi</h3>
+          <ul class="mt-5 space-y-3 text-sm leading-relaxed text-white/75">
+            <li class="flex gap-3"><span class="text-csk-amber">01</span><span>Nama acara, venue, kota, dan tanggal pameran</span></li>
+            <li class="flex gap-3"><span class="text-csk-amber">02</span><span>Ukuran area, tinggi maksimum, dan sisi booth yang terbuka</span></li>
+            <li class="flex gap-3"><span class="text-csk-amber">03</span><span>Tujuan booth, aktivitas pengunjung, dan jumlah petugas</span></li>
+            <li class="flex gap-3"><span class="text-csk-amber">04</span><span>Produk, perangkat, kebutuhan listrik, dan penyimpanan</span></li>
+            <li class="flex gap-3"><span class="text-csk-amber">05</span><span>Referensi desain atau exhibitor manual jika sudah tersedia</span></li>
+          </ul>
+          <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/15 pt-5 text-sm">
+            <a href="/blog/checklist-brief-booth-pameran-custom/" class="font-semibold text-csk-amber hover:underline">Checklist brief booth ↗</a>
+            <a href="/blog/vendor-booth-pameran-jcc-jexpo/" class="font-semibold text-csk-amber hover:underline">Panduan venue ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
   )}
 
   {s.visuals?.length > 0 && (

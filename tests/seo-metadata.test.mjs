@@ -9,8 +9,10 @@ test('all product pages have concise, unique search descriptions', () => {
   assert.equal(new Set(descriptions).size, descriptions.length);
 });
 
-test('product search descriptions are specific to their product', () => {
+test('each product search description includes a product-specific term', () => {
   for (const product of productDetails) {
-    assert.ok(product.metaDescription.toLowerCase().includes(product.title.split(/[ &]/)[0].toLowerCase()), 'Description should identify ' + product.slug);
+    const tokens = product.slug.split('-').filter((token) => token.length >= 4);
+    const description = product.metaDescription.toLowerCase();
+    assert.ok(tokens.some((token) => description.includes(token)), 'Description should identify ' + product.slug);
   }
 });

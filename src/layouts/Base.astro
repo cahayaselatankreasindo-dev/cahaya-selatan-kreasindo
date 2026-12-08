@@ -128,15 +128,22 @@ const GA_ID = 'G-YH56PC1XQZ';
   {crumbList && <script type="application/ld+json" set:html={JSON.stringify(crumbList)} />}
 
     {import.meta.env.PROD && (
-      <>
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
-        <script
-          is:inline
-          set:html={`
+      <script
+        is:inline
+        set:html={`
+          // Cloudflare Pages preview builds also use production-mode assets.
+          // Only send analytics from the canonical public website, never from
+          // *.pages.dev previews or local development hosts.
+          if (window.location.hostname === 'cahayaselatankreasindo.my.id') {
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_ID}');
+            window.gtag = function(){window.dataLayer.push(arguments);};
+            window.gtag('js', new Date());
+            window.gtag('config', '${GA_ID}');
+
+            var gtagScript = document.createElement('script');
+            gtagScript.async = true;
+            gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_ID}';
+            document.head.appendChild(gtagScript);
 
             // Track WhatsApp links consistently across the whole site.
             document.addEventListener('click', function (event) {
@@ -156,7 +163,7 @@ const GA_ID = 'G-YH56PC1XQZ';
               if (destination.origin === window.location.origin &&
                   destination.pathname.startsWith('/layanan/') &&
                   window.location.pathname.startsWith('/blog/')) {
-                gtag('event', 'klik_layanan', {
+                window.gtag('event', 'klik_layanan', {
                   page_path: window.location.pathname,
                   service_path: destination.pathname,
                   cta_location: link.dataset.ctaLocation || 'article_body'
@@ -177,16 +184,16 @@ const GA_ID = 'G-YH56PC1XQZ';
                 'WhatsApp'
               ).trim().slice(0, 100);
 
-              gtag('event', 'klik_whatsapp', {
+              window.gtag('event', 'klik_whatsapp', {
                 link_url: destination.origin + destination.pathname,
                 link_text: linkText,
                 page_path: window.location.pathname,
                 cta_location: link.dataset.ctaLocation || (link.closest('footer') ? 'footer' : link.closest('header') ? 'header' : 'content')
               });
             }, true);
-          `}
-        />
-      </>
+          }
+        `}
+      />
     )}
   </head>
   <body class="bg-csk-white text-csk-black antialiased">

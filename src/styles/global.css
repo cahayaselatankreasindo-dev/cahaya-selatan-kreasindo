@@ -22,3 +22,50 @@ body { -webkit-font-smoothing: antialiased; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+
+/* Adaptive theme: preserve CSK brand tokens while adapting the interface. */
+html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] body { background-color: #0B0B0B; color: #F8F7F4; }
+
+html[data-theme="dark"] .bg-csk-white,
+html[data-theme="dark"] .bg-csk-white\/95,
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/90,
+html[data-theme="dark"] .bg-white\/95 { background-color: #171717 !important; }
+
+html[data-theme="dark"] .bg-csk-gray\/10,
+html[data-theme="dark"] .bg-csk-black\/5,
+html[data-theme="dark"] .bg-gray-50,
+html[data-theme="dark"] .bg-gray-100 { background-color: #202020 !important; }
+
+html[data-theme="dark"] .text-csk-black,
+html[data-theme="dark"] .text-black { color: #F8F7F4 !important; }
+
+html[data-theme="dark"] .text-csk-gray,
+html[data-theme="dark"] .text-gray-600,
+html[data-theme="dark"] .text-gray-700 { color: #BDBDBD !important; }
+
+html[data-theme="dark"] .border-csk-black\/10,
+html[data-theme="dark"] .border-csk-black\/15,
+html[data-theme="dark"] .border-csk-gray\/10,
+html[data-theme="dark"] .border-csk-gray\/15,
+html[data-theme="dark"] .border-csk-gray\/20,
+html[data-theme="dark"] .border-gray-200,
+html[data-theme="dark"] .border-gray-300 { border-color: rgb(248 247 244 / 16%) !important; }
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background-color: #202020;
+  color: #F8F7F4;
+  border-color: rgb(248 247 244 / 24%);
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder { color: #A3A3A3; }
+
+html[data-theme="dark"] .logo-light { display: none; }
+html:not([data-theme="dark"]) .logo-dark { display: none; }
+html[data-theme="dark"] .prose { color: #D8D8D8; }
+html[data-theme="dark"] .prose :where(h1, h2, h3, h4, strong) { color: #F8F7F4; }

@@ -142,7 +142,7 @@ const GA_ID = 'G-YH56PC1XQZ';
         (() => {
           const GA_ID = 'G-YH56PC1XQZ';
           const CONSENT_KEY = 'csk-analytics-consent';
-          const isCanonicalHost = location.hostname === 'cahayaselatankreasindo.my.id';
+          const isCanonicalHost = window.location.hostname === 'cahayaselatankreasindo.my.id';
           window.dataLayer = window.dataLayer || [];
           window.gtag = function () { window.dataLayer.push(arguments); };
           window.gtag('consent', 'default', { analytics_storage:'denied', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied' });

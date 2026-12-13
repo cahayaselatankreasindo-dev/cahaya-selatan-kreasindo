@@ -46,6 +46,7 @@ const homepageInquiryMessage = 'Halo CSK, saya ingin konsultasi kebutuhan produk
                  class="inline-flex min-h-12 items-center gap-2 rounded-sm bg-csk-amber px-6 py-3 text-sm font-bold text-csk-black transition-colors hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-csk-amber">
                 <WaIcon />Konsultasikan Kebutuhan
               </a>
+              <a href="/permintaan-penawaran/" data-cta-location="homepage_hero" class="inline-flex min-h-12 items-center rounded-sm border border-csk-amber/70 px-6 py-3 text-sm font-semibold text-csk-amber transition-colors hover:bg-csk-amber hover:text-csk-black">Minta Penawaran</a>
               <a href="/portofolio/"
                  class="inline-flex min-h-12 items-center rounded-sm border border-white/30 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-csk-amber hover:text-csk-amber focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-csk-amber">
                 Lihat Portofolio <span aria-hidden="true" class="ml-2">→</span>
@@ -384,11 +385,10 @@ const homepageInquiryMessage = 'Halo CSK, saya ingin konsultasi kebutuhan produk
           <p class="mx-auto mt-5 max-w-xl text-sm leading-7 text-white/65 sm:text-base">
             Kirimkan kebutuhan, ukuran, referensi, atau foto lokasi. Mari diskusikan pilihan produksi yang paling tepat bersama CSK.
           </p>
-          <a href={waLink(homepageInquiryMessage)} target="_blank" rel="noopener"
-             data-cta-location="homepage_final_cta"
-             class="mt-8 inline-flex min-h-12 items-center gap-2 rounded-sm bg-csk-amber px-7 py-3 text-sm font-bold text-csk-black transition-colors hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-csk-amber">
-            <WaIcon />Konsultasikan Kebutuhan
-          </a>
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <a href="/permintaan-penawaran/" data-cta-location="homepage_final_cta" class="inline-flex min-h-12 items-center rounded-sm bg-csk-amber px-7 py-3 text-sm font-bold text-csk-black">Minta Penawaran</a>
+            <a href={waLink(homepageInquiryMessage)} target="_blank" rel="noopener" data-cta-location="homepage_final_cta" class="inline-flex min-h-12 items-center gap-2 rounded-sm border border-white/30 px-7 py-3 text-sm font-semibold text-white"><WaIcon />Konsultasikan via WhatsApp</a>
+          </div>
         </div>
       </section>
 

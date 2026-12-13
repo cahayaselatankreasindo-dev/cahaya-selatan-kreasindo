@@ -207,3 +207,11 @@ Tidak ada `404.astro` kustom, tidak ada `[...slug].astro`.
 - Admin endpoints fail closed until `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ACCESS_ALLOWED_EMAILS`, and the corresponding Cloudflare Access application/policy are configured and tested.
 - `GET /api/health` checks the D1 binding without exposing lead data.
 - R2 file storage is not active. Do not claim direct reference-file upload is live before bucket creation, binding, and end-to-end tests.
+
+
+## Mainline inquiry integration checkpoint (2026-12-13)
+
+- Feature branch feature/website-inquiry-mainline-20261213 adds /permintaan-penawaran/, a separate create-only POST /api/lead-intake path, Turnstile validation, optional private R2 files, and Apps Script CRM intake.
+- Existing product form POST /api/lead and its D1 rate limiter are preserved.
+- GA4 is loaded only on the canonical production hostname after explicit analytics consent; UTM/click ID data is stored in session storage without contact details.
+- This branch is not Production-active. Business OS intake actions are still Draft and Preview staging verification is outstanding.

@@ -59,9 +59,6 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ ok: false, code: 'FORM_NOT_CONFIGURED' }, 503);
   }
 
-  const rateLimit = await enforceDailyInquiryLimit(request, env);
-  if (!rateLimit.ok) return jsonResponse({ ok: false, code: rateLimit.code }, rateLimit.status);
-
   const contentType = request.headers.get('Content-Type') || '';
   if (!contentType.toLowerCase().startsWith('multipart/form-data')) {
     return jsonResponse({ ok: false, code: 'MULTIPART_REQUIRED' }, 415);
@@ -126,6 +123,9 @@ export async function onRequestPost({ request, env }) {
     const status = challenge.code === 'TURNSTILE_NOT_CONFIGURED' || challenge.code === 'TURNSTILE_UNAVAILABLE' ? 503 : 400;
     return jsonResponse({ ok: false, code: challenge.code }, status);
   }
+
+  const rateLimit = await enforceDailyInquiryLimit(request, env);
+  if (!rateLimit.ok) return jsonResponse({ ok: false, code: rateLimit.code }, rateLimit.status);
 
   const files = form.getAll('designFiles')
     .filter((file) => file && typeof file !== 'string' && typeof file.arrayBuffer === 'function' && file.size > 0);

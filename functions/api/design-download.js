@@ -27,12 +27,20 @@ export async function onRequestPost({ request, env }) {
     return corsError({ ok: false, code: 'DOWNLOAD_NOT_CONFIGURED' }, 503, cors);
   }
 
-  const contentLength = Number(request.headers.get('Content-Length') || 0);
-  if (contentLength > 16 * 1024) return corsError({ ok: false, code: 'REQUEST_TOO_LARGE' }, 413, cors);
+  const contentLengthHeader = request.headers.get('Content-Length');
+  const contentLength = contentLengthHeader === null ? null : Number(contentLengthHeader);
+  if (contentLength !== null && (!Number.isSafeInteger(contentLength) || contentLength < 0 || contentLength > 16 * 1024)) {
+    return corsError({ ok: false, code: 'REQUEST_TOO_LARGE' }, 413, cors);
+  }
 
   let payload;
   try {
-    payload = await request.json();
+    const raw = await request.text();
+    if (new TextEncoder().encode(raw).byteLength > 16 * 1024) {
+      return corsError({ ok: false, code: 'REQUEST_TOO_LARGE' }, 413, cors);
+    }
+    payload = JSON.parse(raw);
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new Error('INVALID_REQUEST');
   } catch {
     return corsError({ ok: false, code: 'INVALID_REQUEST' }, 400, cors);
   }
@@ -61,8 +69,21 @@ export async function onRequestPost({ request, env }) {
     const object = await env.CSK_DESIGN_FILES.get(key);
     if (!object) return corsError({ ok: false, code: 'FILE_NOT_FOUND' }, 404, cors);
 
+    const [, submissionId, , extension] = key.match(FILE_KEY_PATTERN) || [];
+    const contentType = CONTENT_TYPES[extension];
+    const declaredSize = Number(object.size);
+    if (object.customMetadata?.submissionId !== submissionId ||
+        object.httpMetadata?.contentType !== contentType ||
+        !Number.isSafeInteger(declaredSize) || declaredSize < 1 || declaredSize > MAX_FILE_BYTES) {
+      return corsError({ ok: false, code: 'FILE_METADATA_INVALID' }, 404, cors);
+    }
+
+    const bytes = new Uint8Array(await object.arrayBuffer());
+    if (bytes.byteLength !== declaredSize || !hasExpectedSignature(bytes, extension)) {
+      return corsError({ ok: false, code: 'FILE_CONTENT_INVALID' }, 404, cors);
+    }
+
     const filename = safeFileName(object.customMetadata?.originalName || 'referensi');
-    const contentType = object.httpMetadata?.contentType || 'application/octet-stream';
     const headers = {
       ...cors,
       'Content-Type': contentType,
@@ -70,7 +91,7 @@ export async function onRequestPost({ request, env }) {
       'Cache-Control': 'private, no-store, max-age=0',
       'X-Content-Type-Options': 'nosniff',
     };
-    return new Response(object.body, { status: 200, headers });
+    return new Response(bytes, { status: 200, headers });
   } catch {
     return corsError({ ok: false, code: 'DOWNLOAD_NOT_AUTHORIZED' }, 403, cors);
   }

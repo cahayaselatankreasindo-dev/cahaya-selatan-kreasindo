@@ -16,7 +16,7 @@ test('GA4 is gated behind explicit consent and canonical host', () => {
   assert.match(base, /isCanonicalHost/);
   assert.match(base, /if \(!isCanonicalHost \|\| loaded \|\| !hasConsent\(\)\) return/);
   assert.match(base, /window\.gtag\('consent', 'update', \{ analytics_storage:'granted'/);
-  assert.match(base, /<\\/head>\\s*<body/);
+  assert.ok(base.includes('</head>\n  <body'), 'Base layout must close head before body');
   assert.match(base, /csk-cookie-banner/);
 });
 

@@ -7,7 +7,7 @@ import {
 } from '../_shared.js';
 
 const LEAD_ID_PATTERN = /^WEB-[A-Z0-9]{10,30}$/;
-const FILE_KEY_PATTERN = /^incoming\\/[A-Za-z0-9_-]{16,100}\\/[0-9a-f-]{36}\\.(pdf|jpg|png)$/i;
+const FILE_KEY_PATTERN = /^incoming\/[A-Za-z0-9_-]{16,100}\/[0-9a-f-]{36}\.(pdf|jpg|png)$/i;
 const MAX_FILE_BYTES = 15 * 1024 * 1024;
 const CONTENT_TYPES = { pdf: 'application/pdf', jpg: 'image/jpeg', png: 'image/png' };
 

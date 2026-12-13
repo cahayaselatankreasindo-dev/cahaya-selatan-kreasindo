@@ -1,3 +1,14 @@
+## 2026-12-13 - Mainline B2B inquiry form and privacy-gated analytics
+
+- Port the inquiry form and private design-download endpoints from the stale feature branch onto a branch based on the current mainline.
+- Add /permintaan-penawaran/, a separate create-only POST /api/lead-intake path, Turnstile validation, bounded multipart parsing, file signature validation, optional private R2 files, and Apps Script CRM intake.
+- Add UTM and ad click ID session attribution; gate GA4 loading and conversion events behind explicit analytics consent.
+- Reject spreadsheet formula prefixes (=, +, -, @) in normalized lead text.
+- Add tests for consent gating, bounded request parsing, formula injection, intake, and private download authorization.
+- No Production secrets, R2 bucket/binding, Apps Script deployment, customer spreadsheet, or Production deployment changed. Preview integration remains blocked on the Business OS intake PR and separate staging resources.
+
+
+
 ## 2026-12-09 - Strengthen the service hub and local discovery
 
 - Fix the service directory WhatsApp brief so its fields are separated by actual line breaks.

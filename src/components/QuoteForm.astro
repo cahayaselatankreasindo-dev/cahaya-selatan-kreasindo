@@ -135,7 +135,7 @@ const { productName, serviceName, productSlug } = Astro.props;
         saved = true;
         savedId = typeof result.id === 'string' ? result.id : '';
         const analytics = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
-        if (typeof analytics === 'function') {
+        if (typeof window.cskHasAnalyticsConsent === 'function' && window.cskHasAnalyticsConsent() && typeof analytics === 'function') {
           analytics('event', 'generate_lead', {
             form_name: 'product_quote',
             product_name: form.dataset.product || 'Belum dipilih',
@@ -185,7 +185,7 @@ const { productName, serviceName, productSlug } = Astro.props;
       }
       const destination = 'https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(message);
       const analytics = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
-      if (typeof analytics === 'function') {
+      if (typeof window.cskHasAnalyticsConsent === 'function' && window.cskHasAnalyticsConsent() && typeof analytics === 'function') {
         let navigated = false;
         const navigate = () => {
           if (navigated) return;

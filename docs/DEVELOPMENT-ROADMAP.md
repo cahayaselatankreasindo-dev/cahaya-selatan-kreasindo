@@ -117,3 +117,11 @@
 - [COMPLETED] Refine homepage, catalog, and product detail metadata.
 - [COMPLETED] Exclude the internal admin route from the public sitemap.
 - [WAITING FOR OWNER] Replace product concept placeholders with original high-resolution CSK product photographs supplied by the owner.
+
+
+## 2026-12-13 - Inquiry integration checkpoint
+
+- [IN PROGRESS] Mainline inquiry form and POST /api/lead-intake implemented on a feature branch; existing product form POST /api/lead remains unchanged.
+- [IN PROGRESS] GA4 loading and conversion events gated by explicit analytics consent; UTM/click ID attribution stored in session storage.
+- [BLOCKED] End-to-end Preview verification depends on Business OS intake/download actions, Apps Script staging deployment, Turnstile Preview keys, and optional private R2 staging binding.
+- [NOT STARTED] No Production variables, secrets, Apps Script deployment, customer spreadsheet, R2 binding, or deployment has been changed.

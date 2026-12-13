@@ -69,7 +69,7 @@ export async function onRequestPost({ request, env }) {
     const object = await env.CSK_DESIGN_FILES.get(key);
     if (!object) return corsError({ ok: false, code: 'FILE_NOT_FOUND' }, 404, cors);
 
-    const [, submissionId, , extension] = key.match(FILE_KEY_PATTERN) || [];
+    const [, submissionId, extension] = key.match(FILE_KEY_PATTERN) || [];
     const contentType = CONTENT_TYPES[extension];
     const declaredSize = Number(object.size);
     if (object.customMetadata?.submissionId !== submissionId ||

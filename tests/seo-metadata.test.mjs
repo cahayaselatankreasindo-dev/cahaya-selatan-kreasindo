@@ -180,7 +180,7 @@ test('about and contact pages explain the production process and consultation br
 test('GA4 only loads on the canonical production hostname', () => {
   const base = readSource('src/layouts/Base.astro');
   assert.match(base, /window\.location\.hostname === 'cahayaselatankreasindo\.my\.id'/);
-  assert.match(base, /window\.gtag\('config', '\$\{GA_ID\}'\)/);
+  assert.match(base, /window\.gtag\('config', GA_ID\)/);
   assert.match(base, /googletagmanager\.com\/gtag\/js\?id=/);
   assert.doesNotMatch(base, /<script async src=/);
 });

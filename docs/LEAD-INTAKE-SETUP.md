@@ -22,7 +22,7 @@ Status: 13 Desember 2026. Kode tersedia pada branch integrasi, tetapi belum akti
 - `QUOTE_RATE_LIMIT_SECRET`: secret acak minimal 32 karakter untuk HMAC IP; dipakai bersama endpoint inquiry produk tetapi namespace hash dipisahkan.
 - R2 binding opsional CSK_DESIGN_FILES: bucket privat khusus staging.
 
-Tambahkan hostname Preview ke widget Turnstile. D1 membatasi 10 submission per IP per hari dan gagal tertutup jika DB/secret tidak tersedia. Tambahkan Cloudflare Rate Limiting Rule tambahan untuk `POST /api/lead-intake` dengan ambang awal 5 request per 10 menit per IP untuk menahan burst sebelum request mencapai Function. Jangan mengandalkan Turnstile atau submission ID sebagai satu-satunya anti-abuse. Tanpa binding R2, form teks tetap dapat diuji; lampiran harus ditolak secara eksplisit.
+Tambahkan hostname Preview ke widget Turnstile. D1 membatasi 10 submission yang sudah lolos Turnstile per IP per hari dan gagal tertutup jika DB/secret tidak tersedia. Cloudflare Rate Limiting Rule membatasi burst sebelum request mencapai Function. Tambahkan Cloudflare Rate Limiting Rule tambahan untuk `POST /api/lead-intake` dengan ambang awal 5 request per 10 menit per IP untuk menahan burst sebelum request mencapai Function. Jangan mengandalkan Turnstile atau submission ID sebagai satu-satunya anti-abuse. Tanpa binding R2, form teks tetap dapat diuji; lampiran harus ditolak secara eksplisit.
 
 ## Ketergantungan CRM
 Endpoint Apps Script public_lead_intake dan authorize_design_download berada pada branch/PR terpisah di repo Business OS. PR dependensi masih Draft dan belum terintegrasi ke deployment staging. Jangan gunakan Apps Script Production atau spreadsheet pelanggan untuk pengujian.

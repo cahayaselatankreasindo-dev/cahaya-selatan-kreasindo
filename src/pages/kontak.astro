@@ -27,11 +27,10 @@ const contactMessage = 'Halo CSK, saya ingin konsultasi kebutuhan produksi.\n\nN
         <p class="mt-6 max-w-xl text-sm leading-7 text-white/70 sm:text-base">
           Balasan tercepat melalui WhatsApp pada jam kerja. Kirimkan ukuran, foto lokasi, atau referensi agar kami dapat memahami kebutuhan dan menyiapkan estimasi awal.
         </p>
-        <a href={waLink(contactMessage)} target="_blank" rel="noopener"
-           data-cta-location="contact_hero"
-           class="mt-8 inline-flex min-h-12 items-center gap-2 rounded-sm bg-csk-amber px-6 py-3 text-sm font-bold text-csk-black transition-colors hover:brightness-95">
-          <WaIcon />Chat WhatsApp CSK
-        </a>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/permintaan-penawaran/" data-cta-location="contact_hero" class="inline-flex min-h-12 items-center rounded-sm bg-csk-amber px-6 py-3 text-sm font-bold text-csk-black">Isi Form Permintaan</a>
+          <a href={waLink(contactMessage)} target="_blank" rel="noopener" data-cta-location="contact_hero" class="inline-flex min-h-12 items-center gap-2 rounded-sm border border-white/30 px-6 py-3 text-sm font-semibold text-white"><WaIcon />Chat WhatsApp CSK</a>
+        </div>
       </div>
       <figure class="relative ml-4 overflow-hidden border border-white/10 bg-white/5 sm:ml-8">
         <div class="aspect-[5/4]">

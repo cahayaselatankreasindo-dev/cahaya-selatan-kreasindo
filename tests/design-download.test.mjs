@@ -12,8 +12,9 @@ const env = {
     async get(requestedKey) {
       assert.equal(requestedKey, key);
       return {
-        body: new Blob(['%PDF-1.7 private test']),
-        customMetadata: { originalName: 'brief proyek.pdf' },
+        size: 21,
+        async arrayBuffer() { return new TextEncoder().encode('%PDF-1.7 private test').buffer; },
+        customMetadata: { submissionId: 'csk-submission-1234567890', originalName: 'brief proyek.pdf' },
         httpMetadata: { contentType: 'application/pdf' },
       };
     },
@@ -96,4 +97,50 @@ test('private design download preflight returns only the configured CRM origin',
   });
   assert.equal(response.status, 204);
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), allowedOrigin);
+});
+
+test('private download rejects an R2 object with mismatched submission metadata', async () => {
+  const originalFetch = globalThis.fetch;
+  const mismatched = {
+    ...env,
+    CSK_DESIGN_FILES: {
+      async get() {
+        return {
+          size: 21,
+          async arrayBuffer() { return new TextEncoder().encode('%PDF-1.7 private test').buffer; },
+          customMetadata: { submissionId: 'another-submission', originalName: 'brief.pdf' },
+          httpMetadata: { contentType: 'application/pdf' },
+        };
+      },
+    },
+  };
+  globalThis.fetch = async () => new Response(JSON.stringify({ status: 'success', authorized: true }), { status: 200 });
+  try {
+    const response = await onRequestPost({ request: request(), env: mismatched });
+    assert.equal(response.status, 404);
+    assert.equal((await response.json()).code, 'FILE_METADATA_INVALID');
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test('private download rejects a file whose stored bytes do not match its declared type', async () => {
+  const originalFetch = globalThis.fetch;
+  const invalid = {
+    ...env,
+    CSK_DESIGN_FILES: {
+      async get() {
+        return {
+          size: 12,
+          async arrayBuffer() { return new TextEncoder().encode('<script>x</script>').buffer; },
+          customMetadata: { submissionId: 'csk-submission-1234567890', originalName: 'brief.pdf' },
+          httpMetadata: { contentType: 'application/pdf' },
+        };
+      },
+    },
+  };
+  globalThis.fetch = async () => new Response(JSON.stringify({ status: 'success', authorized: true }), { status: 200 });
+  try {
+    const response = await onRequestPost({ request: request(), env: invalid });
+    assert.equal(response.status, 404);
+    assert.equal((await response.json()).code, 'FILE_CONTENT_INVALID');
+  } finally { globalThis.fetch = originalFetch; }
 });

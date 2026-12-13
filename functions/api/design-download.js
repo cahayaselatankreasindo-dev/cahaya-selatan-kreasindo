@@ -7,7 +7,16 @@ import {
 } from '../_shared.js';
 
 const LEAD_ID_PATTERN = /^WEB-[A-Z0-9]{10,30}$/;
-const FILE_KEY_PATTERN = /^incoming\/[A-Za-z0-9_-]{16,100}\/[0-9a-f-]{36}\.(pdf|jpg|png)$/i;
+const FILE_KEY_PATTERN = /^incoming\\/[A-Za-z0-9_-]{16,100}\\/[0-9a-f-]{36}\\.(pdf|jpg|png)$/i;
+const MAX_FILE_BYTES = 15 * 1024 * 1024;
+const CONTENT_TYPES = { pdf: 'application/pdf', jpg: 'image/jpeg', png: 'image/png' };
+
+function hasExpectedSignature(bytes, extension) {
+  if (extension === 'pdf') return String.fromCharCode(...bytes.slice(0, 5)) === '%PDF-';
+  if (extension === 'jpg') return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  if (extension === 'png') return bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 && bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a;
+  return false;
+}
 
 function corsError(payload, status, cors) {
   return jsonResponse(payload, status, cors || {});

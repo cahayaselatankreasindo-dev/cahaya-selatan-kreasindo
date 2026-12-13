@@ -11,6 +11,34 @@ import {
 const MAX_FILES = 5;
 const MAX_FILE_BYTES = 15 * 1024 * 1024;
 const MAX_TOTAL_FILE_BYTES = 30 * 1024 * 1024;
+const DAILY_INQUIRY_LIMIT = 10;
+
+async function enforceDailyInquiryLimit(request, env) {
+  const ip = String(request.headers.get('CF-Connecting-IP') || '').trim();
+  const secret = String(env.QUOTE_RATE_LIMIT_SECRET || '');
+  if (!env.DB || secret.length < 32 || !ip) return { ok: false, status: 503, code: 'RATE_LIMIT_NOT_CONFIGURED' };
+  try {
+    const key = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(secret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign'],
+    );
+    const signature = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('lead-intake-v1:' + ip));
+    const ipHash = Array.from(new Uint8Array(signature), (byte) => byte.toString(16).padStart(2, '0')).join('');
+    const day = new Date().toISOString().slice(0, 10);
+    const result = await env.DB.prepare(
+      'INSERT INTO quote_rate_limits (ip_hash, window_day, request_count) VALUES (?, ?, 1) ON CONFLICT(ip_hash, window_day) DO UPDATE SET request_count = request_count + 1 RETURNING request_count',
+    ).bind(ipHash, day).first();
+    if (Number(result?.request_count || 0) > DAILY_INQUIRY_LIMIT) {
+      return { ok: false, status: 429, code: 'DAILY_LIMIT_REACHED' };
+    }
+    return { ok: true };
+  } catch {
+    return { ok: false, status: 503, code: 'RATE_LIMIT_UNAVAILABLE' };
+  }
+}
 
 async function hasExpectedFileSignature(file, extension) {
   const bytes = new Uint8Array(await file.slice(0, 8).arrayBuffer());
@@ -30,6 +58,9 @@ export async function onRequestPost({ request, env }) {
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec\/?$/.test(appsScriptUrl) || intakeSecret.length < 32) {
     return jsonResponse({ ok: false, code: 'FORM_NOT_CONFIGURED' }, 503);
   }
+
+  const rateLimit = await enforceDailyInquiryLimit(request, env);
+  if (!rateLimit.ok) return jsonResponse({ ok: false, code: rateLimit.code }, rateLimit.status);
 
   const contentType = request.headers.get('Content-Type') || '';
   if (!contentType.toLowerCase().startsWith('multipart/form-data')) {
@@ -132,6 +163,12 @@ export async function onRequestPost({ request, env }) {
         },
       });
       uploadedKeys.push(key);
+      const stored = await env.CSK_DESIGN_FILES.head(key);
+      if (!stored || Number(stored.size) !== file.size ||
+          stored.customMetadata?.submissionId !== lead.submissionId ||
+          stored.httpMetadata?.contentType !== file.type) {
+        throw new Error('FILE_STORAGE_VERIFICATION_FAILED');
+      }
       designFiles.push({
         key,
         name: originalName,

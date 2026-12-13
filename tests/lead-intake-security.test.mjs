@@ -105,7 +105,7 @@ function stubUpstream({ appsScriptCalled } = {}) {
   return () => { globalThis.fetch = originalFetch; };
 }
 
-test('daily D1 limit blocks inquiry before Turnstile, R2, or Apps Script', async () => {
+test('daily D1 limit blocks Turnstile-verified inquiry before R2 or Apps Script', async () => {
   const restore = stubUpstream();
   const { env } = makeEnv({ count: 11 });
   try {

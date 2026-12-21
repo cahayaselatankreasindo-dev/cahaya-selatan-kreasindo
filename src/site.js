@@ -422,7 +422,7 @@ export const serviceDetails = [
     title: 'Jasa Pembuatan Booth Pameran & Stand Event',
     metaTitle: 'Jasa Pembuatan Booth Pameran & Stand Event',
     seoTitle: 'Jasa Pembuatan Booth Pameran & Stand Event di Jakarta | CSK',
-    seoDescription: 'Jasa pembuatan booth pameran custom untuk JCC, JIExpo, ICE BSD, dan aktivasi mall. Desain, produksi, serta rencana instalasi dan pembongkaran disesuaikan dengan kebutuhan acara dan ketentuan venue.',
+    seoDescription: 'Jasa booth pameran custom untuk JCC, JIExpo, ICE BSD, dan aktivasi mall. Desain, produksi, instalasi, dan pembongkaran sesuai kebutuhan acara.',
     description:
       'Fabrikasi booth pameran custom untuk JCC, JIExpo, ICE BSD, dan aktivasi mall. Lingkup desain, produksi, pemasangan, serta pembongkaran disepakati berdasarkan kebutuhan acara dan ketentuan venue.',
     lead:

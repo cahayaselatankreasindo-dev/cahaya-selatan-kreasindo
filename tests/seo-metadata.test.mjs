@@ -219,3 +219,15 @@ test('service detail copy avoids unverified delivery, staffing, and timing guara
     assert.ok(!serviceCopy.includes(unsupportedClaim), 'Unsupported service guarantee remains: ' + unsupportedClaim);
   }
 });
+
+test('service detail template avoids unverified capacity and fixed lead-time promises', () => {
+  const template = readSource('src/pages/layanan/[slug].astro').toLowerCase();
+  for (const unsupportedClaim of [
+    'lead time 7–14 hari kerja',
+    'kapasitas 50+ unit per bulan',
+    '50+ unit per bulan',
+  ]) {
+    assert.ok(!template.includes(unsupportedClaim), 'Unsupported production promise remains: ' + unsupportedClaim);
+  }
+  assert.ok(template.includes('estimasi waktu mengikuti desain, material, volume, dan antrean produksi'));
+});

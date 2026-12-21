@@ -266,7 +266,7 @@ export const serviceDetails = [
     faq: [
       { q: 'Apa bedanya POSM dengan POP display?', a: 'Dua istilah ini dipakai bergantian di lapangan. POP (Point of Purchase) menekankan titik pembelian, POSM (Point of Sale Material) menekankan materialnya. Untuk pemesanan, keduanya kami perlakukan sama — yang menentukan harga adalah material, ukuran, dan jumlahnya.' },
       { q: 'Berapa jumlah minimum pemesanan POSM?', a: 'Tidak ada minimum baku. Satu unit display akrilik untuk satu outlet bisa kami kerjakan, begitu juga ratusan unit untuk roll-out nasional. Harga per unit tentu lebih ringan pada jumlah besar karena biaya setup dan cetakan terbagi.' },
-      { q: 'Bisakah POSM dikirim ke luar Jabodetabek?', a: 'Bisa. Produksi tetap di workshop kami, pengiriman menggunakan ekspedisi dengan packing kayu atau karton berlapis sesuai jenis barang. Yang terbatas pada Jabodetabek adalah layanan pemasangan oleh tim kami sendiri.' },
+      { q: 'Bisakah POSM dikirim ke luar Jabodetabek?', a: 'Bisa. Produksi tetap di workshop kami, pengiriman menggunakan ekspedisi dengan packing kayu atau karton berlapis sesuai jenis barang. Kebutuhan pengiriman dan pemasangan dibahas berdasarkan lokasi, akses, serta ruang lingkup penawaran.' },
       { q: 'Apakah bisa sekalian dibuatkan desainnya?', a: 'Bisa. Kirim logo, panduan warna brand, dan foto produk — kami buatkan gambar kerja lengkap dengan ukuran untuk Anda setujui sebelum produksi berjalan.' },
     ],
     scope: [
@@ -278,11 +278,11 @@ export const serviceDetails = [
     ],
     areas: [
       { name: 'Jakarta', detail: 'Distribusi POSM ke supermarket, minimarket, dan toko retail wilayah Jakarta.' },
-      { name: 'Tangerang Selatan', detail: 'Workshop kami di Serpong. Produksi cepat, pengiriman langsung.' },
+      { name: 'Tangerang Selatan', detail: 'Workshop CSK berada di Serpong. Spesifikasi, jadwal, dan pengiriman dibahas sesuai kebutuhan proyek.' },
       { name: 'Jabodetabek', detail: 'Bogor, Depok, Bekasi, Tangerang. Biaya kirim per proyek.' },
     ],
     proof: {
-      stat: 'Lebih dari 6 tahun',
+      stat: 'Dokumentasi Proyek',
       text: 'Produksi POSM custom untuk brand FMCG, kosmetik, dan retail di Indonesia. Klien kami termasuk Nutricell, Hanasui, dan lainnya.',
     },
     cat: 'POSM',
@@ -366,14 +366,14 @@ export const serviceDetails = [
     title: 'Rak Display Custom & Gondola Supermarket',
     metaTitle: 'Jasa Pembuatan Rak Display Custom & Gondola',
     seoTitle: 'Rak Display & Gondola Custom Tangerang | CSK',
-    seoDescription: 'Pembuatan rak display custom dan gondola supermarket di Tangerang Selatan. Dikerjakan tim sendiri, dikirim dan dirakit di lokasi untuk area Jabodetabek.',
+    seoDescription: 'Rak display custom dan gondola supermarket di Tangerang Selatan. Desain, material, finishing, pengiriman, dan perakitan disesuaikan dengan kebutuhan retail.',
     description:
-      'Display manufacturer Jakarta untuk rak display custom dan gondola supermarket di Tangerang Selatan. Ukuran menyesuaikan lokasi, finishing rapi, dikirim dan dirakit oleh tim sendiri.',
+      'Produksi rak display custom dan gondola supermarket untuk kebutuhan retail di Jakarta dan Tangerang Selatan. Ukuran, material, finishing, serta rencana pengiriman dan perakitan mengikuti spesifikasi proyek.',
     lead:
       'Kami membuat rak display dan gondola berdasarkan ukuran ruang, jenis produk, serta kebutuhan branding toko atau supermarket.',
     intro: [
       'Pengerjaan mencakup rak toko, gondola supermarket, gondola branding, dan rak khusus produk untuk area retail.',
-      'Rak dirakit dan diperiksa di workshop sebelum dikirim. Tim kami dapat mengerjakan pengiriman dan perakitan di lokasi.',
+      'Rak dirakit dan diperiksa di workshop sebelum dikirim. Pengiriman dan perakitan di lokasi dibahas sesuai akses serta ruang lingkup penawaran.',
     ],
     items: {
       title: 'Yang biasa dipesan',
@@ -384,10 +384,10 @@ export const serviceDetails = [
       ],
     },
     faq: [
-      { q: 'Berapa harga rak display custom?', a: 'Harga ditentukan ukuran, material, jumlah tingkat, dan finishing. Rak karton promosi jelas berbeda jauh dari gondola besi ber-branding. Kirim ukuran area dan foto lokasinya, kami hitungkan estimasinya lebih dahulu tanpa biaya.' },
+      { q: 'Berapa harga rak display custom?', a: 'Harga ditentukan ukuran, material, jumlah tingkat, dan finishing. Rak karton promosi jelas berbeda jauh dari gondola besi ber-branding. Kirim ukuran area dan foto lokasi agar spesifikasi serta estimasi biaya dapat kami tinjau.' },
       { q: 'Apakah menerima pesanan satu unit?', a: 'Menerima. Banyak pesanan kami justru satu atau dua unit untuk satu toko. Tidak ada minimum jumlah.' },
       { q: 'Bisa mencontoh rak yang sudah ada?', a: 'Bisa. Kirim fotonya beserta ukuran kasar, kami buatkan gambar kerjanya. Untuk desain milik pihak lain, penyesuaian bentuk kami sarankan agar tidak menyalin persis.' },
-      { q: 'Sudah termasuk pemasangan?', a: 'Untuk Jabodetabek, pengiriman dan perakitan bisa kami kerjakan sekaligus. Biayanya dihitung per proyek sesuai lokasi dan tingkat kesulitan akses.' },
+      { q: 'Sudah termasuk pemasangan?', a: 'Pengiriman dan perakitan dapat dicantumkan dalam penawaran sesuai lokasi, akses, dan ruang lingkup proyek.' },
     ],
     scope: [
       'Konsultasi kebutuhan display dan ukuran produk yang akan dipajang.',
@@ -397,12 +397,12 @@ export const serviceDetails = [
       'Pengiriman dan instalasi di toko, supermarket, atau gudang Anda.',
     ],
     areas: [
-      { name: 'Jakarta', detail: 'Pengiriman dan instalasi ke supermarket, minimarket, dan toko retail di seluruh Jakarta.' },
-      { name: 'Tangerang Selatan', detail: 'Workshop kami di Serpong. Pengiriman cepat dan instalasi bisa dijadwalkan fleksibel.' },
+      { name: 'Jakarta', detail: 'Kebutuhan rak display untuk supermarket, minimarket, dan toko retail di Jakarta dapat dikonsultasikan. Pengiriman dan perakitan dibahas sesuai lokasi serta akses.' },
+      { name: 'Tangerang Selatan', detail: 'Workshop CSK berada di Serpong. Jadwal pengiriman dan perakitan dibahas setelah lokasi serta kebutuhan proyek dikonfirmasi.' },
       { name: 'Jabodetabek', detail: 'Bogor, Depok, Bekasi, dan Tangerang. Biaya kirim dihitung per proyek sesuai lokasi dan volume.' },
     ],
     proof: {
-      stat: 'Lebih dari 6 tahun',
+      stat: 'Dokumentasi Proyek',
       text: 'Produksi rak display custom untuk Potens, Nutricell Pet Care, Bioxsine, Halowell, dan brand FMCG lainnya di Indonesia.',
     },
     cat: 'Retail & Merchandising',
@@ -422,9 +422,9 @@ export const serviceDetails = [
     title: 'Jasa Pembuatan Booth Pameran & Stand Event',
     metaTitle: 'Jasa Pembuatan Booth Pameran & Stand Event',
     seoTitle: 'Jasa Pembuatan Booth Pameran & Stand Event di Jakarta | CSK',
-    seoDescription: 'Vendor booth pameran Jakarta untuk JCC, JIExpo, ICE BSD, dan aktivasi mall. Desain, produksi, instalasi, dan bongkar oleh tim CSK di Tangerang Selatan.',
+    seoDescription: 'Jasa booth pameran custom untuk JCC, JIExpo, ICE BSD, dan aktivasi mall. Desain, produksi, instalasi, dan pembongkaran sesuai kebutuhan acara.',
     description:
-      'Vendor fabrikasi booth Jakarta untuk JCC, JIExpo, ICE BSD, dan aktivasi mall. Desain, produksi, pemasangan, sampai bongkar setelah acara. Berbasis di Tangerang Selatan.',
+      'Fabrikasi booth pameran custom untuk JCC, JIExpo, ICE BSD, dan aktivasi mall. Lingkup desain, produksi, pemasangan, serta pembongkaran disepakati berdasarkan kebutuhan acara dan ketentuan venue.',
     lead:
       'Kami mengerjakan booth pameran dan stand event custom, dari gambar kerja dan produksi sampai pemasangan serta pembongkaran setelah acara.',
     intro: [
@@ -436,14 +436,14 @@ export const serviceDetails = [
       groups: [
         { name: 'Jenis booth', list: ['Booth pameran custom', 'Booth aktivasi mall', 'Mini counter penjualan', 'Backdrop & photo booth', 'Panggung kecil & podium', 'Booth modular untuk dipakai ulang'] },
         { name: 'Kelengkapan', list: ['Meja & kabinet display', 'Rak produk dalam booth', 'Instalasi listrik & pencahayaan', 'Branding dinding & lantai', 'Neon box & huruf timbul booth', 'Bracket TV dan dudukan layar'] },
-        { name: 'Layanan', list: ['Desain 3D sebelum produksi', 'Produksi di workshop sendiri', 'Loading & instalasi di lokasi', 'Standby teknisi selama acara', 'Bongkar setelah acara', 'Penyimpanan untuk pemakaian berikutnya'] },
+        { name: 'Layanan', list: ['Desain 3D sebelum produksi', 'Produksi di workshop sendiri', 'Loading & instalasi di lokasi sesuai kesepakatan', 'Standby teknisi selama acara bila tercantum dalam penawaran', 'Bongkar setelah acara sesuai ruang lingkup proyek', 'Opsi penyimpanan untuk pemakaian berikutnya bila disepakati'] },
       ],
     },
     faq: [
       { q: 'Berapa lama pengerjaan booth pameran?', a: 'Bergantung ukuran dan tingkat kerumitan. Sebagai gambaran umum, booth berukuran sedang perlu waktu beberapa minggu sejak desain disetujui. Sampaikan tanggal acara sejak percakapan pertama agar kami bisa memastikan sanggup atau tidak.' },
       { q: 'Apakah mengurus izin gedung pameran?', a: 'Pengurusan izin, ketentuan ketinggian, dan jadwal loading umumnya melekat pada penyelenggara atau peserta pameran. Kami siapkan gambar kerja dan data teknis yang dibutuhkan untuk pengajuan tersebut, serta menyesuaikan konstruksi dengan aturan gedungnya.' },
       { q: 'Bisakah booth dipakai lagi di pameran berikutnya?', a: 'Bisa, kalau sejak awal dirancang modular. Sampaikan rencana ini di depan — konstruksi knock down memang sedikit lebih mahal, tapi jauh lebih murah daripada membangun ulang tiap acara.' },
-      { q: 'Apakah melayani bongkar pasang di luar jam operasional?', a: 'Ya. Mall dan gedung pameran umumnya hanya mengizinkan loading di luar jam kunjung, dan tim kami sudah terbiasa bekerja pada jadwal tersebut.' },
+      { q: 'Bagaimana penyesuaian jadwal loading dan instalasi venue?', a: 'Jadwal loading, instalasi, dan pembongkaran mengikuti ketentuan venue serta kesepakatan proyek. Sampaikan panduan teknis venue dan tanggal acara sejak awal agar lingkup dan jadwal dapat ditinjau.' },
     ],
     scope: [
       'Survei lokasi dan diskusi kebutuhan booth bersama tim Anda.',
@@ -453,12 +453,12 @@ export const serviceDetails = [
       'Bongkar setelah acara dan opsi penyimpanan untuk pemakaian berikutnya.',
     ],
     areas: [
-      { name: 'Jakarta', detail: 'JCC, JIExpo Kemayoran, ICE BSD, dan aktivasi mall di Jakarta Selatan & Pusat. Loading di luar jam operasional mall bisa kami atur.' },
-      { name: 'Tangerang Selatan', detail: 'Workshop kami di Serpong. Survei lokasi dan pemasangan bisa dijadwalkan di hari yang sama.' },
+      { name: 'Jakarta', detail: 'Kebutuhan booth di venue seperti JCC, JIExpo Kemayoran, ICE BSD, dan aktivasi mall di Jakarta dapat dikonsultasikan. Jadwal loading dan instalasi mengikuti ketentuan venue serta kesepakatan proyek.' },
+      { name: 'Tangerang Selatan', detail: 'Workshop CSK berada di Serpong. Survei dan pemasangan direncanakan setelah kebutuhan, lokasi, serta jadwal proyek dikonfirmasi.' },
       { name: 'Jabodetabek', detail: 'Bogor, Depok, Bekasi, dan Tangerang. Biaya kirim dihitung per proyek sesuai lokasi dan akses.' },
     ],
     proof: {
-      stat: 'Lebih dari 6 tahun',
+      stat: 'Dokumentasi Proyek',
       text: 'Mengerjakan booth pameran untuk Jasa Tirta II, aktivasi mall, dan kampanye brand di atrium mall Jabodetabek.',
     },
     cat: 'Booth & Custom Build',
@@ -509,16 +509,16 @@ export const serviceDetails = [
       'Produksi huruf timbul, neon box LED, atau signage sesuai jenis.',
       'Cetak large-format graphics, finishing, dan aplikasi pada media atau lokasi sesuai brief.',
       'Quality check sebelum kirim — pastikan cahaya merata, huruf rapi.',
-      'Instalasi di lokasi dengan tim berpengalaman, termasuk kabel dan kelistrikan.',
+      'Instalasi di lokasi, termasuk kabel dan kelistrikan, sesuai spesifikasi serta ruang lingkup penawaran.',
     ],
     areas: [
       { name: 'Jakarta', detail: 'Instalasi neon box dan signage di toko, cafe, resto, dan kantor wilayah Jakarta.' },
-      { name: 'Tangerang Selatan', detail: 'Workshop kami di Serpong. Instalasi cepat, tim standby.' },
+      { name: 'Tangerang Selatan', detail: 'Workshop CSK berada di Serpong. Pengukuran dan pemasangan dibahas sesuai kondisi lokasi serta jadwal proyek.' },
       { name: 'Jabodetabek', detail: 'Bogor, Depok, Bekasi, Tangerang. Biaya kirim dan instalasi dihitung per proyek.' },
     ],
     proof: {
-      stat: 'Lebih dari 6 tahun',
-      text: 'Produksi neon box dan signage untuk J&T Cargo, Gorisa, Zakku, Sarwaga Yoga, dan bisnis lainnya di Jabodetabek.',
+      stat: 'Dokumentasi Proyek',
+      text: 'Dokumentasi pekerjaan neon box dan signage untuk J&T Cargo, Gorisa, Zakku, Sarwaga Yoga, dan bisnis lainnya di Jabodetabek.',
     },
     cat: 'Signage & Branding',
     waMsg: 'Halo CSK, saya ingin minta penawaran neon box / signage.\n\nJenis signage: \nUkuran bidang: \nJumlah unit: \nLokasi dan tinggi pemasangan: \nKebutuhan lampu: \nTarget waktu: ',
@@ -548,13 +548,13 @@ export const serviceDetails = [
       groups: [
         { name: 'Penataan', list: ['Perencanaan alur pengunjung', 'Tata letak rak dan zona produk', 'Window display etalase', 'Penataan area kasir', 'Focal point produk unggulan', 'Panduan display antar cabang'] },
         { name: 'Store build-up', list: ['Branding dinding & partisi', 'Panel dan backdrop area promo', 'Meja dan kabinet display', 'Signage dalam toko', 'Dekorasi musiman', 'Penyeragaman tampilan cabang'] },
-        { name: 'Cara kerja', list: ['Survei lokasi', 'Konsep dan gambar kerja', 'Produksi di workshop', 'Instalasi di lokasi', 'Pengerjaan di luar jam buka', 'Perawatan dan penggantian berkala'] },
+        { name: 'Cara kerja', list: ['Survei lokasi', 'Konsep dan gambar kerja', 'Produksi di workshop', 'Instalasi di lokasi', 'Koordinasi jadwal pengerjaan sesuai jam operasional lokasi', 'Perawatan dan penggantian berkala bila disepakati'] },
       ],
     },
     faq: [
       { q: 'Apakah menerima pekerjaan penataan saja tanpa produksi?', a: 'Bisa, tetapi kekuatan kami memang pada rangkaian penuh: konsep, produksi, sampai pemasangan. Bila Anda hanya membutuhkan penataan barang di rak yang sudah ada, sampaikan agar ruang lingkupnya kami sesuaikan sejak penawaran.' },
       { q: 'Apakah bisa mengerjakan banyak cabang sekaligus?', a: 'Bisa. Untuk pekerjaan antar cabang, kami buat satu acuan display lalu produksi dilakukan dalam batch supaya tampilannya seragam. Jadwal pemasangan disusun per lokasi.' },
-      { q: 'Apakah toko harus tutup selama pengerjaan?', a: 'Tidak harus. Pemasangan bisa dijadwalkan malam hari atau di luar jam buka. Sampaikan jam operasional Anda saat survei.' },
+      { q: 'Apakah toko harus tutup selama pengerjaan?', a: 'Jadwal pemasangan dibahas berdasarkan jam operasional lokasi, akses, serta ketentuan pengelola. Sampaikan informasi tersebut saat konsultasi agar dapat dimasukkan ke rencana pekerjaan.' },
       { q: 'Berapa lama satu toko dikerjakan?', a: 'Bergantung luas dan lingkupnya. Penyegaran satu area promo bisa selesai dalam hitungan hari, sedangkan build-up outlet baru menyeluruh perlu beberapa minggu termasuk produksi.' },
     ],
     scope: [
@@ -566,11 +566,11 @@ export const serviceDetails = [
     ],
     areas: [
       { name: 'Jakarta', detail: 'Visual merchandising untuk toko, mall, dan brand retail di seluruh Jakarta.' },
-      { name: 'Tangerang Selatan', detail: 'Workshop kami di Serpong. Instalasi dan maintenance untuk area Tangsel.' },
+      { name: 'Tangerang Selatan', detail: 'Workshop CSK berada di Serpong. Kebutuhan instalasi dan perawatan dibahas sesuai kondisi lokasi serta ruang lingkup proyek.' },
       { name: 'Jabodetabek', detail: 'Bogor, Depok, Bekasi, Tangerang. Biaya kirim dan instalasi per proyek.' },
     ],
     proof: {
-      stat: 'Lebih dari 6 tahun',
+      stat: 'Dokumentasi Proyek',
       text: 'Visual merchandising untuk brand FMCG, kosmetik, dan retail di Jabodetabek. Klien kami termasuk Nutricell, Beco, dan lainnya.',
     },
     cat: 'Visual Merchandising',
@@ -621,7 +621,7 @@ export const serviceDetails = [
       { name: 'Jabodetabek', detail: 'Melayani kebutuhan di Bogor, Depok, Bekasi, dan Tangerang. Pengiriman dihitung berdasarkan lokasi dan pesanan.' },
     ],
     proof: {
-      stat: 'Lebih dari 6 tahun',
+      stat: 'Dokumentasi Proyek',
       text: 'CSK menangani kebutuhan produksi dan perlengkapan event untuk brand, perusahaan, serta kegiatan promosi di Jabodetabek.',
     },
     cat: 'Event & Support',

@@ -198,3 +198,36 @@ test('service hub has a complete crawlable directory, local coverage links, and 
   assert.ok(hub.includes(".join('\\n')"), 'WhatsApp brief should use real newline separators');
   assert.ok(!hub.includes("\\\\n"), 'WhatsApp brief must not contain double-escaped newline text');
 });
+
+test('service detail copy avoids unverified delivery, staffing, and timing guarantees', () => {
+  const serviceCopy = JSON.stringify(serviceDetails).toLowerCase();
+  for (const unsupportedClaim of [
+    'di hari yang sama',
+    'armada sendiri',
+    'pengiriman cepat',
+    'produksi cepat',
+    'instalasi cepat',
+    'tim standby',
+    'di luar jam operasional mall',
+    'di luar jam buka',
+    'malam hari',
+    'lebih dari 6 tahun',
+    'dikerjakan tim sendiri',
+    'oleh tim sendiri',
+    'tanpa biaya',
+  ]) {
+    assert.ok(!serviceCopy.includes(unsupportedClaim), 'Unsupported service guarantee remains: ' + unsupportedClaim);
+  }
+});
+
+test('service detail template avoids unverified capacity and fixed lead-time promises', () => {
+  const template = readSource('src/pages/layanan/[slug].astro').toLowerCase();
+  for (const unsupportedClaim of [
+    'lead time 7–14 hari kerja',
+    'kapasitas 50+ unit per bulan',
+    '50+ unit per bulan',
+  ]) {
+    assert.ok(!template.includes(unsupportedClaim), 'Unsupported production promise remains: ' + unsupportedClaim);
+  }
+  assert.ok(template.includes('estimasi waktu mengikuti desain, material, volume, dan antrean produksi'));
+});

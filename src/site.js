@@ -366,7 +366,7 @@ export const serviceDetails = [
     title: 'Rak Display Custom & Gondola Supermarket',
     metaTitle: 'Jasa Pembuatan Rak Display Custom & Gondola',
     seoTitle: 'Rak Display & Gondola Custom Tangerang | CSK',
-    seoDescription: 'Pembuatan rak display custom dan gondola supermarket di Tangerang Selatan. Ukuran, material, finishing, serta rencana pengiriman dan perakitan disesuaikan dengan kebutuhan proyek.',
+    seoDescription: 'Rak display custom dan gondola supermarket di Tangerang Selatan. Desain, material, finishing, pengiriman, dan perakitan disesuaikan dengan kebutuhan retail.',
     description:
       'Produksi rak display custom dan gondola supermarket untuk kebutuhan retail di Jakarta dan Tangerang Selatan. Ukuran, material, finishing, serta rencana pengiriman dan perakitan mengikuti spesifikasi proyek.',
     lead:
